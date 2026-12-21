@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="욱스헬스라이프" />
   <meta name="theme-color" content="#0f172a" />
-  <title>욱스헬스라이프 v4 | Wook's Organic Health OS</title>
+  <title>욱스헬스라이프 v5 | Wook's Adaptive Health OS</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -407,6 +407,107 @@
     .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 
+
+    /* v5 Components */
+    .weekly-bar-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 12px; margin-top: 12px;
+    }
+    .weekly-bar-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11.5px; font-weight: 800; color: #334155; margin-bottom: 6px;
+    }
+    .weekly-mini-track {
+      width: 100%; height: 7px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 6px;
+    }
+    .weekly-mini-fill { height: 100%; border-radius: 999px; background: var(--blue); transition: width 0.3s ease; }
+    .weekly-bar-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 11px; color: var(--text-muted); font-weight: 700; flex-wrap: wrap;
+    }
+    .fast-weight-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface); border: 1px solid rgba(226,232,240,0.85);
+      border-radius: 14px; padding: 10px 12px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .fast-weight-input {
+      width: 82px; padding: 7px 8px; border: 1.5px solid #cbd5e1; border-radius: 10px;
+      font-size: 14.5px; font-weight: 900; text-align: center; font-family: inherit;
+    }
+    .badge-overload {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px; background: #fef3c7; color: #b45309;
+      margin-top: 3px;
+    }
+    .badge-asym {
+      display: inline-block; font-size: 10px; font-weight: 800;
+      padding: 2px 6px; border-radius: 6px; background: #ffe4e6; color: #be123c;
+    }
+    .badge-dday-urgent { background: #fee2e2; color: #b91c1c; }
+    .badge-dday-warn { background: #fef3c7; color: #b45309; }
+    .badge-dday-ok { background: #dcfce7; color: #166534; }
+    .timer-card {
+      background: #0f172a; color: #fff; border-radius: 16px;
+      padding: 12px 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    }
+    .timer-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .timer-display {
+      font-size: 28px; font-weight: 900; font-variant-numeric: tabular-nums;
+      letter-spacing: 0.5px; color: #34d399; line-height: 1;
+    }
+    .timer-display.done { color: #fbbf24; animation: pulseTimer 0.7s infinite alternate; }
+    @keyframes pulseTimer { from { opacity: 1; } to { opacity: 0.45; } }
+    .timer-presets { display: flex; gap: 5px; margin-top: 9px; flex-wrap: wrap; }
+    .timer-chip {
+      flex: 1; min-width: 44px; padding: 5px 4px; border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(255,255,255,0.08);
+      color: #e2e8f0; font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    }
+    .timer-chip.active { background: var(--accent); border-color: var(--accent); color: #0f172a; }
+    .floating-timer {
+      position: fixed; left: 50%; transform: translateX(-50%);
+      bottom: calc(68px + var(--safe-bottom)); z-index: 48;
+      background: rgba(15, 23, 42, 0.95); color: #fff;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      border-radius: 999px; padding: 7px 12px;
+      display: none; align-items: center; gap: 8px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+      font-size: 12.5px; font-weight: 800; max-width: 94%;
+    }
+    .floating-timer.show { display: flex; }
+    .set-row-split {
+      display: grid; grid-template-columns: 40px 1fr 1fr 1fr 1fr 26px; gap: 4px;
+      align-items: center; margin-bottom: 7px;
+    }
+    .report-kpi-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px;
+    }
+    .report-kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .report-kpi-lbl { font-size: 11px; color: var(--text-muted); font-weight: 800; }
+    .report-kpi-val { font-size: 18px; font-weight: 900; margin-top: 2px; }
+    .report-kpi-sub { font-size: 11px; color: #475569; font-weight: 700; margin-top: 1px; }
+    .fridge-alert-dot {
+      display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--rose); margin-left: 4px; vertical-align: middle;
+    }
+    .sun-badge {
+      font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 999px;
+      background: var(--blue-soft); color: var(--blue); border: 1px solid rgba(37,99,235,0.25);
+      cursor: pointer; font-family: inherit; white-space: nowrap;
+    }
+    .sun-badge.sunday { background: #fef3c7; color: #b45309; border-color: #fcd34d; }
+    .routine-banner-btn {
+      width: 100%; margin-bottom: 10px; padding: 11px 12px; border-radius: 13px;
+      border: 1.5px solid rgba(16,185,129,0.4); background: var(--accent-soft);
+      color: #065f46; font-size: 13px; font-weight: 900; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; font-family: inherit;
+    }
+    .routine-banner-btn:active { background: #d1fae5; }
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
@@ -546,8 +647,8 @@
     <div class="brand">
       <div class="brand-icon">W</div>
       <div>
-        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v4.0</span></div>
-        <span class="brand-sub">식단 · 운동 · 인바디 유기적 연동 OS</span>
+        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v5.1</span></div>
+        <span class="brand-sub">식단 · 주간예산 · 과부하 · 대사량 보정 OS</span>
       </div>
     </div>
     <div class="header-actions">
@@ -558,7 +659,7 @@
 
   <main class="container">
 
-    <!-- ================= TAB 1: 식단 (MEALS + ORGANIC LOOP) ================= -->
+    <!-- ================= TAB 1: 식단 (MEALS + WEEKLY BANK + WEIGHT + ROUTINE + FRIDGE) ================= -->
     <section id="tab-today" class="tab-view active">
       <div class="date-bar">
         <button class="date-btn" onclick="changeDate(-1)">‹</button>
@@ -566,10 +667,13 @@
           <div id="dateLabel" class="date-label"></div>
           <div id="dateSub" class="date-sub">오늘 기록 중</div>
         </div>
-        <button class="date-btn" onclick="changeDate(1)">›</button>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="weeklyReportTopBtn" class="sun-badge" onclick="openWeeklyReportModal()">📊 주간결산</button>
+          <button class="date-btn" onclick="changeDate(1)">›</button>
+        </div>
       </div>
 
-      <!-- Live Organic Briefing (InBody + Workout + Meal Closed Loop) -->
+      <!-- Live Organic Briefing (InBody + Workout + Meal + Weekly Bank + Fridge) -->
       <div id="todayOrganicBox" class="organic-box">
         <div class="organic-head">
           <span class="organic-badge" id="organicPhaseBadge">⚡ 유기적 연동</span>
@@ -635,6 +739,34 @@
             <div id="remFatText" class="macro-rem need">+54g 더 먹기</div>
           </div>
         </div>
+
+        <!-- Weekly Calorie Budget & Banking Bar -->
+        <div class="weekly-bar-box">
+          <div class="weekly-bar-head">
+            <span id="weeklyBudgetTitle">📅 이번 주 칼로리 예산 (월~일)</span>
+            <span id="weeklyBankBadge" style="color:var(--blue);">계산 중</span>
+          </div>
+          <div class="weekly-mini-track">
+            <div id="weeklyBudgetFill" class="weekly-mini-fill" style="width:0%;"></div>
+          </div>
+          <div class="weekly-bar-foot">
+            <span id="weeklyBudgetDetail">이번 주 기록 기반 잔여 이월 계산</span>
+            <button type="button" id="saveForEventBtn" class="btn btn-outline btn-xs" onclick="toggleVoluntaryBank(150)">+ 약속 전날 -150 저축</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1-Second Morning Fasting Weight Entry -->
+      <div class="fast-weight-row">
+        <div style="min-width:0;">
+          <div style="font-size:12.5px;font-weight:900;">⚖️ 아침 공복 체중</div>
+          <div id="fastWeightMeta" style="font-size:11px;color:var(--text-muted);font-weight:700;">7일 평균 계산 대기 중</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+          <input type="number" step="0.1" id="quickWeightInput" class="fast-weight-input" placeholder="70.4" />
+          <span style="font-size:12px;font-weight:800;color:var(--text-muted);">kg</span>
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveQuickDailyWeight()">저장</button>
+        </div>
       </div>
 
       <!-- Primary Add Buttons -->
@@ -644,13 +776,41 @@
       </div>
       <input type="file" id="foodPhotoInput" accept="image/*" style="display:none" onchange="handleFoodPhoto(event)" />
 
-      <!-- 1-Tap Fixed Meals -->
+      <!-- 1-Tap Weekday Routine Bundle + Fixed Meals -->
       <div class="card" style="padding:14px 16px;">
         <div class="card-header" style="margin-bottom:8px;">
-          <div class="card-title">⚡ 원클릭 고정 식단</div>
-          <button class="btn btn-soft btn-sm" onclick="openPresetSheet()">전체 16종 / 관리</button>
+          <div class="card-title">⚡ 루틴 & 고정 식단</div>
+          <div style="display:flex;gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="openRoutineModal()">루틴 편집</button>
+            <button class="btn btn-soft btn-sm" onclick="openPresetSheet()">16종/관리</button>
+          </div>
         </div>
+        <button type="button" class="routine-banner-btn" onclick="applyWeekdayRoutine()">
+          <span>🌅 평일 기본세트 1탭 입력 <span id="routineSummaryMeta" style="font-weight:700;opacity:0.8;font-size:11.5px;"></span></span>
+          <span style="font-size:12px;">+ 한 번에</span>
+        </button>
         <div id="quickPresetStrip" class="h-scroll"></div>
+      </div>
+
+      <!-- Collapsible Fridge Inventory & Expiry Alert -->
+      <div class="card" style="padding:12px 16px;">
+        <details id="fridgeDetails">
+          <summary style="display:flex;align-items:center;justify-content:space-between;">
+            <span id="fridgeSummaryTitle">🧊 냉장고 고기·식재료 재고 (0건)</span>
+            <span style="font-size:11.5px;color:var(--blue);font-weight:800;">펼쳐보기 ▾</span>
+          </summary>
+          <div style="margin-top:10px;">
+            <div class="h-scroll" style="margin-bottom:8px;">
+              <button type="button" class="pill-btn" onclick="quickAddFridge('닭다리살', 600, 2, '육류')">+ 닭다리살 600g(D-2)</button>
+              <button type="button" class="pill-btn" onclick="quickAddFridge('돼지 앞다리살', 500, 4, '육류')">+ 앞다리 500g(D-4)</button>
+              <button type="button" class="pill-btn" onclick="quickAddFridge('목살 수육용', 500, 4, '육류')">+ 목살 500g(D-4)</button>
+              <button type="button" class="pill-btn" onclick="quickAddFridge('아롱사태', 300, 3, '육류')">+ 아롱사태 300g(D-3)</button>
+              <button type="button" class="pill-btn" onclick="quickAddFridge('두부', 300, 5, '단백질')">+ 두부 1모(D-5)</button>
+              <button type="button" class="pill-btn" onclick="openFridgeModal()">✏️ 직접 등록</button>
+            </div>
+            <div id="fridgeListWrap"></div>
+          </div>
+        </details>
       </div>
 
       <!-- Today's Meals -->
@@ -729,7 +889,10 @@
           <button id="btnAiMealCoach" class="btn btn-accent" onclick="requestAiMealCoach()">🍽️ AI 베스트 식단 추천</button>
           <button id="btnAiWorkoutCoach" class="btn btn-blue" onclick="requestAiWorkoutCoach()">🏋️ AI 베스트 운동 보완</button>
         </div>
-        <button class="btn btn-outline btn-full btn-sm" onclick="generateOfflineGuide()">⚡ AI 없이 즉시 보충량·운동 계산</button>
+        <div class="btn-row" style="margin-bottom:0;">
+          <button class="btn btn-outline btn-sm" onclick="generateOfflineGuide()">⚡ 즉시 보충량 계산</button>
+          <button class="btn btn-primary btn-sm" onclick="openWeeklyReportModal()">📊 주간 결산 리포트</button>
+        </div>
 
         <div id="coachResultWrap" style="margin-top:14px; display:none;">
           <div class="ai-meta-bar">
@@ -750,6 +913,28 @@
           <span class="organic-formula" id="workoutBurnBadge">오늘 추가 소모 +0 kcal</span>
         </div>
         <div id="workoutOrganicMsg" class="organic-msg">최근 7일 운동 이력과 오늘 식사를 분석 중입니다.</div>
+      </div>
+
+      <!-- Built-in Rest Timer (60/90/120/180s) -->
+      <div class="timer-card">
+        <div class="timer-top">
+          <div>
+            <div style="font-size:11px;color:#94a3b8;font-weight:800;">⏱️ 세트 휴식 타이머</div>
+            <div id="timerDisplay" class="timer-display">01:30</div>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="adjustRestTimer(-15)">-15s</button>
+            <button type="button" id="timerStartBtn" class="btn btn-accent btn-sm" onclick="toggleRestTimer()">시작</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.14);color:#fff;" onclick="adjustRestTimer(15)">+15s</button>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.12);color:#cbd5e1;" onclick="resetRestTimer()">↺</button>
+          </div>
+        </div>
+        <div class="timer-presets">
+          <button type="button" class="timer-chip" data-sec="60" onclick="setRestPreset(60)">60초</button>
+          <button type="button" class="timer-chip active" data-sec="90" onclick="setRestPreset(90)">90초</button>
+          <button type="button" class="timer-chip" data-sec="120" onclick="setRestPreset(120)">120초</button>
+          <button type="button" class="timer-chip" data-sec="180" onclick="setRestPreset(180)">180초</button>
+        </div>
       </div>
 
       <!-- 1-TAP MY FREQUENT MACHINES (CLICK ONCE TO LOG!) -->
@@ -847,6 +1032,29 @@
           <input type="checkbox" id="toggleAutoInbodyGoal" checked onchange="toggleAutoGoalSync(this.checked)" style="width:20px;height:20px;accent-color:var(--accent);" />
         </label>
         <div id="autoGoalSummaryBox" style="font-size:12.5px;color:#334155;line-height:1.6;"></div>
+      </div>
+
+      <!-- Morning Fasting Weight 7-Day Moving Avg & Adaptive TDEE -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div class="card-title">📉 공복 체중 7일 이동평균 & 실제 대사량 보정</div>
+          <span id="adaptiveTdeeBadge" class="tag tag-blue">데이터 수집 중</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:10px;">
+          <input type="date" id="ibDailyWeightDate" class="form-input" style="padding:8px;flex:1;" />
+          <input type="number" step="0.1" id="ibDailyWeightVal" class="form-input" style="padding:8px;width:96px;" placeholder="70.4" />
+          <button type="button" class="btn btn-primary btn-sm" onclick="saveDailyWeightFromInbody()">기록</button>
+        </div>
+        <label class="switch-row" style="margin-bottom:8px;">
+          <span style="font-size:12.5px;">🧠 실제 체중 추세 기반 유지칼로리(TDEE) 자동 보정</span>
+          <input type="checkbox" id="toggleAdaptiveTdee" checked onchange="toggleAdaptiveTdeeSync(this.checked)" style="width:19px;height:19px;accent-color:var(--blue);" />
+        </label>
+        <div id="adaptiveTdeeBox" style="font-size:12px;color:#334155;background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:9px 11px;margin-bottom:8px;line-height:1.5;"></div>
+        <div id="dailyWeightChartWrap" class="chart-wrap"></div>
+        <details>
+          <summary>▸ 최근 공복 체중 기록 보기 / 삭제</summary>
+          <div id="dailyWeightListWrap" style="margin-top:6px;"></div>
+        </details>
       </div>
 
       <!-- Latest InBody Summary -->
@@ -993,6 +1201,14 @@
           <span>🎯 인바디 결과지의 '적정체중' 우선 사용 (끄면 개인 목표체중 사용)</span>
           <input type="checkbox" id="setUseInbodyTarget" checked style="width:18px;height:18px;accent-color:var(--blue);" />
         </label>
+        <label class="switch-row">
+          <span>📅 주간 칼로리 예산 이월/분산 적용 (회식 초과분 자동 배분)</span>
+          <input type="checkbox" id="setUseWeeklyBank" checked style="width:18px;height:18px;accent-color:var(--accent);" />
+        </label>
+        <label class="switch-row">
+          <span>🧠 아침 공복체중 7일 평균 기반 대사량(TDEE) 자동 보정</span>
+          <input type="checkbox" id="setUseAdaptiveTdee" checked style="width:18px;height:18px;accent-color:var(--blue);" />
+        </label>
 
         <button class="btn btn-accent btn-full" style="margin-bottom:10px;" onclick="saveProfileAndRecalc()">설정 저장 & 알고리즘 재계산</button>
 
@@ -1074,6 +1290,16 @@
         <div class="form-group"><label class="form-label">탄수화물(g)</label><input type="number" step="0.1" id="mCarb" class="form-input" oninput="autoCalcKcal()" /></div>
         <div class="form-group"><label class="form-label">단백질(g)</label><input type="number" step="0.1" id="mProt" class="form-input" oninput="autoCalcKcal()" /></div>
         <div class="form-group"><label class="form-label">지방(g)</label><input type="number" step="0.1" id="mFat" class="form-input" oninput="autoCalcKcal()" /></div>
+      </div>
+      <div class="grid-2" id="mFridgeDeductRow" style="margin-bottom:10px;display:none;">
+        <div>
+          <label class="form-label">🧊 냉장고 재고 차감(선택)</label>
+          <select id="mFridgeItem" class="form-select" style="padding:8px;font-size:13px;"><option value="">차감 안 함</option></select>
+        </div>
+        <div>
+          <label class="form-label">사용량 (g/개)</label>
+          <input type="number" id="mFridgeAmt" class="form-input" style="padding:8px;" placeholder="200" />
+        </div>
       </div>
       <div class="form-group"><label class="form-label">메모</label><input type="text" id="mNote" class="form-input" placeholder="예: 소스 적게" /></div>
       <button class="btn btn-accent btn-full" onclick="saveMeal()">저장하기</button>
@@ -1227,10 +1453,21 @@
         </button>
       </div>
 
+      <!-- NEW: Weight Mode Toggle (Total vs Split L/R) -->
+      <div class="mode-strip" style="grid-template-columns:1fr 1fr; margin-bottom:10px; background:#eff6ff; border-color:rgba(37,99,235,0.22);">
+        <button type="button" id="exWeightModeTotalBtn" class="mode-btn active" onclick="setExWeightMode('total')">
+          <span class="mode-btn-name">⚖️ 한번에 입력 (합산/바벨/통합)</span>
+        </button>
+        <button type="button" id="exWeightModeSplitBtn" class="mode-btn" onclick="setExWeightMode('split')">
+          <span class="mode-btn-name">↔️ 좌·우 따로 입력 (한쪽씩/덤벨)</span>
+        </button>
+      </div>
+
       <div id="exQuickPanel">
-        <div class="stepper-card">
+        <!-- Total Weight Box -->
+        <div class="stepper-card" id="exTotalWeightBox">
           <div class="stepper-head">
-            <span class="stepper-label">🏋️ 무게 (kg · 맨몸은 0)</span>
+            <span class="stepper-label">🏋️ 무게 · 전체/합산 (kg · 맨몸은 0)</span>
             <span id="exVolPreview" style="font-size:11.5px;color:var(--blue);font-weight:800;">총 볼륨 0kg</span>
           </div>
           <div class="stepper-row">
@@ -1247,8 +1484,48 @@
           </div>
         </div>
 
+        <!-- Split Left/Right Weight Box -->
+        <div class="stepper-card" id="exSplitWeightBox" style="display:none;">
+          <div class="stepper-head">
+            <span class="stepper-label">↔️ 왼쪽(L) · 오른쪽(R) 무게 (kg)</span>
+            <button type="button" class="btn btn-soft btn-xs" onclick="syncRightFromLeft()">L→R 같게</button>
+          </div>
+          <div class="grid-2" style="gap:8px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--blue);margin-bottom:4px;text-align:center;">왼쪽 (L)</div>
+              <div class="stepper-row" style="gap:5px;">
+                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightL', -2.5, 0)">−</button>
+                <input type="number" step="0.5" id="exWeightL" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
+                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightL', 2.5, 0)">+</button>
+              </div>
+            </div>
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--purple);margin-bottom:4px;text-align:center;">오른쪽 (R)</div>
+              <div class="stepper-row" style="gap:5px;">
+                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightR', -2.5, 0)">−</button>
+                <input type="number" step="0.5" id="exWeightR" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
+                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightR', 2.5, 0)">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="quick-num-row">
+            <button type="button" class="quick-num-btn" onclick="setBothLR(6)">각 6kg</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(10)">각 10kg</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(12)">각 12kg</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(16)">각 16kg</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(20)">각 20kg</button>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11.5px;font-weight:800;">
+            <label style="display:flex;align-items:center;gap:5px;color:#334155;">
+              <input type="checkbox" id="exSplitRepsChk" onchange="toggleSplitRepsUI()" style="accent-color:var(--blue);" /> 좌·우 횟수도 따로
+            </label>
+            <span id="exSplitVolPreview" style="color:var(--blue);">합산 0kg</span>
+          </div>
+          <div id="exSplitAsymWarn" style="display:none;margin-top:6px;font-size:11px;font-weight:800;color:var(--rose);background:#fff1f2;padding:5px 8px;border-radius:8px;"></div>
+        </div>
+
         <div class="grid-2">
-          <div class="stepper-card" style="margin-bottom:10px;">
+          <div class="stepper-card" style="margin-bottom:10px;" id="exRepsSingleBox">
             <div class="stepper-head"><span class="stepper-label">🔁 몇 개 (회)</span></div>
             <div class="stepper-row">
               <button type="button" class="step-btn" style="width:38px;" onclick="stepVal('exReps', -1, 1)">−</button>
@@ -1259,6 +1536,20 @@
               <button type="button" class="quick-num-btn" onclick="setVal('exReps', 10)">10개</button>
               <button type="button" class="quick-num-btn" onclick="setVal('exReps', 12)">12개</button>
               <button type="button" class="quick-num-btn" onclick="setVal('exReps', 15)">15개</button>
+            </div>
+          </div>
+
+          <div class="stepper-card" style="margin-bottom:10px;display:none;" id="exRepsSplitBox">
+            <div class="stepper-head"><span class="stepper-label">🔁 좌·우 횟수</span></div>
+            <div class="grid-2" style="gap:5px;">
+              <div>
+                <div style="font-size:10px;font-weight:800;color:var(--blue);text-align:center;">L회</div>
+                <input type="number" id="exRepsL" class="step-input" style="font-size:17px;padding:6px;width:100%;" value="12" oninput="updateExPreview()" />
+              </div>
+              <div>
+                <div style="font-size:10px;font-weight:800;color:var(--purple);text-align:center;">R회</div>
+                <input type="number" id="exRepsR" class="step-input" style="font-size:17px;padding:6px;width:100%;" value="12" oninput="updateExPreview()" />
+              </div>
             </div>
           </div>
 
@@ -1281,7 +1572,7 @@
       <div id="exDetailPanel" style="display:none; margin-bottom:10px;">
         <div class="stepper-card">
           <div class="stepper-head">
-            <span class="stepper-label">세트별 무게(kg) · 횟수(개)</span>
+            <span class="stepper-label" id="exDetailHeaderLbl">세트별 무게(kg) · 횟수(개)</span>
             <button type="button" class="btn btn-soft btn-sm" onclick="addDetailSetRow()">+ 세트 추가</button>
           </div>
           <div id="exDetailRows"></div>
@@ -1302,6 +1593,93 @@
         <button class="btn btn-blue" style="grid-column:span 2;" id="exSaveBtn" onclick="saveExercise()">오늘 운동 저장 & 기구함 등록</button>
       </div>
       <button id="exDeleteMachineBtn" class="btn btn-danger btn-full" style="display:none;margin-top:8px;" onclick="deleteEditingMachine()">이 기구를 기구함에서 삭제</button>
+    </div>
+  </div>
+
+
+  <!-- Floating Mini Rest Timer -->
+  <div id="floatingTimerBar" class="floating-timer">
+    <span>⏱️ 휴식 <span id="floatingTimerText">01:30</span></span>
+    <button type="button" class="btn btn-accent btn-xs" id="floatingTimerToggleBtn" onclick="toggleRestTimer()">일시정지</button>
+    <button type="button" class="btn btn-xs" style="background:rgba(255,255,255,0.16);color:#fff;" onclick="stopAndHideFloatingTimer()">닫기</button>
+  </div>
+
+  <!-- MODAL 6: WEEKDAY ROUTINE BUNDLE EDITOR -->
+  <div id="routineModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('routineModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🌅 평일 기본 루틴 묶음 편집</div>
+        <button class="modal-close" onclick="closeModal('routineModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;">
+        매일 반복하는 아침·점심·간식을 등록해 두면 [평일 기본세트 1탭 입력]으로 한 번에 기록됩니다.
+      </p>
+      <div class="btn-row" style="margin-bottom:10px;">
+        <button class="btn btn-accent btn-sm" onclick="applyWeekdayRoutine(); closeModal('routineModal');">지금 오늘 식단에 입력</button>
+        <button class="btn btn-outline btn-sm" onclick="saveTodayAsWeekdayRoutine()">오늘 기록을 기본루틴으로 저장</button>
+      </div>
+      <div id="routineListWrap" style="margin-bottom:14px;"></div>
+      <div style="border-top:1px solid var(--border);padding-top:10px;">
+        <div class="form-label">고정 식단에서 루틴 항목 추가</div>
+        <div style="display:flex;gap:6px;">
+          <select id="routineAddMealType" class="form-select" style="width:82px;padding:8px;">
+            <option value="아침">아침</option><option value="점심">점심</option>
+            <option value="간식">간식</option><option value="저녁">저녁</option>
+          </select>
+          <select id="routineAddPresetSelect" class="form-select" style="flex:1;padding:8px;"></select>
+          <button class="btn btn-primary btn-sm" onclick="addPresetToRoutine()">추가</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: FRIDGE INVENTORY MODAL -->
+  <div id="fridgeModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('fridgeModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🧊 냉장고 식재료 등록</div>
+        <button class="modal-close" onclick="closeModal('fridgeModal')">✕</button>
+      </div>
+      <input type="hidden" id="editFridgeId" />
+      <div class="grid-2">
+        <div class="form-group"><label class="form-label">재료명 *</label><input type="text" id="frName" class="form-input" placeholder="예: 닭다리살" /></div>
+        <div class="form-group">
+          <label class="form-label">분류</label>
+          <select id="frCat" class="form-select">
+            <option value="육류">육류</option><option value="단백질">단백질(두부/계란)</option>
+            <option value="채소">채소</option><option value="탄수">탄수/기타</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="form-group"><label class="form-label">남은 양</label><input type="number" id="frAmt" class="form-input" placeholder="600" /></div>
+        <div class="form-group">
+          <label class="form-label">단위</label>
+          <select id="frUnit" class="form-select"><option value="g">g</option><option value="알">알</option><option value="팩">팩</option><option value="개">개</option></select>
+        </div>
+        <div class="form-group"><label class="form-label">소비기한</label><input type="date" id="frExpiry" class="form-input" /></div>
+      </div>
+      <button class="btn btn-accent btn-full" onclick="saveFridgeItem()">재고 저장</button>
+    </div>
+  </div>
+
+  <!-- MODAL 8: WEEKLY HEALTH REPORT -->
+  <div id="weeklyReportModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('weeklyReportModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📊 주간 종합 건강 결산 리포트</div>
+        <button class="modal-close" onclick="closeModal('weeklyReportModal')">✕</button>
+      </div>
+      <div id="weeklyReportPeriod" style="font-size:12px;color:var(--text-muted);font-weight:800;margin-bottom:10px;"></div>
+      <div id="weeklyReportBody"></div>
+      <div class="btn-row" style="margin-top:12px;margin-bottom:8px;">
+        <button class="btn btn-outline btn-sm" onclick="copyWeeklyReportText()">📋 리포트 텍스트 복사</button>
+        <button class="btn btn-accent btn-sm" id="btnAiWeeklyReport" onclick="requestAiWeeklyReview()">🤖 AI 심층 주간 평가</button>
+      </div>
+      <div id="weeklyAiWrap" style="display:none;margin-top:8px;">
+        <div class="ai-meta-bar"><span id="weeklyAiMeta">AI 평가</span></div>
+        <div id="weeklyAiOut" class="ai-output"></div>
+      </div>
     </div>
   </div>
 
@@ -1364,15 +1742,26 @@
       { id: 'hm3', name: '철봉 턱걸이 (홈트)', muscle: '등', split: '홈트', lastWeight: 0, lastReps: 6, lastSets: 4, tip: '견갑 하강', thumb: '' }
     ];
 
+    const DEFAULT_WEEKDAY_ROUTINE = [
+      { id: 'wr1', mealType: '아침', name: '빙그레 더단백 1팩', kcal: 105, carb: 4, prot: 20, fat: 1 },
+      { id: 'wr2', mealType: '아침', name: '아이스 아메리카노', kcal: 5, carb: 1, prot: 0, fat: 0 },
+      { id: 'wr3', mealType: '아침', name: '삶은 계란 2알', kcal: 140, carb: 1, prot: 12, fat: 10 },
+      { id: 'wr4', mealType: '점심', name: '구내식당 (밥 반공기)', kcal: 550, carb: 68, prot: 28, fat: 16 },
+      { id: 'wr5', mealType: '간식', name: '빙그레 더단백 1팩', kcal: 105, carb: 4, prot: 20, fat: 1 },
+      { id: 'wr6', mealType: '간식', name: '삶은 계란 2알', kcal: 140, carb: 1, prot: 12, fat: 10 }
+    ];
+
     const DEFAULT_STATE = {
-      version: 4,
+      version: 5,
       goals: {
         targetWeight: 67.5,
         height: 174.5,
         age: 41,
         baseTdee: 2000,
         autoInbodyGoal: true,
-        useInbodyTarget: true
+        useInbodyTarget: true,
+        useWeeklyBank: true,
+        useAdaptiveTdee: true
       },
       modeGoals: JSON.parse(JSON.stringify(DEFAULT_MODE_GOALS)),
       dayModeByDate: {},
@@ -1382,11 +1771,15 @@
         autoFallback: true
       },
       presets: DEFAULT_PRESETS,
+      weekdayRoutine: JSON.parse(JSON.stringify(DEFAULT_WEEKDAY_ROUTINE)),
+      weeklySavingsByDate: {},
+      dailyWeights: {},
+      fridgeItems: [],
       mealsByDate: {},
       inbody: [],
       habitsByDate: {},
       exercisesByDate: {},
-      savedMachines: DEFAULT_MACHINES
+      savedMachines: DEFAULT_MACHINES.map(m => ({ ...m, weightMode: 'total', lastWeightL: 0, lastWeightR: 0, lastRepsL: m.lastReps, lastRepsR: m.lastReps }))
     };
 
     let state = loadState();
@@ -1397,10 +1790,18 @@
     let tempThumbDataUrl = '';
     let tempMachineThumbUrl = '';
     let exLogMode = 'quick';
+    let exWeightMode = 'total';
     let detailSetList = [];
     let batchParsedItems = [];
     let activeAbortController = null;
     let userAborted = false;
+
+    // Rest Timer State
+    let restTimerPresetSec = 90;
+    let restTimerRemainSec = 90;
+    let restTimerRunning = false;
+    let restTimerInterval = null;
+    let restTimerEndAt = 0;
 
     function getTodayStr() {
       const now = new Date();
@@ -1420,7 +1821,9 @@
             ...DEFAULT_STATE.goals,
             ...(parsed.goals || {}),
             autoInbodyGoal: parsed.goals?.autoInbodyGoal !== undefined ? parsed.goals.autoInbodyGoal : true,
-            useInbodyTarget: parsed.goals?.useInbodyTarget !== undefined ? parsed.goals.useInbodyTarget : true
+            useInbodyTarget: parsed.goals?.useInbodyTarget !== undefined ? parsed.goals.useInbodyTarget : true,
+            useWeeklyBank: parsed.goals?.useWeeklyBank !== undefined ? parsed.goals.useWeeklyBank : true,
+            useAdaptiveTdee: parsed.goals?.useAdaptiveTdee !== undefined ? parsed.goals.useAdaptiveTdee : true
           },
           modeGoals: {
             rest:   { ...DEFAULT_MODE_GOALS.rest,   ...(parsed.modeGoals?.rest || {}) },
@@ -1433,22 +1836,37 @@
             ...(parsed.api || {}),
             autoFallback: parsed.api?.autoFallback !== undefined ? parsed.api.autoFallback : true
           },
+          weekdayRoutine: Array.isArray(parsed.weekdayRoutine) && parsed.weekdayRoutine.length
+            ? parsed.weekdayRoutine
+            : JSON.parse(JSON.stringify(DEFAULT_WEEKDAY_ROUTINE)),
+          weeklySavingsByDate: parsed.weeklySavingsByDate || {},
+          dailyWeights: parsed.dailyWeights || {},
+          fridgeItems: Array.isArray(parsed.fridgeItems) ? parsed.fridgeItems : [],
           dayModeByDate: parsed.dayModeByDate || {},
           exercisesByDate: parsed.exercisesByDate || {},
           savedMachines: Array.isArray(parsed.savedMachines) && parsed.savedMachines.length
-            ? parsed.savedMachines
-            : JSON.parse(JSON.stringify(DEFAULT_MACHINES))
+            ? parsed.savedMachines.map(m => ({
+                ...m,
+                weightMode: m.weightMode || 'total',
+                lastWeightL: m.lastWeightL ?? (m.lastWeight || 0),
+                lastWeightR: m.lastWeightR ?? (m.lastWeight || 0),
+                lastRepsL: m.lastRepsL ?? (m.lastReps || 12),
+                lastRepsR: m.lastRepsR ?? (m.lastReps || 12)
+              }))
+            : JSON.parse(JSON.stringify(DEFAULT_STATE.savedMachines))
         };
 
-        if (!parsed.version || parsed.version < 4) {
+        // Ensure existing exercises have weightMode default
+        Object.keys(merged.exercisesByDate).forEach(d => {
+          merged.exercisesByDate[d] = (merged.exercisesByDate[d] || []).map(x => ({
+            ...x,
+            weightMode: x.weightMode || 'total'
+          }));
+        });
+
+        if (!parsed.version || parsed.version < 5) {
           if (merged.api.model === 'gemini-3.8-flash') merged.api.model = 'gemini-3.5-flash-lite';
-          if (!Array.isArray(merged.presets) || merged.presets.length < 8) {
-            const exist = new Set((merged.presets || []).map(p => p.name));
-            const next = (merged.presets || []).map(p => ({ cat: p.cat || '단백질/간식', ...p }));
-            DEFAULT_PRESETS.forEach(dp => { if (!exist.has(dp.name)) next.push(dp); });
-            merged.presets = next;
-          }
-          merged.version = 4;
+          merged.version = 5;
         }
         return merged;
       } catch (e) {
@@ -1499,6 +1917,7 @@
       if (tabName === 'workout') renderWorkout();
       if (tabName === 'inbody') renderInbody();
       if (tabName === 'settings') renderSettings();
+      renderRestTimerUI();
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -1535,7 +1954,24 @@
 
     function calcExerciseVolume(x) {
       if (Array.isArray(x.setDetails) && x.setDetails.length) {
-        return x.setDetails.reduce((s, r) => s + (Number(r.weight) || 0) * (Number(r.reps) || 0), 0);
+        return x.setDetails.reduce((s, r) => {
+          if (x.weightMode === 'split') {
+            const wL = Number(r.weightL ?? r.weight) || 0;
+            const wR = Number(r.weightR ?? r.weight) || 0;
+            const rL = Number(r.repsL ?? r.reps) || 0;
+            const rR = Number(r.repsR ?? r.reps) || 0;
+            return s + (wL * rL) + (wR * rR);
+          }
+          return s + (Number(r.weight) || 0) * (Number(r.reps) || 0);
+        }, 0);
+      }
+      if (x.weightMode === 'split') {
+        const wL = Number(x.weightL ?? x.weight) || 0;
+        const wR = Number(x.weightR ?? x.weight) || 0;
+        const rL = Number(x.repsL ?? x.reps) || 0;
+        const rR = Number(x.repsR ?? x.reps) || 0;
+        const sets = Number(x.sets) || 1;
+        return ((wL * rL) + (wR * rR)) * sets;
       }
       return (Number(x.weight) || 0) * (Number(x.reps) || 0) * (Number(x.sets) || 0);
     }
@@ -1543,6 +1979,57 @@
     function calcExerciseSets(x) {
       if (Array.isArray(x.setDetails) && x.setDetails.length) return x.setDetails.length;
       return Number(x.sets) || 1;
+    }
+
+    function getEffectiveWeightNum(x) {
+      if (x.weightMode === 'split') {
+        const wL = Number(x.weightL ?? x.weight) || 0;
+        const wR = Number(x.weightR ?? x.weight) || 0;
+        return Math.round(((wL + wR) / 2) * 100) / 100;
+      }
+      return Number(x.weight) || 0;
+    }
+
+    function formatMachineWeightSpec(m) {
+      if (m.weightMode === 'split') {
+        const wL = Number(m.lastWeightL ?? m.lastWeight) || 0;
+        const wR = Number(m.lastWeightR ?? m.lastWeight) || 0;
+        const rL = Number(m.lastRepsL ?? m.lastReps) || 12;
+        const rR = Number(m.lastRepsR ?? m.lastReps) || 12;
+        const repPart = rL === rR ? `${rL}×${m.lastSets}` : `L${rL}/R${rR}×${m.lastSets}`;
+        return wL === wR
+          ? `좌우각 ${wL}kg · ${repPart}`
+          : `L${wL}/R${wR}kg · ${repPart}`;
+      }
+      return m.lastWeight > 0 ? `총 ${m.lastWeight}kg · ${m.lastReps}×${m.lastSets}` : `맨몸 · ${m.lastReps}×${m.lastSets}`;
+    }
+
+    function formatExerciseSummary(x) {
+      if (Array.isArray(x.setDetails) && x.setDetails.length) {
+        if (x.weightMode === 'split') {
+          return x.setDetails.map((r, i) => {
+            const wL = r.weightL ?? r.weight ?? 0, wR = r.weightR ?? r.weight ?? 0;
+            const rL = r.repsL ?? r.reps ?? 0, rR = r.repsR ?? r.reps ?? 0;
+            return `${i+1}S:L${wL}(${rL})/R${wR}(${rR})`;
+          }).join(' · ');
+        }
+        return x.setDetails.map((r, i) => `${i + 1}S:${r.weight ? r.weight + 'kg×' : ''}${r.reps}개`).join(' / ');
+      }
+      if (x.weightMode === 'split') {
+        const wL = Number(x.weightL ?? x.weight) || 0, wR = Number(x.weightR ?? x.weight) || 0;
+        const rL = Number(x.repsL ?? x.reps) || 0, rR = Number(x.repsR ?? x.reps) || 0;
+        const rTxt = rL === rR ? `${rL}개` : `L${rL}/R${rR}개`;
+        const wTxt = wL === wR ? `좌·우 각 ${wL}kg (합 ${wL + wR}kg)` : `L ${wL}kg / R ${wR}kg (합 ${wL + wR}kg)`;
+        return `${wTxt} · ${rTxt} × ${x.sets}세트`;
+      }
+      return `${x.weight > 0 ? '총 ' + x.weight + 'kg' : '맨몸'} · ${x.reps}개 × ${x.sets}세트`;
+    }
+
+    function hasAsymmetry(x) {
+      if (x.weightMode !== 'split') return false;
+      const wL = Number(x.weightL ?? x.weight) || 0, wR = Number(x.weightR ?? x.weight) || 0;
+      const rL = Number(x.repsL ?? x.reps) || 0, rR = Number(x.repsR ?? x.reps) || 0;
+      return wL !== wR || rL !== rR;
     }
 
     // Calculate actual estimated workout energy burn from today's logged exercises + activity chips
@@ -1562,7 +2049,7 @@
         totalVol += vol;
         if (x.muscle === '유산소') {
           exBurn += Math.min(250, sets * 25);
-        } else if (x.weight > 0) {
+        } else if (getEffectiveWeightNum(x) > 0) {
           // Resistance machine/free-weight working set + EPOC estimate (~11 kcal/set + volume factor)
           exBurn += sets * 11 + Math.min(40, vol / 160);
         } else {
@@ -1741,44 +2228,251 @@
       state.goals.baseTdee = profile.baseTdee;
     }
 
-    // Get LIVE organic goals for a specific date (combines InBody + Actual Logged Workout Volume OR Selected Mode!)
-    function getOrganicDayTarget(dateStr = currentDate) {
+
+    /* ================= v5 DATE / WEIGHT SMA-7 / ADAPTIVE TDEE / WEEKLY BANK / FRIDGE / OVERLOAD ================= */
+    function addDaysStr(dateStr, delta) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d + delta);
+      return `${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}-${String(dt.getDate()).padStart(2,'0')}`;
+    }
+
+    function daysDiff(a, b) {
+      const [ay, am, ad] = a.split('-').map(Number);
+      const [by, bm, bd] = b.split('-').map(Number);
+      return Math.round((new Date(by, bm - 1, bd) - new Date(ay, am - 1, ad)) / 86400000);
+    }
+
+    function getMondayOfWeek(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const day = dt.getDay(); // 0=Sun..6=Sat
+      const diff = day === 0 ? -6 : 1 - day;
+      return addDaysStr(dateStr, diff);
+    }
+
+    function getWeekDates(dateStr) {
+      const mon = getMondayOfWeek(dateStr);
+      return Array.from({ length: 7 }, (_, i) => addDaysStr(mon, i));
+    }
+
+    function computeDailyWeightStats(upToDate = currentDate) {
+      const keys = Object.keys(state.dailyWeights || {}).filter(d => d <= upToDate && isNum(state.dailyWeights[d])).sort();
+      const series = keys.map(d => {
+        const w = Number(state.dailyWeights[d]);
+        // 7-day rolling average (all entries in [d-6, d])
+        const win = keys.filter(k => k <= d && daysDiff(k, d) <= 6).map(k => Number(state.dailyWeights[k]));
+        const sma7 = Math.round((win.reduce((a, b) => a + b, 0) / win.length) * 100) / 100;
+        return { date: d, weight: w, sma7 };
+      });
+      const latest = series.length ? series[series.length - 1] : null;
+      return { series, latest };
+    }
+
+    function computeAdaptiveTdeeCalibration(upToDate = currentDate) {
+      const profile = computeInbodyBaseProfile();
+      const { series } = computeDailyWeightStats(upToDate);
+      const recent = series.filter(p => daysDiff(p.date, upToDate) <= 35);
+      if (recent.length < 6) {
+        return { ready: false, offset: 0, reason: `공복 체중 데이터 수집 중 (${recent.length}/6회 · 최소 10일 간격 필요)`, formulaBase: profile.baseTdee, count: recent.length, span: 0 };
+      }
+      const first = recent[0], last = recent[recent.length - 1];
+      const span = daysDiff(first.date, last.date);
+      if (span < 10) {
+        return { ready: false, offset: 0, reason: `기간 수집 중 (${span}/10일 경과)`, formulaBase: profile.baseTdee, count: recent.length, span };
+      }
+
+      // Collect logged meal days inside [first.date, last.date] with kcal >= 800
+      let sumIntake = 0, intakeDays = 0, sumFormulaTdee = 0;
+      for (let i = 0; i <= span; i++) {
+        const d = addDaysStr(first.date, i);
+        const tot = getDayTotals(d);
+        if (tot.kcal >= 800) {
+          sumIntake += tot.kcal;
+          const work = getActualWorkoutBurn(d);
+          const mode = getDayMode(d);
+          const burn = work.hasLoggedData ? work.burnKcal : MODE_META[mode].presetBurn;
+          sumFormulaTdee += profile.baseTdee + burn;
+          intakeDays++;
+        }
+      }
+      if (intakeDays < 7) {
+        return { ready: false, offset: 0, reason: `식단 기록일 수집 중 (${intakeDays}/7일 · 800kcal 이상)`, formulaBase: profile.baseTdee, count: recent.length, span, intakeDays };
+      }
+
+      const avgIntake = sumIntake / intakeDays;
+      const avgFormulaTdee = sumFormulaTdee / intakeDays;
+      const weightDelta = last.sma7 - first.sma7; // negative = loss
+      const rawEstAvgTdee = avgIntake - (weightDelta * 7700) / span;
+      const rawDiff = rawEstAvgTdee - avgFormulaTdee;
+      // Smoothly damp (0.55) & clamp within [-350, +350] to avoid noisy spikes
+      const offset = Math.max(-350, Math.min(350, Math.round((rawDiff * 0.55) / 10) * 10));
+
+      return {
+        ready: true,
+        offset,
+        rawEstAvgTdee: Math.round(rawEstAvgTdee / 10) * 10,
+        avgFormulaTdee: Math.round(avgFormulaTdee / 10) * 10,
+        avgIntake: Math.round(avgIntake),
+        weightDelta: Math.round(weightDelta * 100) / 100,
+        span,
+        intakeDays,
+        formulaBase: profile.baseTdee,
+        calibratedBase: profile.baseTdee + offset
+      };
+    }
+
+    function getRawDayTargetNoBank(dateStr = currentDate) {
       const mode = getDayMode(dateStr);
       const profile = computeInbodyBaseProfile();
       const actualWork = getActualWorkoutBurn(dateStr);
+      const cal = state.goals.useAdaptiveTdee ? computeAdaptiveTdeeCalibration(currentDate) : { ready: false, offset: 0 };
+      const adjProfile = cal.ready ? { ...profile, baseTdee: profile.baseTdee + cal.offset } : profile;
 
       if (!state.goals.autoInbodyGoal) {
         const mg = state.modeGoals[mode] || DEFAULT_MODE_GOALS.weight;
-        return {
-          ...mg,
-          mode,
-          profile,
-          actualWork,
-          usedBurnKcal: actualWork.hasLoggedData ? actualWork.burnKcal : MODE_META[mode].presetBurn,
-          isLiveWorkoutAdjusted: false,
-          isAuto: false
-        };
+        return { ...mg, mode, profile: adjProfile, actualWork, usedBurnKcal: actualWork.hasLoggedData ? actualWork.burnKcal : MODE_META[mode].presetBurn, adaptiveOffset: 0, isAuto: false, isLiveWorkoutAdjusted: false };
       }
 
-      // If user actually logged exercises/activities today, use actual workout burn (blended cleanly);
-      // otherwise use the selected mode's preset burn
       const useActual = actualWork.hasLoggedData && actualWork.burnKcal > 0;
       const effectiveBurn = useActual ? actualWork.burnKcal : MODE_META[mode].presetBurn;
-      const calc = computeMacrosForBurn(profile, effectiveBurn, mode);
+      const calc = computeMacrosForBurn(adjProfile, effectiveBurn, mode);
+      return {
+        kcal: calc.kcal, carb: calc.carb, prot: calc.prot, fat: calc.fat,
+        dayTdee: calc.dayTdee, deficit: calc.deficit,
+        mode, profile: adjProfile, actualWork, usedBurnKcal: effectiveBurn,
+        adaptiveOffset: cal.ready ? cal.offset : 0,
+        isLiveWorkoutAdjusted: useActual, isAuto: true
+      };
+    }
+
+    function computeWeeklyBudget(dateStr = currentDate) {
+      const weekDates = getWeekDates(dateStr);
+      const todayIdx = weekDates.indexOf(dateStr);
+      let weekTotalBudget = 0;
+      let weekTotalEaten = 0;
+      let pastLoggedBalance = 0; // positive = saved, negative = exceeded
+      let loggedPastDays = 0;
+      let todayEaten = 0;
+
+      weekDates.forEach((d, idx) => {
+        const raw = getRawDayTargetNoBank(d);
+        const tot = getDayTotals(d);
+        weekTotalBudget += raw.kcal;
+        weekTotalEaten += tot.kcal;
+        if (idx < todayIdx && (state.mealsByDate[d] || []).length > 0 && tot.kcal > 0) {
+          pastLoggedBalance += (raw.kcal - tot.kcal);
+          loggedPastDays++;
+        }
+        if (idx === todayIdx) todayEaten = tot.kcal;
+      });
+
+      const remainingDaysCount = Math.max(1, 7 - todayIdx);
+      const rawTodayAdj = Math.round(pastLoggedBalance / remainingDaysCount);
+      const bankAdjPerDay = Math.max(-280, Math.min(250, rawTodayAdj));
+      const todayVoluntarySaving = Number(state.weeklySavingsByDate?.[dateStr] || 0);
 
       return {
-        kcal: calc.kcal,
-        carb: calc.carb,
-        prot: calc.prot,
-        fat: calc.fat,
-        dayTdee: calc.dayTdee,
-        deficit: calc.deficit,
-        mode,
-        profile,
-        actualWork,
-        usedBurnKcal: effectiveBurn,
-        isLiveWorkoutAdjusted: useActual,
-        isAuto: true
+        weekDates,
+        monStr: weekDates[0],
+        sunStr: weekDates[6],
+        weekTotalBudget: Math.round(weekTotalBudget),
+        weekTotalEaten: Math.round(weekTotalEaten),
+        pastLoggedBalance: Math.round(pastLoggedBalance),
+        loggedPastDays,
+        remainingDaysCount,
+        bankAdjPerDay,
+        todayVoluntarySaving,
+        netBalanceSoFar: Math.round(pastLoggedBalance + (todayEaten > 0 ? getRawDayTargetNoBank(dateStr).kcal - todayEaten : 0))
+      };
+    }
+
+    // Progressive Overload check for a machine (looks at last 2+ distinct session dates)
+    function getMachineOverloadStatus(machineName) {
+      const dates = Object.keys(state.exercisesByDate || {}).filter(d => d <= currentDate).sort();
+      const sessions = [];
+      dates.forEach(d => {
+        const matched = (state.exercisesByDate[d] || []).filter(x => x.name === machineName);
+        if (!matched.length) return;
+        const best = matched[matched.length - 1];
+        sessions.push({
+          date: d,
+          rec: best,
+          effWeight: getEffectiveWeightNum(best),
+          totalVol: matched.reduce((s, r) => s + calcExerciseVolume(r), 0),
+          totalSets: matched.reduce((s, r) => s + calcExerciseSets(r), 0)
+        });
+      });
+      if (sessions.length < 2) return { ready: false, count: sessions.length, badge: '' };
+      const prev = sessions[sessions.length - 2];
+      const last = sessions[sessions.length - 1];
+
+      if (last.rec.weightMode === 'split' && hasAsymmetry(last.rec)) {
+        const wL = Number(last.rec.weightL ?? last.rec.weight) || 0;
+        const wR = Number(last.rec.weightR ?? last.rec.weight) || 0;
+        const weakSide = wL < wR ? '왼쪽(L)' : (wR < wL ? '오른쪽(R)' : '횟수 적은 쪽');
+        return { ready: true, count: sessions.length, badge: `⚠️ ${weakSide} 균형 먼저!` };
+      }
+
+      if (Math.abs(last.effWeight - prev.effWeight) < 0.1 && last.totalVol >= prev.totalVol && last.totalSets >= prev.totalSets) {
+        if (last.effWeight === 0) {
+          return { ready: true, count: sessions.length, badge: '🔥 정체 방지: +1~2회 도전!' };
+        }
+        if (last.rec.weightMode === 'split') {
+          return { ready: true, count: sessions.length, badge: '🔥 각 +1~2kg 또는 +1회!' };
+        }
+        return { ready: true, count: sessions.length, badge: '🔥 +2.5kg 또는 +1회 도전!' };
+      }
+
+      if (last.totalVol > prev.totalVol) {
+        return { ready: false, count: sessions.length, badge: '↑ 볼륨 상승 중' };
+      }
+      return { ready: false, count: sessions.length, badge: '' };
+    }
+
+    // Fridge D-day helper
+    function getFridgeDaysLeft(expiryStr) {
+      if (!expiryStr) return null;
+      return daysDiff(currentDate, expiryStr);
+    }
+
+    function getSortedFridgeItems() {
+      return [...(state.fridgeItems || [])]
+        .filter(it => Number(it.amount) > 0)
+        .sort((a, b) => {
+          const da = a.expiry ? getFridgeDaysLeft(a.expiry) : 999;
+          const db = b.expiry ? getFridgeDaysLeft(b.expiry) : 999;
+          return da - db;
+        });
+    }
+
+    function getExpiringFridgeItems(maxDays = 2) {
+      return getSortedFridgeItems().filter(it => it.expiry && getFridgeDaysLeft(it.expiry) <= maxDays);
+    }
+
+    function getOrganicDayTarget(dateStr = currentDate) {
+      const base = getRawDayTargetNoBank(dateStr);
+      const wb = computeWeeklyBudget(dateStr);
+
+      if (!state.goals.useWeeklyBank && !wb.todayVoluntarySaving) {
+        return { ...base, weeklyBankAdj: 0, voluntarySaving: 0, weeklyBudget: wb };
+      }
+      const adj = state.goals.useWeeklyBank ? wb.bankAdjPerDay : 0;
+      const netDelta = adj - wb.todayVoluntarySaving;
+      if (netDelta === 0) {
+        return { ...base, weeklyBankAdj: 0, voluntarySaving: 0, weeklyBudget: wb };
+      }
+
+      // Safely adjust kcal & carbs first (preserve protein strictly, never below BMR)
+      const safeKcal = Math.round(Math.max(base.profile.bmr, base.kcal + netDelta) / 10) * 10;
+      const actualDelta = safeKcal - base.kcal;
+      const adjCarb = Math.max(85, Math.round(base.carb + (actualDelta / 4)));
+      return {
+        ...base,
+        kcal: safeKcal,
+        carb: adjCarb,
+        weeklyBankAdj: adj,
+        voluntarySaving: wb.todayVoluntarySaving,
+        weeklyBudget: wb
       };
     }
 
@@ -1809,30 +2503,44 @@
       const hour = new Date().getHours();
 
       const p = target.profile;
-      const formula = `BMR ${p.bmr} → 유지 ${p.baseTdee} + 운동 ${target.usedBurnKcal} ${target.deficit <= 0 ? target.deficit : '+' + target.deficit} = ${target.kcal}kcal`;
+      const bankNote = (target.weeklyBankAdj || target.voluntarySaving)
+        ? ` (주간이월 ${target.weeklyBankAdj >= 0 ? '+' : ''}${target.weeklyBankAdj}${target.voluntarySaving ? ', 저축 -' + target.voluntarySaving : ''})`
+        : '';
+      const adapNote = target.adaptiveOffset ? ` [대사보정 ${target.adaptiveOffset > 0 ? '+' : ''}${target.adaptiveOffset}]` : '';
+      const formula = `BMR ${p.bmr} → 유지 ${p.baseTdee}${adapNote} + 운동 ${target.usedBurnKcal} ${target.deficit <= 0 ? target.deficit : '+' + target.deficit}${bankNote} = ${target.kcal}kcal`;
+
+      const expiring = getExpiringFridgeItems(2);
 
       // 1) Meal-side complementary message
       let mealMsg = '';
       let isWarn = false;
       const actions = [];
 
+      if (expiring.length) {
+        const first = expiring[0];
+        const dd = getFridgeDaysLeft(first.expiry);
+        const ddTxt = dd < 0 ? `만료 ${Math.abs(dd)}일` : (dd === 0 ? 'D-DAY' : `D-${dd}`);
+        mealMsg = `🧊 냉장고 임박 재료: [${first.name} ${first.amount}${first.unit || 'g'} · ${ddTxt}]! 오늘 식단에 우선 소진하는 레시피를 추천합니다. `;
+        actions.push({ label: '🍳 임박 재료 AI 레시피', fn: "switchTab('coach'); requestAiMealCoach();" });
+      }
+
       if (remKcal < -180) {
         isWarn = true;
         const excess = Math.abs(remKcal);
-        mealMsg = `오늘 목표보다 +${excess}kcal 초과했습니다. 내일 휴식일 탄수화물을 25~30g 줄이거나, 오늘 가벼운 걷기/유산소 ${Math.min(45, Math.max(20, Math.round(excess / 8)))}분으로 상쇄를 추천합니다.`;
+        mealMsg += `오늘 목표보다 +${excess}kcal 초과했습니다. 주간 예산 분산으로 남은 요일에 자동 반영되며, 오늘 걷기 ${Math.min(45, Math.max(20, Math.round(excess / 8)))}분 보완을 추천합니다.`;
         actions.push({ label: '🏋️ 운동 보완 AI 추천', fn: "switchTab('coach'); requestAiWorkoutCoach();" });
       } else if (target.actualWork.totalSets >= 12 && remProt > 25) {
-        mealMsg = `오늘 ${target.actualWork.totalSets}세트(${target.actualWork.totalVol.toLocaleString()}kg) 운동 반영 완료! 근손실 방지를 위해 남은 단백질 +${remProt}g과 탄수화물 ${remCarb > 0 ? '+' + remCarb + 'g' : '유지'}를 저녁에 채워주세요.`;
-        actions.push({ label: '🍽️ 남은 단탄지 레시피', fn: "switchTab('coach'); requestAiMealCoach();" });
+        mealMsg += `오늘 ${target.actualWork.totalSets}세트(${target.actualWork.totalVol.toLocaleString()}kg) 운동 반영 완료! 근손실 방지를 위해 남은 단백질 +${remProt}g과 탄수 ${remCarb > 0 ? '+' + remCarb + 'g' : '유지'}를 채워주세요.`;
+        if (!expiring.length) actions.push({ label: '🍽️ 남은 단탄지 레시피', fn: "switchTab('coach'); requestAiMealCoach();" });
       } else if (hour >= 15 && hour <= 19 && target.actualWork.totalSets === 0 && totals.carb < 90 && totals.kcal > 0) {
-        mealMsg = `현재 탄수화물(${Math.round(totals.carb)}g)이 낮은 편입니다. 퇴근 후 웨이트(${splitStats.recommendedSplit} 추천) 예정이라면 운동 1시간 전 바나나·현미밥 소량으로 힘을 채우세요.`;
+        mealMsg += `탄수화물(${Math.round(totals.carb)}g)이 낮은 편입니다. 퇴근 후 웨이트(${splitStats.recommendedSplit} 추천) 예정이면 운동 1시간 전 간단히 보충하세요.`;
         actions.push({ label: '🏋️ 오늘 운동 기록', fn: "switchTab('workout')" });
       } else if (!p.hasInbody) {
-        mealMsg = `인바디 결과지 사진을 1장만 등록하면 적정체중·기초대사량에 맞춰 칼로리와 단탄지가 자동 정밀 세팅됩니다.`;
+        mealMsg += `인바디 결과지 사진이나 아침 공복 체중을 등록하면 대사량·칼로리가 훨씬 정밀해집니다.`;
         actions.push({ label: '📷 인바디 등록', fn: "switchTab('inbody')" });
-      } else {
+      } else if (!mealMsg) {
         const gapStr = p.weightGap > 0 ? `적정체중(${p.refTargetWeight}kg)까지 -${p.weightGap}kg` : `적정체중(${p.refTargetWeight}kg) 도달`;
-        mealMsg = `${gapStr} · ${p.phaseName} 진행 중. 오늘 남은 단백질 +${Math.max(0, remProt)}g, 탄수 +${Math.max(0, remCarb)}g 채우면 베스트입니다.`;
+        mealMsg = `${gapStr} · ${p.phaseName}. 오늘 남은 단백질 +${Math.max(0, remProt)}g, 탄수 +${Math.max(0, remCarb)}g 채우면 베스트입니다.`;
         actions.push({ label: '🍽️ AI 식단 추천', fn: "switchTab('coach')" });
       }
 
@@ -1927,11 +2635,17 @@
       document.getElementById('dateLabel').textContent = formatKoreanDate(currentDate);
       document.getElementById('dateSub').textContent = currentDate === getTodayStr() ? '오늘 기록 중' : '탭하여 오늘로 이동';
 
+      // Highlight Sunday Weekly Report button
+      const [cy, cm, cd] = currentDate.split('-').map(Number);
+      const isSun = new Date(cy, cm - 1, cd).getDay() === 0;
+      const repBtn = document.getElementById('weeklyReportTopBtn');
+      repBtn.classList.toggle('sunday', isSun);
+      repBtn.textContent = isSun ? '📊 일요일 결산!' : '📊 주간결산';
+
       const advice = buildOrganicAdvice(currentDate);
       const g = advice.target;
       const t = advice.totals;
 
-      // Organic Briefing Box
       const orgBox = document.getElementById('todayOrganicBox');
       orgBox.classList.toggle('warn', advice.isWarn);
       document.getElementById('organicPhaseBadge').textContent = `⚡ ${g.profile.phaseName}`;
@@ -1941,7 +2655,6 @@
         `<button class="btn btn-outline btn-xs" style="background:#fff;" onclick="${a.fn}">${a.label}</button>`
       ).join('');
 
-      // Mode buttons
       ['rest', 'light', 'weight', 'double'].forEach(m => {
         const el = document.getElementById(`modeKcal_${m}`);
         if (el) el.textContent = `${state.modeGoals[m].kcal}`;
@@ -1951,9 +2664,13 @@
       });
 
       document.getElementById('sumKcal').textContent = Math.round(t.kcal).toLocaleString();
-      document.getElementById('goalKcalBreakdown').textContent = g.isLiveWorkoutAdjusted
-        ? `목표 ${g.kcal.toLocaleString()}kcal (실제운동 +${g.usedBurnKcal})`
-        : `목표 ${g.kcal.toLocaleString()}kcal`;
+      const extraTag = [];
+      if (g.isLiveWorkoutAdjusted) extraTag.push(`운동 +${g.usedBurnKcal}`);
+      if (g.weeklyBankAdj) extraTag.push(`이월 ${g.weeklyBankAdj > 0 ? '+' : ''}${g.weeklyBankAdj}`);
+      if (g.voluntarySaving) extraTag.push(`저축 -${g.voluntarySaving}`);
+      document.getElementById('goalKcalBreakdown').textContent = extraTag.length
+        ? `목표 ${g.kcal.toLocaleString()} (${extraTag.join(', ')})`
+        : `목표 ${g.kcal.toLocaleString()} kcal`;
 
       const remKcal = Math.round(g.kcal - t.kcal);
       const remKcalVal = document.getElementById('remKcalVal');
@@ -1977,6 +2694,51 @@
       renderMacroBox('Prot', t.prot, g.prot);
       renderMacroBox('Fat', t.fat, g.fat);
 
+      // Weekly Budget Bar
+      const wb = g.weeklyBudget || computeWeeklyBudget(currentDate);
+      document.getElementById('weeklyBudgetTitle').textContent = `📅 이번 주 예산 (${wb.monStr.slice(5)}~${wb.sunStr.slice(5)})`;
+      const wbPct = Math.min(100, Math.round((wb.weekTotalEaten / Math.max(1, wb.weekTotalBudget)) * 100));
+      const wbFill = document.getElementById('weeklyBudgetFill');
+      wbFill.style.width = `${wbPct}%`;
+      wbFill.style.background = wb.netBalanceSoFar < -100 ? 'var(--rose)' : 'var(--blue)';
+      const badgeEl = document.getElementById('weeklyBankBadge');
+      if (wb.netBalanceSoFar >= 0) {
+        badgeEl.textContent = `여유 저축 +${wb.netBalanceSoFar.toLocaleString()}kcal`;
+        badgeEl.style.color = 'var(--accent-dark)';
+      } else {
+        badgeEl.textContent = `누적 초과 ${wb.netBalanceSoFar.toLocaleString()}kcal`;
+        badgeEl.style.color = 'var(--rose)';
+      }
+      document.getElementById('weeklyBudgetDetail').textContent =
+        `섭취 ${wb.weekTotalEaten.toLocaleString()} / ${wb.weekTotalBudget.toLocaleString()}kcal · 남은 ${wb.remainingDaysCount}일(${state.goals.useWeeklyBank ? '일 ' + (wb.bankAdjPerDay >= 0 ? '+' : '') + wb.bankAdjPerDay + 'kcal 분산' : '분산 OFF'})`;
+      const saveBtn = document.getElementById('saveForEventBtn');
+      if (wb.todayVoluntarySaving > 0) {
+        saveBtn.textContent = `✓ 오늘 -${wb.todayVoluntarySaving} 저축 중 (취소)`;
+        saveBtn.style.borderColor = 'var(--accent)';
+        saveBtn.style.color = 'var(--accent-dark)';
+      } else {
+        saveBtn.textContent = '+ 약속 전날 -150 저축';
+        saveBtn.style.borderColor = '';
+        saveBtn.style.color = '';
+      }
+
+      // Fast Morning Weight
+      const wStats = computeDailyWeightStats(currentDate);
+      const qInp = document.getElementById('quickWeightInput');
+      if (state.dailyWeights[currentDate] != null) qInp.value = state.dailyWeights[currentDate];
+      else qInp.value = '';
+      const qMeta = document.getElementById('fastWeightMeta');
+      if (wStats.latest) {
+        qMeta.textContent = `최근 ${wStats.latest.weight}kg · 7일 평균 ${wStats.latest.sma7}kg`;
+      } else {
+        qMeta.textContent = '1초 기록 → 7일 평균·대사량 자동 보정';
+      }
+
+      // Weekday Routine Summary
+      const rTot = state.weekdayRoutine.reduce((a, r) => ({ kcal: a.kcal + (Number(r.kcal)||0), prot: a.prot + (Number(r.prot)||0) }), { kcal: 0, prot: 0 });
+      document.getElementById('routineSummaryMeta').textContent = `(${state.weekdayRoutine.length}종 · ${Math.round(rTot.kcal)}kcal / 단${Math.round(rTot.prot)}g)`;
+
+      renderFridgeList();
       renderQuickPresetsStrip();
       renderMealList();
       updateApiBadge();
@@ -2147,6 +2909,28 @@
         document.getElementById('mType').value = guessMealType();
         ['mName', 'mKcal', 'mCarb', 'mProt', 'mFat', 'mNote'].forEach(id => document.getElementById(id).value = '');
       }
+      // Populate fridge deduction selector
+      const frRow = document.getElementById('mFridgeDeductRow');
+      const frSel = document.getElementById('mFridgeItem');
+      const frItems = getSortedFridgeItems();
+      if (!editId && frItems.length) {
+        frRow.style.display = 'grid';
+        frSel.innerHTML = '<option value="">차감 안 함</option>' + frItems.map(it =>
+          `<option value="${it.id}">${escapeHtml(it.name)} (남음 ${it.amount}${it.unit || 'g'})</option>`
+        ).join('');
+        document.getElementById('mFridgeAmt').value = '';
+        // Auto-match by name if AI analyzed or prefilled
+        if (prefill?.name) {
+          const hit = frItems.find(it => prefill.name.includes(it.name));
+          if (hit) {
+            frSel.value = hit.id;
+            const gm = String(prefill.name + ' ' + (prefill.note || '')).match(/(\d{2,4})\s*g/i);
+            if (gm) document.getElementById('mFridgeAmt').value = gm[1];
+          }
+        }
+      } else {
+        frRow.style.display = 'none';
+      }
       document.getElementById('mealModal').classList.add('open');
     }
 
@@ -2189,6 +2973,12 @@
         if (idx >= 0) state.mealsByDate[currentDate][idx] = record;
       } else {
         state.mealsByDate[currentDate].push(record);
+      }
+      // Optional fridge deduction
+      if (!editId) {
+        const fid = document.getElementById('mFridgeItem')?.value;
+        const famt = parseFloat(document.getElementById('mFridgeAmt')?.value);
+        if (fid && famt > 0) deductFridgeItem(fid, famt, true);
       }
       persist(); closeModal('mealModal'); renderToday(); showToast('식단이 저장되었습니다.');
     }
@@ -2530,14 +3320,21 @@
       const exList = state.exercisesByDate[currentDate] || [];
       const styles = [...document.querySelectorAll('.cook-chips .check-chip.selected')].map(b => b.textContent).join(', ');
       const extra = document.getElementById('coachPromptExtra').value.trim();
+      const fridgeCtx = getSortedFridgeItems().slice(0, 6).map(it => {
+        const dd = it.expiry ? getFridgeDaysLeft(it.expiry) : null;
+        return `${it.name} ${it.amount}${it.unit || 'g'}${dd !== null ? '(D' + (dd >= 0 ? '-' + dd : '+' + Math.abs(dd)) + ')' : ''}`;
+      }).join(', ');
+      const wb = g.weeklyBudget || computeWeeklyBudget(currentDate);
 
       const prompt = `당신은 인바디·운동량·식사를 통합 설계하는 한국어 퍼스널 영양 코치입니다. 인사말 없이 바로 핵심만 답하세요.
 [인바디] 체중 ${p.weight}kg, ${p.targetSource} ${p.refTargetWeight}kg, BMR ${p.bmr}kcal, 지방조절 ${p.fatCtrl ?? '-'}kg, 근육조절 ${p.muscleCtrl ?? '-'}kg (${p.phaseName})
-[오늘 운동량] ${g.actualWork.exCount}종목 ${g.actualWork.totalSets}세트 (추정 소모 +${g.usedBurnKcal}kcal): ${exList.map(x => `${x.name} ${x.weight}kg ${x.reps}x${x.sets}`).join(', ') || MODE_META[g.mode].label}
+[오늘 운동량] ${g.actualWork.exCount}종목 ${g.actualWork.totalSets}세트 (추정 소모 +${g.usedBurnKcal}kcal): ${exList.map(x => `${x.name} (${formatExerciseSummary(x)})`).join(', ') || MODE_META[g.mode].label}
 [유기적 목표] ${g.kcal}kcal (탄${g.carb}g / 단${g.prot}g / 지${g.fat}g)
 [현재 섭취] ${Math.round(t.kcal)}kcal (탄${t.carb}g / 단${t.prot}g / 지${t.fat}g)
 [남은 영양소] ${Math.round(g.kcal - t.kcal)}kcal (탄${Math.round(g.carb - t.carb)}g / 단${Math.round(g.prot - t.prot)}g / 지${Math.round(g.fat - t.fat)}g)
 [오늘 식사] ${meals.map(m => `${m.mealType}:${m.name}`).join(', ') || '없음'}
+[주간 칼로리 예산] 누적 ${wb.netBalanceSoFar >= 0 ? '저축 +' : '초과 '}${wb.netBalanceSoFar}kcal (오늘 이월보정 ${g.weeklyBankAdj || 0}kcal)
+[냉장고 재고 · 임박순] ${fridgeCtx || '미등록'} (임박 재료 우선 소진 추천!)
 [선호 조리/상황] ${styles || '제한 없음'} / [추가조건] ${extra || '없음'}
 
 출력 형식:
@@ -2553,14 +3350,17 @@
       const g = advice.target, t = advice.totals, p = g.profile;
       const exList = state.exercisesByDate[currentDate] || [];
       const extra = document.getElementById('coachPromptExtra').value.trim();
-      const myMachines = state.savedMachines.map(m => `${m.name}(${m.split},${m.lastWeight}kg ${m.lastReps}x${m.lastSets})`).join(', ');
+      const myMachines = state.savedMachines.map(m => {
+        const ov = getMachineOverloadStatus(m.name);
+        return `${m.name}(${m.split},${formatMachineWeightSpec(m)}${ov.ready ? ' [' + ov.badge + ']' : ''})`;
+      }).join(', ');
       const c = advice.splitStats.counts;
 
       const prompt = `당신은 인바디·오늘 식사 섭취량·최근 운동 이력을 통합 분석하는 한국어 퍼스널 트레이너입니다. 인사말 없이 핵심만 답하세요.
 [인바디] 체중 ${p.weight}kg, ${p.targetSource} ${p.refTargetWeight}kg, 골격근 ${p.muscle ?? '-'}kg, 체지방률 ${p.bodyFatPct ?? '-'}%, 지방조절 ${p.fatCtrl ?? '-'}kg, 근육조절 ${p.muscleCtrl ?? '-'}kg
 [최근 7일 운동 밸런스] 가슴/삼두 ${c['가슴/삼두']}회, 등/이두 ${c['등/이두']}회, 어깨/하체 ${c['어깨/하체']}회, 홈트 ${c['홈트']}회, 볼링 ${c['볼링']}회, 유산소 ${c['유산소']}회
 [오늘 현재 식사 섭취] ${Math.round(t.kcal)} / 목표 ${g.kcal}kcal (탄수 ${Math.round(t.carb)}g, 단백질 ${Math.round(t.prot)}g, 지방 ${Math.round(t.fat)}g)
-[오늘 이미 한 운동] ${exList.map(x => `${x.name} ${x.weight}kg ${x.reps}x${x.sets}`).join(', ') || '아직 없음'}
+[오늘 이미 한 운동] ${exList.map(x => `${x.name} (${formatExerciseSummary(x)})`).join(', ') || '아직 없음'}
 [내가 주로 쓰는 기구함] ${myMachines || '기본 3분할 머신 + 스쿼트'}
 [추가 요청/컨디션] ${extra || '없음'}
 
@@ -2580,20 +3380,26 @@
       renderWorkout();
     }
 
-    // 1-TAP DIRECT LOGGING: Click once -> Immediately added to today's workout & updates calorie goals!
+    // 1-TAP DIRECT LOGGING (supports total & split L/R!)
     function oneTapLogMachine(machineId) {
       const m = state.savedMachines.find(x => x.id === machineId);
       if (!m) return;
       if (!state.exercisesByDate[currentDate]) state.exercisesByDate[currentDate] = [];
 
+      const wm = m.weightMode || 'total';
       state.exercisesByDate[currentDate].push({
         id: 'ex_' + Date.now() + Math.random().toString(16).slice(2, 5),
         machineId: m.id,
         name: m.name,
         muscle: m.muscle || '가슴',
         split: m.split || '가슴/삼두',
+        weightMode: wm,
         weight: Number(m.lastWeight) || 0,
+        weightL: Number(m.lastWeightL ?? m.lastWeight) || 0,
+        weightR: Number(m.lastWeightR ?? m.lastWeight) || 0,
         reps: Number(m.lastReps) || 12,
+        repsL: Number(m.lastRepsL ?? m.lastReps) || 12,
+        repsR: Number(m.lastRepsR ?? m.lastReps) || 12,
         sets: Number(m.lastSets) || 4,
         setDetails: null,
         tip: m.tip || '',
@@ -2606,13 +3412,9 @@
       state.habitsByDate[currentDate] = h;
       autoSyncModeFromWorkout(currentDate);
 
-      persist();
-      renderWorkout();
-      renderToday();
-
+      persist(); renderWorkout(); renderToday();
       const t = getOrganicDayTarget(currentDate);
-      const spec = m.lastWeight > 0 ? `${m.lastWeight}kg ${m.lastReps}×${m.lastSets}` : `맨몸 ${m.lastReps}×${m.lastSets}`;
-      showToast(`✅ '${m.name}' (${spec}) 바로 기록! 식단 목표 ${t.kcal}kcal 연동`);
+      showToast(`✅ '${m.name}' (${formatMachineWeightSpec(m)}) 기록! 식단 ${t.kcal}kcal 연동`);
     }
 
     function openMachineEditor(machineId) {
@@ -2621,7 +3423,14 @@
       openExerciseModal('', {
         machineId: m.id,
         name: m.name, muscle: m.muscle, split: m.split,
-        weight: m.lastWeight ?? 25, reps: m.lastReps ?? 12, sets: m.lastSets ?? 4,
+        weightMode: m.weightMode || 'total',
+        weight: m.lastWeight ?? 25,
+        weightL: m.lastWeightL ?? m.lastWeight ?? 12,
+        weightR: m.lastWeightR ?? m.lastWeight ?? 12,
+        reps: m.lastReps ?? 12,
+        repsL: m.lastRepsL ?? m.lastReps ?? 12,
+        repsR: m.lastRepsR ?? m.lastReps ?? 12,
+        sets: m.lastSets ?? 4,
         tip: m.tip || '', thumb: m.thumb || ''
       });
     }
@@ -2634,29 +3443,37 @@
     async function handleMachinePhoto(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      setLoading(true, '운동 기구 사진 AI 인식 중...', '기구명·타겟 부위 판독 중...');
+      setLoading(true, '운동 기구 사진 AI 인식 중...', '기구명·부위·좌우분리 여부 판독 중...');
       try {
         const { base64, mimeType, thumbUrl } = await compressImage(file, 960, 0.74);
         const prompt = `헬스장 트레이너로서 사진 속 운동 기구를 식별해 순수 JSON 객체만 출력하세요.
 muscleGroup: ["가슴","등","어깨","하체","팔(이두/삼두)","복근/코어","유산소"] 중 1개
 splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] 중 1개
-{"name":"기구 한글명 (영문명)","muscleGroup":"타겟 부위","splitTag":"분할 루틴","suggestedWeight":숫자,"suggestedReps":숫자,"suggestedSets":숫자,"tip":"자세 핵심 1줄"}`;
+weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케이블이면 "split", 바벨/통합 핀머신/스미스머신/맨몸이면 "total"
+{"name":"기구 한글명 (영문명)","muscleGroup":"타겟 부위","splitTag":"분할 루틴","weightMode":"total 또는 split","suggestedWeight":숫자,"suggestedWeightL":숫자,"suggestedWeightR":숫자,"suggestedReps":숫자,"suggestedSets":숫자,"tip":"자세 핵심 1줄"}`;
         const { data: res } = await callGeminiRobust({
           prompt, imageBase64: base64, mimeType, expectJson: true,
           onStatus: msg => setLoading(true, '운동 기구 AI 인식 중...', msg)
         });
         setLoading(false);
+        const wm = res.weightMode === 'split' ? 'split' : 'total';
+        const sw = Number(res.suggestedWeight) >= 0 ? Number(res.suggestedWeight) : 25;
         openExerciseModal('', {
           name: res.name || '인식된 헬스 기구',
           muscle: res.muscleGroup || '가슴',
           split: res.splitTag || '가슴/삼두',
-          weight: Number(res.suggestedWeight) >= 0 ? Number(res.suggestedWeight) : 25,
+          weightMode: wm,
+          weight: sw,
+          weightL: Number(res.suggestedWeightL) >= 0 ? Number(res.suggestedWeightL) : Math.round(sw / 2),
+          weightR: Number(res.suggestedWeightR) >= 0 ? Number(res.suggestedWeightR) : Math.round(sw / 2),
           reps: Number(res.suggestedReps) || 12,
+          repsL: Number(res.suggestedReps) || 12,
+          repsR: Number(res.suggestedReps) || 12,
           sets: Number(res.suggestedSets) || 4,
           tip: res.tip || '',
           thumb: thumbUrl
         });
-        showToast(`'${res.name || '기구'}' 인식 완료! 저장하면 다음엔 클릭 1번으로 기록됩니다.`);
+        showToast(`'${res.name || '기구'}' 인식 완료! (${wm === 'split' ? '좌·우 따로 모드 자동 선택' : '한번에 입력 모드'})`);
       } catch (err) {
         setLoading(false);
         if (err.message !== 'USER_ABORTED') alert('기구 인식 실패:\n' + err.message);
@@ -2669,6 +3486,52 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       if (map[m]) document.getElementById('exSplit').value = map[m];
     }
 
+    function setExWeightMode(mode) {
+      exWeightMode = mode === 'split' ? 'split' : 'total';
+      document.getElementById('exWeightModeTotalBtn').classList.toggle('active', exWeightMode === 'total');
+      document.getElementById('exWeightModeSplitBtn').classList.toggle('active', exWeightMode === 'split');
+      document.getElementById('exTotalWeightBox').style.display = exWeightMode === 'total' ? 'block' : 'none';
+      document.getElementById('exSplitWeightBox').style.display = exWeightMode === 'split' ? 'block' : 'none';
+
+      // When switching to split, sensibly halve total if split fields are empty/default
+      if (exWeightMode === 'split') {
+        const curL = parseFloat(document.getElementById('exWeightL').value) || 0;
+        const curR = parseFloat(document.getElementById('exWeightR').value) || 0;
+        const tot = parseFloat(document.getElementById('exWeight').value) || 0;
+        if (curL === 0 && curR === 0 && tot > 0) {
+          const half = Math.round((tot / 2) * 2) / 2;
+          document.getElementById('exWeightL').value = half;
+          document.getElementById('exWeightR').value = half;
+        }
+      }
+      toggleSplitRepsUI();
+      if (exLogMode === 'detail') renderDetailSetRows();
+      updateExPreview();
+    }
+
+    function toggleSplitRepsUI() {
+      const splitReps = exWeightMode === 'split' && document.getElementById('exSplitRepsChk').checked;
+      document.getElementById('exRepsSingleBox').style.display = splitReps ? 'none' : 'block';
+      document.getElementById('exRepsSplitBox').style.display = splitReps ? 'block' : 'none';
+      if (splitReps) {
+        const r = parseInt(document.getElementById('exReps').value, 10) || 12;
+        if (!document.getElementById('exRepsL').value) document.getElementById('exRepsL').value = r;
+        if (!document.getElementById('exRepsR').value) document.getElementById('exRepsR').value = r;
+      }
+      updateExPreview();
+    }
+
+    function syncRightFromLeft() {
+      document.getElementById('exWeightR').value = document.getElementById('exWeightL').value;
+      updateExPreview();
+    }
+
+    function setBothLR(kg) {
+      document.getElementById('exWeightL').value = kg;
+      document.getElementById('exWeightR').value = kg;
+      updateExPreview();
+    }
+
     function stepVal(id, delta, minVal = 0) {
       const el = document.getElementById(id);
       el.value = Math.max(minVal, Math.round(((parseFloat(el.value) || 0) + delta) * 10) / 10);
@@ -2678,13 +3541,30 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
     function setVal(id, v) { document.getElementById(id).value = v; updateExPreview(); }
 
     function updateExPreview() {
-      const w = parseFloat(document.getElementById('exWeight').value) || 0;
-      const r = parseInt(document.getElementById('exReps').value, 10) || 0;
       const s = parseInt(document.getElementById('exSets').value, 10) || 0;
-      const preview = document.getElementById('exVolPreview');
-      preview.textContent = w > 0
-        ? `총 ${r * s}회 · 볼륨 ${Math.round(w * r * s).toLocaleString()}kg`
-        : `맨몸 총 ${r * s}회 (${r}개 × ${s}세트)`;
+      if (exWeightMode === 'split') {
+        const wL = parseFloat(document.getElementById('exWeightL').value) || 0;
+        const wR = parseFloat(document.getElementById('exWeightR').value) || 0;
+        const splitReps = document.getElementById('exSplitRepsChk').checked;
+        const rL = splitReps ? (parseInt(document.getElementById('exRepsL').value, 10) || 0) : (parseInt(document.getElementById('exReps').value, 10) || 0);
+        const rR = splitReps ? (parseInt(document.getElementById('exRepsR').value, 10) || 0) : rL;
+        const totalVol = Math.round(((wL * rL) + (wR * rR)) * s);
+        document.getElementById('exSplitVolPreview').textContent = `L+R 합산 볼륨 ${totalVol.toLocaleString()}kg`;
+        const warnEl = document.getElementById('exSplitAsymWarn');
+        if (wL !== wR || rL !== rR) {
+          warnEl.style.display = 'block';
+          const diffParts = [];
+          if (wL !== wR) diffParts.push(`무게 차이 ${Math.abs(wL - wR).toFixed(1)}kg`);
+          if (rL !== rR) diffParts.push(`횟수 차이 ${Math.abs(rL - rR)}회`);
+          warnEl.textContent = `⚠️ 좌·우 비대칭 감지 (${diffParts.join(', ')}) — 약한 쪽 기준으로 맞춰 진행 권장`;
+        } else warnEl.style.display = 'none';
+      } else {
+        const w = parseFloat(document.getElementById('exWeight').value) || 0;
+        const r = parseInt(document.getElementById('exReps').value, 10) || 0;
+        document.getElementById('exVolPreview').textContent = w > 0
+          ? `총 ${r * s}회 · 볼륨 ${Math.round(w * r * s).toLocaleString()}kg`
+          : `맨몸 총 ${r * s}회 (${r}개 × ${s}세트)`;
+      }
     }
 
     function setExLogMode(mode) {
@@ -2693,30 +3573,57 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       document.getElementById('exModeDetailBtn').classList.toggle('active', mode === 'detail');
       document.getElementById('exQuickPanel').style.display = mode === 'quick' ? 'block' : 'none';
       document.getElementById('exDetailPanel').style.display = mode === 'detail' ? 'block' : 'none';
-      if (mode === 'detail' && !detailSetList.length) {
-        const w = parseFloat(document.getElementById('exWeight').value) || 0;
-        const r = parseInt(document.getElementById('exReps').value, 10) || 12;
-        const s = Math.min(10, Math.max(1, parseInt(document.getElementById('exSets').value, 10) || 4));
-        detailSetList = Array.from({ length: s }, () => ({ weight: w, reps: r }));
+      if (mode === 'detail') {
+        if (!detailSetList.length) {
+          const s = Math.min(10, Math.max(1, parseInt(document.getElementById('exSets').value, 10) || 4));
+          const w = parseFloat(document.getElementById('exWeight').value) || 0;
+          const wL = parseFloat(document.getElementById('exWeightL').value) || Math.round(w / 2);
+          const wR = parseFloat(document.getElementById('exWeightR').value) || Math.round(w / 2);
+          const r = parseInt(document.getElementById('exReps').value, 10) || 12;
+          const rL = parseInt(document.getElementById('exRepsL').value, 10) || r;
+          const rR = parseInt(document.getElementById('exRepsR').value, 10) || r;
+          detailSetList = Array.from({ length: s }, () => ({ weight: w, weightL: wL, weightR: wR, reps: r, repsL: rL, repsR: rR }));
+        }
         renderDetailSetRows();
       }
     }
 
     function renderDetailSetRows() {
-      document.getElementById('exDetailRows').innerHTML = detailSetList.map((row, idx) => `
-        <div class="set-row">
-          <div class="set-badge">${idx + 1}세트</div>
-          <input type="number" step="0.5" class="form-input" style="padding:8px;" value="${row.weight}" placeholder="kg"
-            oninput="detailSetList[${idx}].weight = parseFloat(this.value)||0" />
-          <input type="number" class="form-input" style="padding:8px;" value="${row.reps}" placeholder="회"
-            oninput="detailSetList[${idx}].reps = parseInt(this.value,10)||0" />
-          <button type="button" class="icon-btn" style="color:var(--rose);font-size:15px;" onclick="removeDetailSetRow(${idx})">✕</button>
-        </div>
-      `).join('');
+      const lbl = document.getElementById('exDetailHeaderLbl');
+      const wrap = document.getElementById('exDetailRows');
+      if (exWeightMode === 'split') {
+        lbl.textContent = '세트별 L(kg) · R(kg) · L회 · R회';
+        wrap.innerHTML = detailSetList.map((row, idx) => `
+          <div class="set-row-split">
+            <div class="set-badge" style="font-size:10px;padding:6px 2px;">${idx + 1}S</div>
+            <input type="number" step="0.5" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.weightL ?? row.weight ?? 0}" placeholder="Lkg"
+              oninput="detailSetList[${idx}].weightL = parseFloat(this.value)||0" />
+            <input type="number" step="0.5" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.weightR ?? row.weight ?? 0}" placeholder="Rkg"
+              oninput="detailSetList[${idx}].weightR = parseFloat(this.value)||0" />
+            <input type="number" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.repsL ?? row.reps ?? 12}" placeholder="L회"
+              oninput="detailSetList[${idx}].repsL = parseInt(this.value,10)||0" />
+            <input type="number" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.repsR ?? row.reps ?? 12}" placeholder="R회"
+              oninput="detailSetList[${idx}].repsR = parseInt(this.value,10)||0" />
+            <button type="button" class="icon-btn" style="color:var(--rose);font-size:14px;padding:0;" onclick="removeDetailSetRow(${idx})">✕</button>
+          </div>
+        `).join('');
+      } else {
+        lbl.textContent = '세트별 무게(kg) · 횟수(개)';
+        wrap.innerHTML = detailSetList.map((row, idx) => `
+          <div class="set-row">
+            <div class="set-badge">${idx + 1}세트</div>
+            <input type="number" step="0.5" class="form-input" style="padding:8px;" value="${row.weight ?? 0}" placeholder="kg"
+              oninput="detailSetList[${idx}].weight = parseFloat(this.value)||0" />
+            <input type="number" class="form-input" style="padding:8px;" value="${row.reps ?? 12}" placeholder="회"
+              oninput="detailSetList[${idx}].reps = parseInt(this.value,10)||0" />
+            <button type="button" class="icon-btn" style="color:var(--rose);font-size:15px;" onclick="removeDetailSetRow(${idx})">✕</button>
+          </div>
+        `).join('');
+      }
     }
 
     function addDetailSetRow() {
-      const last = detailSetList[detailSetList.length - 1] || { weight: 25, reps: 12 };
+      const last = detailSetList[detailSetList.length - 1] || { weight: 25, weightL: 12, weightR: 12, reps: 12, repsL: 12, repsR: 12 };
       detailSetList.push({ ...last }); renderDetailSetRows();
     }
 
@@ -2734,53 +3641,48 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       const saveBtn = document.getElementById('exSaveBtn');
       tempMachineThumbUrl = ''; preview.style.display = 'none'; detailSetList = [];
       delMcBtn.style.display = 'none';
+      document.getElementById('exSplitRepsChk').checked = false;
 
-      if (editId) {
-        const item = (state.exercisesByDate[currentDate] || []).find(x => x.id === editId);
-        if (!item) return;
+      const src = editId
+        ? (state.exercisesByDate[currentDate] || []).find(x => x.id === editId)
+        : prefill;
+
+      if (editId && src) {
         document.getElementById('exModalTitle').textContent = '오늘 운동 기록 수정';
         saveBtn.textContent = '수정 저장';
-        document.getElementById('exName').value = item.name;
-        document.getElementById('exMuscle').value = item.muscle || '가슴';
-        document.getElementById('exSplit').value = item.split || '가슴/삼두';
-        document.getElementById('exWeight').value = item.weight ?? 0;
-        document.getElementById('exReps').value = item.reps ?? 12;
-        document.getElementById('exSets').value = item.sets ?? 3;
-        document.getElementById('exTip').value = item.tip || '';
-        saveRow.style.display = 'flex';
-        document.getElementById('exSaveLibrary').checked = true;
-        if (item.thumb) { tempMachineThumbUrl = item.thumb; preview.src = item.thumb; preview.style.display = 'block'; }
-        if (Array.isArray(item.setDetails) && item.setDetails.length) {
-          detailSetList = JSON.parse(JSON.stringify(item.setDetails));
-          setExLogMode('detail'); renderDetailSetRows();
-        } else setExLogMode('quick');
       } else if (prefill) {
         document.getElementById('exModalTitle').textContent = prefill.machineId ? '⚙️ 무게/세트 조정 후 오늘 기록' : '🏋️ 몇 개 · 몇 세트 했나요?';
         saveBtn.textContent = '오늘 운동 기록 & 기본값 업데이트';
-        document.getElementById('exName').value = prefill.name || '';
-        document.getElementById('exMuscle').value = prefill.muscle || '가슴';
-        document.getElementById('exSplit').value = prefill.split || '가슴/삼두';
-        document.getElementById('exWeight').value = prefill.weight ?? 25;
-        document.getElementById('exReps').value = prefill.reps ?? 12;
-        document.getElementById('exSets').value = prefill.sets ?? 4;
-        document.getElementById('exTip').value = prefill.tip || '';
-        saveRow.style.display = 'flex';
-        document.getElementById('exSaveLibrary').checked = true;
         if (prefill.machineId) delMcBtn.style.display = 'block';
-        if (prefill.thumb) { tempMachineThumbUrl = prefill.thumb; preview.src = prefill.thumb; preview.style.display = 'block'; }
-        setExLogMode('quick');
       } else {
         document.getElementById('exModalTitle').textContent = '🏋️ 새 운동 종목 추가';
         saveBtn.textContent = '오늘 운동 저장 & 기구함 등록';
-        document.getElementById('exName').value = '';
-        document.getElementById('exMuscle').value = '가슴';
-        document.getElementById('exSplit').value = '가슴/삼두';
-        document.getElementById('exWeight').value = 25;
-        document.getElementById('exReps').value = 12;
-        document.getElementById('exSets').value = 4;
-        document.getElementById('exTip').value = '';
-        saveRow.style.display = 'flex';
-        document.getElementById('exSaveLibrary').checked = true;
+      }
+
+      document.getElementById('exName').value = src?.name || '';
+      document.getElementById('exMuscle').value = src?.muscle || '가슴';
+      document.getElementById('exSplit').value = src?.split || '가슴/삼두';
+      document.getElementById('exWeight').value = src?.weight ?? 25;
+      document.getElementById('exWeightL').value = src?.weightL ?? (src?.weight ? Math.round((src.weight / 2) * 2) / 2 : 12);
+      document.getElementById('exWeightR').value = src?.weightR ?? (src?.weight ? Math.round((src.weight / 2) * 2) / 2 : 12);
+      document.getElementById('exReps').value = src?.reps ?? 12;
+      document.getElementById('exRepsL').value = src?.repsL ?? src?.reps ?? 12;
+      document.getElementById('exRepsR').value = src?.repsR ?? src?.reps ?? 12;
+      document.getElementById('exSets').value = src?.sets ?? 4;
+      document.getElementById('exTip').value = src?.tip || '';
+      if (src?.repsL != null && src?.repsR != null && src.repsL !== src.repsR) {
+        document.getElementById('exSplitRepsChk').checked = true;
+      }
+
+      saveRow.style.display = 'flex';
+      document.getElementById('exSaveLibrary').checked = true;
+      if (src?.thumb) { tempMachineThumbUrl = src.thumb; preview.src = src.thumb; preview.style.display = 'block'; }
+
+      setExWeightMode(src?.weightMode || 'total');
+      if (editId && Array.isArray(src?.setDetails) && src.setDetails.length) {
+        detailSetList = JSON.parse(JSON.stringify(src.setDetails));
+        setExLogMode('detail'); renderDetailSetRows();
+      } else {
         setExLogMode('quick');
       }
       updateExPreview();
@@ -2804,32 +3706,62 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       const editId = document.getElementById('editExId').value;
       const editMachineId = document.getElementById('editMachineId').value;
 
-      let weight, reps, sets, setDetails = null;
+      let weight = 0, weightL = 0, weightR = 0, reps = 12, repsL = 12, repsR = 12, sets = 4, setDetails = null;
       if (exLogMode === 'detail' && detailSetList.length) {
-        setDetails = detailSetList.map(r => ({ weight: Number(r.weight) || 0, reps: Number(r.reps) || 1 }));
-        sets = setDetails.length;
-        weight = Math.max(...setDetails.map(r => r.weight));
-        reps = Math.round(setDetails.reduce((a, b) => a + b.reps, 0) / sets);
+        if (exWeightMode === 'split') {
+          setDetails = detailSetList.map(r => ({
+            weightL: Number(r.weightL ?? r.weight) || 0,
+            weightR: Number(r.weightR ?? r.weight) || 0,
+            repsL: Number(r.repsL ?? r.reps) || 1,
+            repsR: Number(r.repsR ?? r.reps) || 1
+          }));
+          sets = setDetails.length;
+          weightL = Math.max(...setDetails.map(r => r.weightL));
+          weightR = Math.max(...setDetails.map(r => r.weightR));
+          weight = weightL + weightR;
+          repsL = Math.round(setDetails.reduce((a, b) => a + b.repsL, 0) / sets);
+          repsR = Math.round(setDetails.reduce((a, b) => a + b.repsR, 0) / sets);
+          reps = Math.round((repsL + repsR) / 2);
+        } else {
+          setDetails = detailSetList.map(r => ({ weight: Number(r.weight) || 0, reps: Number(r.reps) || 1 }));
+          sets = setDetails.length;
+          weight = Math.max(...setDetails.map(r => r.weight));
+          reps = Math.round(setDetails.reduce((a, b) => a + b.reps, 0) / sets);
+          weightL = Math.round((weight / 2) * 2) / 2; weightR = weightL;
+          repsL = reps; repsR = reps;
+        }
       } else {
-        weight = parseFloat(document.getElementById('exWeight').value) || 0;
-        reps = parseInt(document.getElementById('exReps').value, 10) || 1;
         sets = parseInt(document.getElementById('exSets').value, 10) || 1;
+        if (exWeightMode === 'split') {
+          weightL = parseFloat(document.getElementById('exWeightL').value) || 0;
+          weightR = parseFloat(document.getElementById('exWeightR').value) || 0;
+          weight = weightL + weightR;
+          const splitReps = document.getElementById('exSplitRepsChk').checked;
+          repsL = splitReps ? (parseInt(document.getElementById('exRepsL').value, 10) || 1) : (parseInt(document.getElementById('exReps').value, 10) || 1);
+          repsR = splitReps ? (parseInt(document.getElementById('exRepsR').value, 10) || 1) : repsL;
+          reps = Math.round((repsL + repsR) / 2);
+        } else {
+          weight = parseFloat(document.getElementById('exWeight').value) || 0;
+          reps = parseInt(document.getElementById('exReps').value, 10) || 1;
+          weightL = Math.round((weight / 2) * 2) / 2; weightR = weightL;
+          repsL = reps; repsR = reps;
+        }
       }
 
       if (!state.exercisesByDate[currentDate]) state.exercisesByDate[currentDate] = [];
       const rec = {
         id: editId || ('ex_' + Date.now()),
         machineId: editMachineId || '',
-        name, muscle, split, weight, reps, sets, setDetails, tip,
+        name, muscle, split,
+        weightMode: exWeightMode,
+        weight, weightL, weightR, reps, repsL, repsR, sets, setDetails, tip,
         thumb: tempMachineThumbUrl || ''
       };
 
       if (editId) {
         const idx = state.exercisesByDate[currentDate].findIndex(x => x.id === editId);
         if (idx >= 0) state.exercisesByDate[currentDate][idx] = rec;
-      } else {
-        state.exercisesByDate[currentDate].push(rec);
-      }
+      } else state.exercisesByDate[currentDate].push(rec);
 
       if (document.getElementById('exSaveLibrary').checked) {
         const idx = editMachineId
@@ -2838,7 +3770,9 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
         const libEntry = {
           id: idx >= 0 ? state.savedMachines[idx].id : ('mc_' + Date.now()),
           name, muscle, split,
-          lastWeight: weight, lastReps: reps, lastSets: sets,
+          weightMode: exWeightMode,
+          lastWeight: weight, lastWeightL: weightL, lastWeightR: weightR,
+          lastReps: reps, lastRepsL: repsL, lastRepsR: repsR, lastSets: sets,
           tip, thumb: tempMachineThumbUrl || (idx >= 0 ? state.savedMachines[idx].thumb : '')
         };
         if (idx >= 0) state.savedMachines[idx] = libEntry;
@@ -2853,7 +3787,7 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
 
       persist(); closeModal('exerciseModal'); renderWorkout(); renderToday();
       const target = getOrganicDayTarget(currentDate);
-      showToast(`저장 완료! 오늘 식단 목표 ${target.kcal}kcal로 실시간 반영`);
+      showToast(`저장 완료! 오늘 식단 목표 ${target.kcal}kcal 연동`);
     }
 
     function addOneSetQuick(id) {
@@ -2862,10 +3796,7 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       if (Array.isArray(item.setDetails) && item.setDetails.length) {
         item.setDetails.push({ ...item.setDetails[item.setDetails.length - 1] });
         item.sets = item.setDetails.length;
-      } else {
-        item.sets = (Number(item.sets) || 1) + 1;
-      }
-      // Also update saved machine default sets if matched
+      } else item.sets = (Number(item.sets) || 1) + 1;
       const mc = state.savedMachines.find(m => m.name === item.name);
       if (mc) mc.lastSets = item.sets;
       persist(); renderWorkout(); renderToday();
@@ -2887,12 +3818,10 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       document.getElementById('workoutBurnBadge').textContent = `오늘 운동 소모 +${actualWork.burnKcal} kcal`;
       document.getElementById('workoutOrganicMsg').textContent = advice.workoutMsg;
 
-      // Saved 1-Tap Machines Grid
       const exList = state.exercisesByDate[currentDate] || [];
       const doneNames = new Set(exList.map(x => x.name));
       const filteredMachines = currentMachineSplit === '전체'
-        ? state.savedMachines
-        : state.savedMachines.filter(m => m.split === currentMachineSplit);
+        ? state.savedMachines : state.savedMachines.filter(m => m.split === currentMachineSplit);
 
       const gridWrap = document.getElementById('savedMachinesGrid');
       if (!filteredMachines.length) {
@@ -2900,7 +3829,7 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       } else {
         gridWrap.innerHTML = filteredMachines.map(m => {
           const isDone = doneNames.has(m.name);
-          const spec = m.lastWeight > 0 ? `${m.lastWeight}kg · ${m.lastReps}×${m.lastSets}` : `맨몸 · ${m.lastReps}×${m.lastSets}`;
+          const ov = getMachineOverloadStatus(m.name);
           return `
             <div class="machine-tile ${isDone ? 'done-today' : ''}">
               <div class="machine-tile-top" onclick="oneTapLogMachine('${m.id}')">
@@ -2910,21 +3839,21 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
                 }
                 <div style="min-width:0;">
                   <div class="machine-tile-name">${escapeHtml(m.name)}</div>
-                  <div class="machine-tile-meta">${spec}</div>
+                  <div class="machine-tile-meta">${formatMachineWeightSpec(m)}</div>
+                  ${ov.badge ? `<span class="badge-overload" style="${ov.ready ? '' : 'background:#dcfce7;color:#166534;'}">${ov.badge}</span>` : ''}
                 </div>
               </div>
               <div class="machine-tile-actions">
                 <button type="button" class="one-tap-btn" onclick="oneTapLogMachine('${m.id}')">
                   ${isDone ? '✓ 한 번 더 추가' : '+ 1탭 바로 기록'}
                 </button>
-                <button type="button" class="tile-edit-btn" title="무게·세트 수정" onclick="openMachineEditor('${m.id}')">✏️</button>
+                <button type="button" class="tile-edit-btn" title="무게·좌우·세트 수정" onclick="openMachineEditor('${m.id}')">✏️</button>
               </div>
             </div>
           `;
         }).join('');
       }
 
-      // Today's Exercises
       document.getElementById('exerciseCount').textContent = exList.length;
       document.getElementById('exerciseTotalSets').textContent = actualWork.totalSets;
       document.getElementById('totalVolumeBadge').textContent = `볼륨 ${actualWork.totalVol.toLocaleString()} kg`;
@@ -2935,19 +3864,23 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       } else {
         exWrap.innerHTML = exList.map(x => {
           const vol = Math.round(calcExerciseVolume(x));
-          const detailSummary = Array.isArray(x.setDetails) && x.setDetails.length
-            ? x.setDetails.map((r, i) => `${i + 1}S:${r.weight ? r.weight + 'kg×' : ''}${r.reps}개`).join(' / ')
-            : `${x.weight > 0 ? x.weight + 'kg' : '맨몸'} · ${x.reps}개 × ${x.sets}세트`;
+          const ov = getMachineOverloadStatus(x.name);
+          const asym = hasAsymmetry(x);
           return `
             <div class="list-item">
               ${x.thumb ? `<img class="item-thumb" src="${x.thumb}" alt="기구" />` : ''}
               <div class="item-info">
                 <div class="item-top">
                   <span class="tag tag-blue">${escapeHtml(x.muscle)}</span>
+                  <span class="tag" style="${x.weightMode === 'split' ? 'background:#ede9fe;color:#6d28d9;' : ''}">${x.weightMode === 'split' ? '좌·우' : '합산'}</span>
                   <span class="item-name">${escapeHtml(x.name)}</span>
+                  ${asym ? '<span class="badge-asym">좌우차이</span>' : ''}
                 </div>
-                <div class="item-sub" style="color:var(--text);font-weight:700;">${detailSummary}</div>
-                <div class="item-note">${vol > 0 ? `볼륨 ${vol.toLocaleString()}kg` : ''}${x.tip ? (vol > 0 ? ' · ' : '') + escapeHtml(x.tip) : ''}</div>
+                <div class="item-sub" style="color:var(--text);font-weight:700;">${formatExerciseSummary(x)}</div>
+                <div class="item-note">
+                  ${vol > 0 ? `볼륨 ${vol.toLocaleString()}kg` : ''}${x.tip ? (vol > 0 ? ' · ' : '') + escapeHtml(x.tip) : ''}
+                  ${ov.badge ? ` · <strong style="color:${ov.ready ? '#b45309' : '#166534'};">${ov.badge}</strong>` : ''}
+                </div>
               </div>
               <div class="item-right">
                 <button class="btn btn-soft btn-sm" onclick="addOneSetQuick('${x.id}')">+1세트</button>
@@ -2961,7 +3894,6 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
         }).join('');
       }
 
-      // Split chips & habits
       const h = state.habitsByDate[currentDate] || { types: [], memo: '', water: 0, alcohol: '금주' };
       document.querySelectorAll('#workoutTypeChips .check-chip').forEach(btn => {
         btn.classList.toggle('selected', (h.types || []).includes(btn.dataset.val));
@@ -3021,6 +3953,498 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
       autoSyncModeFromWorkout(currentDate);
       persist(); renderWorkout(); renderToday();
       if (toast) showToast('컨디션 저장 완료');
+    }
+
+    /* ================= REST TIMER (Web Audio + Floating Bar) ================= */
+    function fmtTimer(sec) {
+      const s = Math.max(0, Math.round(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function playBeepChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          [0, 0.22].forEach(offset => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine'; osc.frequency.value = offset === 0 ? 880 : 1175;
+            gain.gain.setValueAtTime(0.18, ctx.currentTime + offset);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.19);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(ctx.currentTime + offset); osc.stop(ctx.currentTime + offset + 0.2);
+          });
+        }
+      } catch (_) {}
+      // Android/supporting browsers only (iOS Safari WebKit does not implement navigator.vibrate)
+      if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+        try { navigator.vibrate([180, 100, 180]); } catch (_) {}
+      }
+    }
+
+    function renderRestTimerUI() {
+      const txt = fmtTimer(restTimerRemainSec);
+      const disp = document.getElementById('timerDisplay');
+      const startBtn = document.getElementById('timerStartBtn');
+      const flBar = document.getElementById('floatingTimerBar');
+      const flTxt = document.getElementById('floatingTimerText');
+      const flBtn = document.getElementById('floatingTimerToggleBtn');
+
+      if (disp) {
+        disp.textContent = txt;
+        disp.classList.toggle('done', restTimerRemainSec === 0 && !restTimerRunning);
+      }
+      if (startBtn) startBtn.textContent = restTimerRunning ? '일시정지' : (restTimerRemainSec === 0 ? '다시' : '시작');
+      if (flTxt) flTxt.textContent = restTimerRemainSec === 0 ? '종료!' : txt;
+      if (flBtn) flBtn.textContent = restTimerRunning ? '일시정지' : '시작';
+
+      const onWorkoutTab = document.getElementById('tab-workout')?.classList.contains('active');
+      if (flBar) flBar.classList.toggle('show', (restTimerRunning || restTimerRemainSec === 0) && !onWorkoutTab);
+      document.querySelectorAll('.timer-chip').forEach(c => {
+        c.classList.toggle('active', Number(c.dataset.sec) === restTimerPresetSec);
+      });
+    }
+
+    function setRestPreset(sec) {
+      restTimerPresetSec = sec;
+      clearInterval(restTimerInterval); restTimerRunning = false;
+      restTimerRemainSec = sec;
+      renderRestTimerUI();
+    }
+
+    function adjustRestTimer(delta) {
+      restTimerRemainSec = Math.max(5, restTimerRemainSec + delta);
+      if (restTimerRunning) restTimerEndAt = Date.now() + restTimerRemainSec * 1000;
+      renderRestTimerUI();
+    }
+
+    function resetRestTimer() {
+      clearInterval(restTimerInterval); restTimerRunning = false;
+      restTimerRemainSec = restTimerPresetSec;
+      renderRestTimerUI();
+    }
+
+    function stopAndHideFloatingTimer() {
+      resetRestTimer();
+      document.getElementById('floatingTimerBar').classList.remove('show');
+    }
+
+    function toggleRestTimer() {
+      if (restTimerRunning) {
+        clearInterval(restTimerInterval);
+        restTimerRunning = false;
+        restTimerRemainSec = Math.max(0, Math.round((restTimerEndAt - Date.now()) / 1000));
+        renderRestTimerUI();
+        return;
+      }
+      if (restTimerRemainSec <= 0) restTimerRemainSec = restTimerPresetSec;
+      restTimerRunning = true;
+      restTimerEndAt = Date.now() + restTimerRemainSec * 1000;
+      clearInterval(restTimerInterval);
+      restTimerInterval = setInterval(() => {
+        const rem = Math.max(0, Math.ceil((restTimerEndAt - Date.now()) / 1000));
+        restTimerRemainSec = rem;
+        if (rem <= 0) {
+          clearInterval(restTimerInterval);
+          restTimerRunning = false;
+          playBeepChime();
+          showToast('⏰ 휴식 끝! 다음 세트 들어가세요!');
+        }
+        renderRestTimerUI();
+      }, 250);
+      renderRestTimerUI();
+    }
+
+    /* ================= WEEKDAY ROUTINE / VOLUNTARY BANK / DAILY WEIGHT / FRIDGE / WEEKLY REPORT ================= */
+    function toggleVoluntaryBank(amt = 150) {
+      const cur = Number(state.weeklySavingsByDate[currentDate] || 0);
+      if (cur > 0) {
+        delete state.weeklySavingsByDate[currentDate];
+        showToast('오늘 저축 예약을 취소했습니다.');
+      } else {
+        state.weeklySavingsByDate[currentDate] = amt;
+        showToast(`약속 대비 오늘 -${amt}kcal 저축 설정! (남은 요일 예산 여유)`);
+      }
+      persist(); renderToday(); renderCoach();
+    }
+
+    function saveQuickDailyWeight() {
+      const v = parseFloat(document.getElementById('quickWeightInput').value);
+      if (isNaN(v) || v < 30 || v > 200) return showToast('유효한 체중(kg)을 입력해 주세요.');
+      state.dailyWeights[currentDate] = Math.round(v * 10) / 10;
+      persist(); renderToday(); renderInbody();
+      const ws = computeDailyWeightStats(currentDate);
+      showToast(`공복 체중 ${state.dailyWeights[currentDate]}kg 저장 (7일 평균 ${ws.latest?.sma7}kg)`);
+    }
+
+    function saveDailyWeightFromInbody() {
+      const d = document.getElementById('ibDailyWeightDate').value || currentDate;
+      const v = parseFloat(document.getElementById('ibDailyWeightVal').value);
+      if (isNaN(v) || v < 30 || v > 200) return showToast('유효한 체중(kg)을 입력해 주세요.');
+      state.dailyWeights[d] = Math.round(v * 10) / 10;
+      persist(); renderInbody(); renderToday();
+      showToast(`${d} 공복 체중 ${state.dailyWeights[d]}kg 저장`);
+    }
+
+    function deleteDailyWeight(d) {
+      delete state.dailyWeights[d];
+      persist(); renderInbody(); renderToday();
+    }
+
+    function toggleAdaptiveTdeeSync(checked) {
+      state.goals.useAdaptiveTdee = checked;
+      persist(); renderInbody(); renderToday(); renderCoach();
+      showToast(checked ? '실제 체중 추세 기반 대사량 자동 보정 ON' : '대사량 자동 보정 OFF');
+    }
+
+    function applyWeekdayRoutine() {
+      if (!state.weekdayRoutine.length) return showToast('루틴이 비어 있습니다. [루틴 편집]에서 추가하세요.');
+      const curMeals = state.mealsByDate[currentDate] || [];
+      const alreadyApplied = curMeals.some(m => m.note === '평일 기본루틴');
+      if (alreadyApplied && !confirm('오늘 이미 평일 기본루틴이 입력되어 있습니다. 한 번 더 추가할까요?')) return;
+      if (!state.mealsByDate[currentDate]) state.mealsByDate[currentDate] = [];
+      state.weekdayRoutine.forEach((r, idx) => {
+        state.mealsByDate[currentDate].push({
+          id: 'm_' + Date.now() + '_' + idx,
+          mealType: r.mealType || '간식',
+          name: r.name,
+          kcal: Number(r.kcal) || 0,
+          carb: Number(r.carb) || 0,
+          prot: Number(r.prot) || 0,
+          fat: Number(r.fat) || 0,
+          note: '평일 기본루틴',
+          thumb: ''
+        });
+      });
+      persist(); renderToday();
+      showToast(`평일 기본루틴 ${state.weekdayRoutine.length}개 항목이 한 번에 입력되었습니다!`);
+    }
+
+    function openRoutineModal() {
+      renderRoutineModal();
+      document.getElementById('routineModal').classList.add('open');
+    }
+
+    function renderRoutineModal() {
+      const wrap = document.getElementById('routineListWrap');
+      if (!state.weekdayRoutine.length) {
+        wrap.innerHTML = '<div class="empty-state">등록된 루틴 항목이 없습니다.</div>';
+      } else {
+        wrap.innerHTML = state.weekdayRoutine.map(r => `
+          <div class="list-item">
+            <div>
+              <div class="item-top"><span class="tag">${escapeHtml(r.mealType)}</span><span class="item-name" style="font-size:13px;">${escapeHtml(r.name)}</span></div>
+              <div class="item-sub">${r.kcal}kcal · 탄${r.carb} 단${r.prot} 지${r.fat}</div>
+            </div>
+            <button class="btn btn-danger btn-xs" onclick="removeRoutineItem('${r.id}')">삭제</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('routineAddPresetSelect').innerHTML = state.presets.map(p =>
+        `<option value="${p.id}">${escapeHtml(p.name)} (${p.kcal}kcal)</option>`
+      ).join('');
+    }
+
+    function addPresetToRoutine() {
+      const pid = document.getElementById('routineAddPresetSelect').value;
+      const mt = document.getElementById('routineAddMealType').value;
+      const p = state.presets.find(x => x.id === pid);
+      if (!p) return;
+      state.weekdayRoutine.push({ id: 'wr_' + Date.now(), mealType: mt, name: p.name, kcal: p.kcal, carb: p.carb, prot: p.prot, fat: p.fat });
+      persist(); renderRoutineModal(); renderToday();
+      showToast(`'${p.name}' 루틴에 추가됨`);
+    }
+
+    function removeRoutineItem(id) {
+      state.weekdayRoutine = state.weekdayRoutine.filter(x => x.id !== id);
+      persist(); renderRoutineModal(); renderToday();
+    }
+
+    function saveTodayAsWeekdayRoutine() {
+      const meals = state.mealsByDate[currentDate] || [];
+      if (!meals.length) return showToast('오늘 기록된 식사가 없습니다.');
+      if (!confirm(`오늘 먹은 ${meals.length}개 항목을 평일 기본루틴으로 덮어쓸까요?`)) return;
+      state.weekdayRoutine = meals.map((m, idx) => ({
+        id: 'wr_' + Date.now() + '_' + idx,
+        mealType: m.mealType, name: m.name, kcal: m.kcal, carb: m.carb, prot: m.prot, fat: m.fat
+      }));
+      persist(); renderRoutineModal(); renderToday();
+      showToast('오늘 식단을 평일 기본루틴으로 저장했습니다!');
+    }
+
+    // Fridge Inventory
+    function quickAddFridge(name, amount, daysLeft, cat) {
+      const exp = addDaysStr(currentDate, daysLeft);
+      state.fridgeItems.push({ id: 'fr_' + Date.now(), name, amount, unit: 'g', expiry: exp, cat });
+      persist(); renderFridgeList(); renderToday();
+      showToast(`냉장고에 '${name} ${amount}g' (D-${daysLeft}) 추가!`);
+    }
+
+    function openFridgeModal(editId = '') {
+      document.getElementById('editFridgeId').value = editId;
+      if (editId) {
+        const it = state.fridgeItems.find(x => x.id === editId);
+        if (!it) return;
+        document.getElementById('frName').value = it.name;
+        document.getElementById('frCat').value = it.cat || '육류';
+        document.getElementById('frAmt').value = it.amount;
+        document.getElementById('frUnit').value = it.unit || 'g';
+        document.getElementById('frExpiry').value = it.expiry || addDaysStr(currentDate, 3);
+      } else {
+        document.getElementById('frName').value = '';
+        document.getElementById('frCat').value = '육류';
+        document.getElementById('frAmt').value = 500;
+        document.getElementById('frUnit').value = 'g';
+        document.getElementById('frExpiry').value = addDaysStr(currentDate, 3);
+      }
+      document.getElementById('fridgeModal').classList.add('open');
+    }
+
+    function saveFridgeItem() {
+      const name = document.getElementById('frName').value.trim();
+      const amount = parseFloat(document.getElementById('frAmt').value);
+      if (!name || isNaN(amount)) return showToast('재료명과 수량을 입력해 주세요.');
+      const editId = document.getElementById('editFridgeId').value;
+      const rec = {
+        id: editId || ('fr_' + Date.now()),
+        name, amount,
+        unit: document.getElementById('frUnit').value,
+        cat: document.getElementById('frCat').value,
+        expiry: document.getElementById('frExpiry').value
+      };
+      if (editId) {
+        const idx = state.fridgeItems.findIndex(x => x.id === editId);
+        if (idx >= 0) state.fridgeItems[idx] = rec;
+      } else state.fridgeItems.push(rec);
+      persist(); closeModal('fridgeModal'); renderToday();
+      showToast('냉장고 재고가 저장되었습니다.');
+    }
+
+    function deductFridgeItem(id, amt, silent = false) {
+      const it = state.fridgeItems.find(x => x.id === id);
+      if (!it) return;
+      it.amount = Math.max(0, Math.round((Number(it.amount) - amt) * 10) / 10);
+      if (it.amount <= 0) state.fridgeItems = state.fridgeItems.filter(x => x.id !== id);
+      if (!silent) {
+        persist(); renderToday();
+        showToast(it.amount > 0 ? `'${it.name}' ${amt}${it.unit} 차감 (남음 ${it.amount}${it.unit})` : `'${it.name}' 소진 완료!`);
+      }
+    }
+
+    function deleteFridgeItem(id) {
+      state.fridgeItems = state.fridgeItems.filter(x => x.id !== id);
+      persist(); renderToday();
+    }
+
+    function renderFridgeList() {
+      const items = getSortedFridgeItems();
+      const urgent = getExpiringFridgeItems(2);
+      const titleEl = document.getElementById('fridgeSummaryTitle');
+      titleEl.innerHTML = urgent.length
+        ? `🧊 냉장고 재고 (${items.length}건) <span class="tag badge-dday-urgent">임박 ${urgent.length}건</span><span class="fridge-alert-dot"></span>`
+        : `🧊 냉장고 고기·식재료 재고 (${items.length}건)`;
+
+      const wrap = document.getElementById('fridgeListWrap');
+      if (!items.length) {
+        wrap.innerHTML = '<div class="empty-state" style="padding:10px;">등록된 재고가 없습니다. 위 칩을 눌러 1초 만에 추가하세요.</div>';
+        return;
+      }
+      wrap.innerHTML = items.map(it => {
+        const dd = it.expiry ? getFridgeDaysLeft(it.expiry) : null;
+        const ddCls = dd === null ? '' : (dd <= 1 ? 'badge-dday-urgent' : (dd <= 2 ? 'badge-dday-warn' : 'badge-dday-ok'));
+        const ddTxt = dd === null ? '' : (dd < 0 ? `만료+${Math.abs(dd)}일` : (dd === 0 ? 'D-DAY' : `D-${dd}`));
+        const step = it.unit === 'g' ? 200 : 1;
+        return `
+          <div class="list-item" style="padding:8px 0;">
+            <div class="item-info">
+              <div class="item-top">
+                <span class="item-name" style="font-size:13.5px;">${escapeHtml(it.name)}</span>
+                <span class="tag tag-blue">${it.amount}${it.unit || 'g'}</span>
+                ${ddTxt ? `<span class="tag ${ddCls}">${ddTxt}</span>` : ''}
+              </div>
+            </div>
+            <div style="display:flex;gap:4px;align-items:center;">
+              <button class="btn btn-soft btn-xs" onclick="deductFridgeItem('${it.id}', ${step})">-${step}${it.unit || 'g'}</button>
+              <button class="icon-btn" onclick="openFridgeModal('${it.id}')">수정</button>
+              <button class="icon-btn" style="color:var(--rose);" onclick="deleteFridgeItem('${it.id}')">✕</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // Weekly Report Builder
+    let lastWeeklyReportText = '';
+
+    function computeWeeklyReportData(anchorDate = currentDate) {
+      const weekDates = getWeekDates(anchorDate);
+      const prevMon = addDaysStr(weekDates[0], -7);
+      const prevDates = Array.from({ length: 7 }, (_, i) => addDaysStr(prevMon, i));
+
+      let loggedDays = 0, sumKcal = 0, sumProt = 0, sumCarb = 0, sumFat = 0;
+      let sumTargetKcal = 0, sumTargetProt = 0;
+      let workoutDays = 0, totalSets = 0, totalVol = 0;
+      let cleanDays = 0, drinkDays = 0;
+      const overloadReady = state.savedMachines.filter(m => getMachineOverloadStatus(m.name).ready).map(m => m.name);
+
+      weekDates.forEach(d => {
+        const tot = getDayTotals(d);
+        const tgt = getRawDayTargetNoBank(d);
+        if ((state.mealsByDate[d] || []).length > 0 && tot.kcal > 0) {
+          loggedDays++;
+          sumKcal += tot.kcal; sumProt += tot.prot; sumCarb += tot.carb; sumFat += tot.fat;
+          sumTargetKcal += tgt.kcal; sumTargetProt += tgt.prot;
+        }
+        const w = getActualWorkoutBurn(d);
+        if (w.hasLoggedData) workoutDays++;
+        totalSets += w.totalSets; totalVol += w.totalVol;
+        const alc = state.habitsByDate[d]?.alcohol || '금주';
+        if (d <= anchorDate) {
+          if (alc === '금주') cleanDays++;
+          else drinkDays++;
+        }
+      });
+
+      let prevVol = 0;
+      prevDates.forEach(d => { prevVol += getActualWorkoutBurn(d).totalVol; });
+      const volDeltaPct = prevVol > 0 ? Math.round(((totalVol - prevVol) / prevVol) * 100) : null;
+
+      const avgKcal = loggedDays ? Math.round(sumKcal / loggedDays) : 0;
+      const avgProt = loggedDays ? Math.round(sumProt / loggedDays) : 0;
+      const kcalRate = sumTargetKcal ? Math.round((sumKcal / sumTargetKcal) * 100) : 0;
+      const protRate = sumTargetProt ? Math.round((sumProt / sumTargetProt) * 100) : 0;
+      const balance = Math.round(sumTargetKcal - sumKcal);
+
+      const wsNow = computeDailyWeightStats(weekDates[6]);
+      const wsPrev = computeDailyWeightStats(addDaysStr(weekDates[0], -1));
+      const smaDelta = (wsNow.latest && wsPrev.latest)
+        ? Math.round((wsNow.latest.sma7 - wsPrev.latest.sma7) * 100) / 100
+        : null;
+
+      // 1-line actionable next week strategy
+      let nextRule = '현재 루틴 밸런스가 양호합니다. 다음 주도 단백질 목표와 운동 빈도를 유지하세요.';
+      if (protRate < 85 && loggedDays >= 3) nextRule = `단백질 달성률(${protRate}%)이 아쉽습니다. 다음 주는 저녁·오후 간식 단백질 1팩(+20g) 고정 확보에 집중하세요.`;
+      else if (balance < -700) nextRule = `주간 초과(${balance}kcal)가 컸습니다. 다음 주 평일 점심 밥 양 또는 하이볼 안주 칼로리를 우선 관리하세요.`;
+      else if (overloadReady.length) nextRule = `정체 방지 타이밍! 다음 주 [${overloadReady.slice(0, 2).join(', ')}] 종목에서 무게 +2.5kg(또는 +1회) 증량에 도전하세요.`;
+
+      return {
+        weekDates, loggedDays, avgKcal, avgProt, kcalRate, protRate, balance,
+        workoutDays, totalSets, totalVol, prevVol, volDeltaPct,
+        cleanDays, drinkDays, smaNow: wsNow.latest?.sma7 ?? null, smaDelta, overloadReady, nextRule
+      };
+    }
+
+    function openWeeklyReportModal() {
+      const r = computeWeeklyReportData(currentDate);
+      document.getElementById('weeklyReportPeriod').textContent = `${r.weekDates[0]} ~ ${r.weekDates[6]} (월~일 기준 · 기록일 ${r.loggedDays}일)`;
+      document.getElementById('weeklyReportBody').innerHTML = `
+        <div class="report-kpi-grid">
+          <div class="report-kpi">
+            <div class="report-kpi-lbl">평균 섭취 / 목표 달성률</div>
+            <div class="report-kpi-val">${r.avgKcal.toLocaleString()} kcal</div>
+            <div class="report-kpi-sub">목표 대비 ${r.kcalRate}% (주간 ${r.balance >= 0 ? '저축 +' : '초과 '}${r.balance})</div>
+          </div>
+          <div class="report-kpi">
+            <div class="report-kpi-lbl">평균 단백질 / 달성률</div>
+            <div class="report-kpi-val" style="color:var(--blue);">${r.avgProt} g</div>
+            <div class="report-kpi-sub">목표 대비 ${r.protRate}%</div>
+          </div>
+          <div class="report-kpi">
+            <div class="report-kpi-lbl">운동 출석 / 총 볼륨</div>
+            <div class="report-kpi-val">${r.workoutDays}일 · ${r.totalSets}세트</div>
+            <div class="report-kpi-sub">${r.totalVol.toLocaleString()}kg${r.volDeltaPct !== null ? ` (전주 대비 ${r.volDeltaPct >= 0 ? '+' : ''}${r.volDeltaPct}%)` : ''}</div>
+          </div>
+          <div class="report-kpi">
+            <div class="report-kpi-lbl">공복 체중(7일 평균) / 음주</div>
+            <div class="report-kpi-val">${r.smaNow !== null ? r.smaNow + 'kg' : '-'}</div>
+            <div class="report-kpi-sub">${r.smaDelta !== null ? `전주 대비 ${r.smaDelta >= 0 ? '+' : ''}${r.smaDelta}kg · ` : ''}음주 ${r.drinkDays}회</div>
+          </div>
+        </div>
+        <div class="organic-box" style="margin-bottom:8px;">
+          <div class="organic-badge" style="margin-bottom:5px;display:inline-block;">🎯 다음 주 1줄 전략</div>
+          <div class="organic-msg" style="font-size:12.5px;">${escapeHtml(r.nextRule)}</div>
+        </div>
+        ${r.overloadReady.length ? `<div style="font-size:12px;color:#b45309;font-weight:800;">🔥 증량 도전 추천: ${escapeHtml(r.overloadReady.join(', '))}</div>` : ''}
+      `;
+      lastWeeklyReportText =
+        `[욱스헬스라이프 주간 결산: ${r.weekDates[0]} ~ ${r.weekDates[6]}]
+` +
+        `• 평균 섭취: ${r.avgKcal}kcal (${r.kcalRate}%) / 주간 수지 ${r.balance >= 0 ? '+' : ''}${r.balance}kcal
+` +
+        `• 평균 단백질: ${r.avgProt}g (${r.protRate}%)
+` +
+        `• 운동: ${r.workoutDays}일 · ${r.totalSets}세트 · 볼륨 ${r.totalVol.toLocaleString()}kg
+` +
+        `• 체중 7일평균: ${r.smaNow ?? '-'}kg (${r.smaDelta !== null ? (r.smaDelta >= 0 ? '+' : '') + r.smaDelta + 'kg' : '비교대기'}) / 음주 ${r.drinkDays}회
+` +
+        `• 다음 주 전략: ${r.nextRule}`;
+      document.getElementById('weeklyAiWrap').style.display = 'none';
+      document.getElementById('weeklyReportModal').classList.add('open');
+    }
+
+    function copyWeeklyReportText() {
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(lastWeeklyReportText).then(() => showToast('주간 리포트를 클립보드에 복사했습니다!'));
+      } else showToast('복사 기능이 지원되지 않는 환경입니다.');
+    }
+
+    async function requestAiWeeklyReview() {
+      const btn = document.getElementById('btnAiWeeklyReport');
+      const wrap = document.getElementById('weeklyAiWrap');
+      const out = document.getElementById('weeklyAiOut');
+      const meta = document.getElementById('weeklyAiMeta');
+      wrap.style.display = 'block';
+      out.textContent = '주간 데이터를 종합 분석 중입니다...';
+      btn.disabled = true;
+      try {
+        const res = await callGeminiStreamRobust({
+          prompt: `냉철한 피트니스 코치로서 아래 주간 건강 결산 데이터를 분석해 주세요. 인사말 생략, 칭찬보다 보완점/리스크와 다음 주 구체 행동 3가지만 5~7줄로 제시하세요.
+
+${lastWeeklyReportText}`,
+          onStatus: m => { meta.textContent = m; },
+          onModelSelected: m => { meta.textContent = `AI 주간 평가 (${m})`; },
+          onChunk: txt => { out.textContent = txt; }
+        });
+        meta.textContent = `완료 (${res.model})`;
+      } catch (err) {
+        if (err.message !== 'USER_ABORTED') out.textContent = '분석 오류: ' + err.message;
+      } finally { btn.disabled = false; }
+    }
+
+    function renderDailyWeightChart() {
+      const { series } = computeDailyWeightStats(currentDate);
+      const recent = series.slice(-28);
+      const wrap = document.getElementById('dailyWeightChartWrap');
+      if (recent.length < 2) {
+        wrap.innerHTML = '<div class="empty-state" style="padding:12px;">공복 체중이 2회 이상 쌓이면 7일 이동평균선이 그려집니다.</div>';
+        return;
+      }
+      const w = Math.max(320, recent.length * 26), h = 165;
+      const padL = 34, padR = 16, padT = 18, padB = 26;
+      const allV = recent.flatMap(p => [p.weight, p.sma7]);
+      const minV = Math.min(...allV), maxV = Math.max(...allV);
+      const span = Math.max(0.5, maxV - minV);
+      const yMin = minV - span * 0.2, yMax = maxV + span * 0.2;
+      const xOf = i => padL + (i / (recent.length - 1)) * (w - padL - padR);
+      const yOf = v => padT + (1 - (v - yMin) / (yMax - yMin)) * (h - padT - padB);
+
+      const rawPoly = recent.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.weight).toFixed(1)}`).join(' ');
+      const smaPoly = recent.map((p, i) => `${xOf(i).toFixed(1)},${yOf(p.sma7).toFixed(1)}`).join(' ');
+      const dots = recent.map((p, i) => `<circle cx="${xOf(i).toFixed(1)}" cy="${yOf(p.weight).toFixed(1)}" r="2.8" fill="#94a3b8" />`).join('');
+      const last = recent[recent.length - 1];
+      wrap.innerHTML = `
+        <div style="font-size:10.5px;color:#64748b;margin-bottom:3px;font-weight:700;">• 회색 점: 일별 공복체중 &nbsp; • <span style="color:#2563eb;">파란 굵은선: 7일 이동평균 (${last.sma7}kg)</span></div>
+        <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;">
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#cbd5e1" />
+          <polyline fill="none" stroke="#cbd5e1" stroke-width="1.3" points="${rawPoly}" />
+          ${dots}
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${smaPoly}" />
+          <text x="${xOf(0).toFixed(1)}" y="${h - 7}" font-size="9.5" fill="#64748b">${recent[0].date.slice(5)}</text>
+          <text x="${xOf(recent.length-1).toFixed(1)}" y="${h - 7}" text-anchor="end" font-size="9.5" fill="#64748b">${last.date.slice(5)}</text>
+          <text x="${padL - 4}" y="${yOf(maxV).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${maxV.toFixed(1)}</text>
+          <text x="${padL - 4}" y="${yOf(minV).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#64748b">${minV.toFixed(1)}</text>
+        </svg>`;
     }
 
     /* ================= TAB 4: INBODY (SINGLE + BATCH + TARGET WEIGHT OCR) ================= */
@@ -3255,6 +4679,26 @@ splitTag: ["가슴/삼두","등/이두","어깨/하체","홈트","유산소"] �
 
     function renderInbody() {
       document.getElementById('toggleAutoInbodyGoal').checked = !!state.goals.autoInbodyGoal;
+      document.getElementById('toggleAdaptiveTdee').checked = !!state.goals.useAdaptiveTdee;
+      document.getElementById('ibDailyWeightDate').value = currentDate;
+      if (state.dailyWeights[currentDate] != null) document.getElementById('ibDailyWeightVal').value = state.dailyWeights[currentDate];
+      const cal = computeAdaptiveTdeeCalibration(currentDate);
+      const tBadge = document.getElementById('adaptiveTdeeBadge');
+      const tBox = document.getElementById('adaptiveTdeeBox');
+      if (cal.ready) {
+        tBadge.textContent = `보정 ${cal.offset >= 0 ? '+' : ''}${cal.offset}kcal`;
+        tBadge.className = 'tag tag-green';
+        tBox.innerHTML = `최근 ${cal.span}일간(식단 ${cal.intakeDays}일) 평균 섭취 <strong>${cal.avgIntake}kcal</strong>, 7일평균 체중 <strong>${cal.weightDelta >= 0 ? '+' : ''}${cal.weightDelta}kg</strong> 변화 → 실측 추정 평균 유지열량 <strong>${cal.rawEstAvgTdee}kcal</strong> (공식 ${cal.avgFormulaTdee}kcal 대비 완만 보정 <strong>${cal.offset >= 0 ? '+' : ''}${cal.offset}kcal</strong> 적용 중)`;
+      } else {
+        tBadge.textContent = '수집 중';
+        tBadge.className = 'tag tag-blue';
+        tBox.textContent = `${cal.reason} — 데이터가 쌓이면 공식 추정 BMR/TDEE의 오차를 내 몸의 실제 감량 속도로 자동 보정합니다.`;
+      }
+      renderDailyWeightChart();
+      const dwList = computeDailyWeightStats(currentDate).series.slice(-10).reverse();
+      document.getElementById('dailyWeightListWrap').innerHTML = dwList.length
+        ? dwList.map(p => `<div class="list-item" style="padding:7px 0;"><span style="font-size:12.5px;font-weight:700;">${p.date} · <strong>${p.weight}kg</strong> (7일평균 ${p.sma7}kg)</span><button class="icon-btn" style="color:var(--rose);" onclick="deleteDailyWeight('${p.date}')">삭제</button></div>`).join('')
+        : '<div class="empty-state" style="padding:8px;">아직 공복 체중 기록이 없습니다.</div>';
       const sorted = [...state.inbody].sort((a, b) => a.date.localeCompare(b.date));
       document.getElementById('inbodyCount').textContent = sorted.length;
 
@@ -3438,6 +4882,8 @@ ${summary}
       document.getElementById('setTargetWeight').value = state.goals.targetWeight;
       document.getElementById('setAutoInbodyGoal').checked = !!state.goals.autoInbodyGoal;
       document.getElementById('setUseInbodyTarget').checked = state.goals.useInbodyTarget !== false;
+      document.getElementById('setUseWeeklyBank').checked = state.goals.useWeeklyBank !== false;
+      document.getElementById('setUseAdaptiveTdee').checked = state.goals.useAdaptiveTdee !== false;
 
       document.getElementById('modeGoalsEditor').innerHTML = ['rest', 'light', 'weight', 'double'].map(m => {
         const g = state.modeGoals[m];
@@ -3460,6 +4906,8 @@ ${summary}
       state.goals.targetWeight = Number(document.getElementById('setTargetWeight').value) || 67.5;
       state.goals.autoInbodyGoal = document.getElementById('setAutoInbodyGoal').checked;
       state.goals.useInbodyTarget = document.getElementById('setUseInbodyTarget').checked;
+      state.goals.useWeeklyBank = document.getElementById('setUseWeeklyBank').checked;
+      state.goals.useAdaptiveTdee = document.getElementById('setUseAdaptiveTdee').checked;
       if (state.goals.autoInbodyGoal) syncPresetModeGoalsFromInbody();
       persist(); renderSettings(); renderToday(); renderInbody(); renderCoach();
       showToast('알고리즘 설정 저장 & 목표 재계산 완료!');
@@ -3542,7 +4990,7 @@ ${summary}
       const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `wooks_health_v4_backup_${getTodayStr()}.json`;
+      a.href = url; a.download = `wooks_health_v5_backup_${getTodayStr()}.json`;
       a.click(); URL.revokeObjectURL(url);
       showToast('JSON 백업 저장 완료 (API 키 제외)');
     }
