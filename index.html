@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="욱스헬스라이프" />
   <meta name="theme-color" content="#0f172a" />
-  <title>욱스헬스라이프 v5 | Wook's Adaptive Health OS</title>
+  <title>욱스헬스라이프 v6 | Wook's Adaptive Health OS</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -508,6 +508,66 @@
       display: flex; align-items: center; justify-content: space-between; font-family: inherit;
     }
     .routine-banner-btn:active { background: #d1fae5; }
+
+    /* v6 Components: Shared Meal, 0.5/5/10kg Stepper, Backup & Screenshot Recovery */
+    .share-card {
+      background: #eff6ff; border: 1.5px solid rgba(37, 99, 235, 0.25);
+      border-radius: 14px; padding: 11px 12px; margin-bottom: 12px;
+    }
+    .share-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-bottom: 8px; font-size: 12px; font-weight: 800; color: #1e40af;
+    }
+    .share-btn-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+    .share-pill {
+      padding: 7px 2px; border-radius: 9px; border: 1.5px solid #bfdbfe;
+      background: #fff; color: #1e3a8a; font-size: 11.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; text-align: center;
+    }
+    .share-pill.active {
+      background: var(--blue); border-color: var(--blue); color: #fff;
+    }
+    .share-sub-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      flex-wrap: wrap;
+    }
+    .share-preview-bar {
+      margin-top: 8px; padding: 7px 10px; border-radius: 9px;
+      background: #fff; border: 1px solid #dbeafe;
+      font-size: 11.5px; font-weight: 700; color: #0f172a; line-height: 1.45;
+    }
+    .delta-btn-row {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 8px;
+    }
+    .delta-btn-row-4 {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin-top: 6px;
+    }
+    .delta-btn {
+      padding: 7px 2px; border-radius: 9px; border: 1px solid #cbd5e1;
+      background: #fff; color: var(--primary); font-size: 11.5px; font-weight: 800;
+      cursor: pointer; font-family: inherit; text-align: center;
+    }
+    .delta-btn:active { background: var(--blue-soft); border-color: var(--blue); color: var(--blue); }
+    .delta-btn.plus { background: #ecfdf5; border-color: #a7f3d0; color: #065f46; }
+    .delta-btn.minus { background: #fff1f2; border-color: #fecdd3; color: #be123c; }
+    .backup-stat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px;
+    }
+    .backup-stat {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 6px; text-align: center;
+    }
+    .backup-stat-num { font-size: 15px; font-weight: 900; color: var(--primary); }
+    .backup-stat-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+    .ss-section-title {
+      font-size: 12.5px; font-weight: 900; color: var(--primary);
+      margin: 12px 0 6px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .ss-row {
+      background: var(--surface-2); border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 7px;
+    }
+    .ss-row.dup { border-color: #fcd34d; background: #fffbeb; }
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
@@ -647,12 +707,13 @@
     <div class="brand">
       <div class="brand-icon">W</div>
       <div>
-        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v5.1</span></div>
+        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v6.0</span></div>
         <span class="brand-sub">식단 · 주간예산 · 과부하 · 대사량 보정 OS</span>
       </div>
     </div>
     <div class="header-actions">
       <button id="headerApiStatus" class="api-badge" onclick="switchTab('settings')">AI 키 설정</button>
+      <button class="gear-btn" aria-label="백업 및 캡쳐 복구" title="데이터 백업·복원·캡쳐 등록" onclick="openBackupHubModal()">💾</button>
       <button class="gear-btn" aria-label="설정 및 백업" onclick="switchTab('settings')">⚙️</button>
     </div>
   </header>
@@ -1219,19 +1280,20 @@
         </details>
       </div>
 
-      <!-- Backup -->
+      <!-- Backup & Screenshot Recovery -->
       <div class="card">
         <div class="card-header">
-          <div class="card-title">💾 데이터 백업 & 복원</div>
+          <div class="card-title">💾 데이터 백업 · 복원 · 캡쳐 복구</div>
         </div>
-        <p style="font-size:12.5px;color:var(--text-muted);margin:0 0 12px;">
-          식단·인바디·운동·내 기구함 데이터를 JSON 파일로 백업합니다. (API 키는 백업 파일에서 제외됩니다.)
+        <div id="settingsDataCounts" class="backup-stat-grid"></div>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;line-height:1.5;">
+          업그레이드 전 <strong>JSON 파일 저장</strong> 또는 <strong>초경량 백업 코드 복사</strong>를 해두시면 데이터가 절대 날아가지 않습니다. 기존 버전에 백업 파일이 없다면 <strong>캡쳐본 업로드</strong>로 복구할 수 있습니다.
         </p>
-        <div class="btn-row">
-          <button class="btn btn-primary" onclick="exportBackup()">⬇️ JSON 백업 저장</button>
-          <button class="btn btn-outline" onclick="document.getElementById('importFile').click()">⬆️ 백업 불러오기</button>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <button class="btn btn-primary" onclick="exportBackup()">⬇️ JSON 파일 저장</button>
+          <button class="btn btn-outline" onclick="openBackupHubModal()">⬆️ 복원 / 텍스트 백업</button>
         </div>
-        <input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importBackup(event)" />
+        <button class="btn btn-blue btn-full" style="margin-bottom:8px;" onclick="openScreenshotImportModal()">📸 기존 앱 캡쳐본 올려서 데이터 복구</button>
         <button class="btn btn-danger btn-full" onclick="resetAllData()">⚠️ 전체 데이터 초기화</button>
       </div>
     </section>
@@ -1279,19 +1341,48 @@
         </div>
         <div class="form-group">
           <label class="form-label">칼로리 (kcal)</label>
-          <input type="number" id="mKcal" class="form-input" placeholder="자동 계산" />
+          <input type="number" inputmode="decimal" id="mKcal" class="form-input" placeholder="자동 계산" oninput="onManualKcalEdit()" />
         </div>
       </div>
       <div class="form-group">
         <label class="form-label">음식명</label>
         <input type="text" id="mName" class="form-input" placeholder="예: 목살 수육 200g + 현미밥 반공기" />
       </div>
-      <div class="grid-3">
-        <div class="form-group"><label class="form-label">탄수화물(g)</label><input type="number" step="0.1" id="mCarb" class="form-input" oninput="autoCalcKcal()" /></div>
-        <div class="form-group"><label class="form-label">단백질(g)</label><input type="number" step="0.1" id="mProt" class="form-input" oninput="autoCalcKcal()" /></div>
-        <div class="form-group"><label class="form-label">지방(g)</label><input type="number" step="0.1" id="mFat" class="form-input" oninput="autoCalcKcal()" /></div>
+
+      <!-- NEW v6: Shared Meal (N-Person Division & My Share Ratio) -->
+      <div class="share-card">
+        <div class="share-head">
+          <span>👥 함께 먹은 인원 계산 (1/N 자동 분할)</span>
+          <span id="mShareBadge" style="font-size:11px;color:var(--blue);">혼자 먹음 (100%)</span>
+        </div>
+        <div class="share-btn-row" id="mSharePeopleBtns">
+          <button type="button" class="share-pill active" data-n="1" onclick="setMealShareCount(1)">혼자</button>
+          <button type="button" class="share-pill" data-n="2" onclick="setMealShareCount(2)">2명</button>
+          <button type="button" class="share-pill" data-n="3" onclick="setMealShareCount(3)">3명</button>
+          <button type="button" class="share-pill" data-n="4" onclick="setMealShareCount(4)">4명</button>
+          <button type="button" class="share-pill" data-n="5" onclick="setMealShareCount(5)">5명</button>
+        </div>
+        <div class="share-sub-row">
+          <div style="display:flex;align-items:center;gap:5px;">
+            <span style="font-size:11.5px;font-weight:800;color:#334155;">직접 인원:</span>
+            <input type="number" step="0.5" min="1" max="30" id="mShareCustom" class="form-input" style="width:66px;padding:5px 7px;font-size:13px;font-weight:800;text-align:center;" value="1" oninput="onCustomShareInput(this.value)" />
+            <span style="font-size:11.5px;font-weight:800;color:#334155;">명</span>
+          </div>
+          <div style="display:flex;gap:4px;" id="mShareRatioBtns">
+            <button type="button" class="pill-btn" data-ratio="0.7" style="padding:4px 8px;font-size:11px;" onclick="setMealShareRatio(0.7)">적게(70%)</button>
+            <button type="button" class="pill-btn active" data-ratio="1" style="padding:4px 8px;font-size:11px;" onclick="setMealShareRatio(1)">보통</button>
+            <button type="button" class="pill-btn" data-ratio="1.3" style="padding:4px 8px;font-size:11px;" onclick="setMealShareRatio(1.3)">많이(130%)</button>
+          </div>
+        </div>
+        <div id="mSharePreviewBar" class="share-preview-bar" style="display:none;"></div>
       </div>
-      <div class="grid-2" id="mFridgeDeductRow" style="margin-bottom:10px;display:none;">
+
+      <div class="grid-3">
+        <div class="form-group"><label class="form-label">탄수화물(g)</label><input type="number" step="0.1" inputmode="decimal" id="mCarb" class="form-input" oninput="onManualMacroEdit()" /></div>
+        <div class="form-group"><label class="form-label">단백질(g)</label><input type="number" step="0.1" inputmode="decimal" id="mProt" class="form-input" oninput="onManualMacroEdit()" /></div>
+        <div class="form-group"><label class="form-label">지방(g)</label><input type="number" step="0.1" inputmode="decimal" id="mFat" class="form-input" oninput="onManualMacroEdit()" /></div>
+      </div>
+      <div class="grid-2" id="mFridgeDeductRow"  style="margin-bottom:10px;display:none;">
         <div>
           <label class="form-label">🧊 냉장고 재고 차감(선택)</label>
           <select id="mFridgeItem" class="form-select" style="padding:8px;font-size:13px;"><option value="">차감 안 함</option></select>
@@ -1464,55 +1555,84 @@
       </div>
 
       <div id="exQuickPanel">
-        <!-- Total Weight Box -->
+        <!-- Total Weight Box (0.5kg / 5kg / 10kg precision) -->
         <div class="stepper-card" id="exTotalWeightBox">
           <div class="stepper-head">
-            <span class="stepper-label">🏋️ 무게 · 전체/합산 (kg · 맨몸은 0)</span>
+            <span class="stepper-label">🏋️ 무게 · 전체/합산 (0.5kg 정밀 · 맨몸=0)</span>
             <span id="exVolPreview" style="font-size:11.5px;color:var(--blue);font-weight:800;">총 볼륨 0kg</span>
           </div>
           <div class="stepper-row">
-            <button type="button" class="step-btn" onclick="stepVal('exWeight', -5, 0)">−</button>
-            <input type="number" step="0.5" id="exWeight" class="step-input" value="25" oninput="updateExPreview()" />
-            <button type="button" class="step-btn" onclick="stepVal('exWeight', 5, 0)">+</button>
+            <button type="button" class="step-btn" onclick="stepVal('exWeight', -0.5, 0)" title="-0.5kg">−0.5</button>
+            <input type="number" step="0.5" inputmode="decimal" id="exWeight" class="step-input" value="25" oninput="updateExPreview()" />
+            <button type="button" class="step-btn" onclick="stepVal('exWeight', 0.5, 0)" title="+0.5kg">+0.5</button>
+          </div>
+          <div class="delta-btn-row">
+            <button type="button" class="delta-btn minus" onclick="stepVal('exWeight', -10, 0)">-10</button>
+            <button type="button" class="delta-btn minus" onclick="stepVal('exWeight', -5, 0)">-5</button>
+            <button type="button" class="delta-btn minus" onclick="stepVal('exWeight', -0.5, 0)">-0.5</button>
+            <button type="button" class="delta-btn plus" onclick="stepVal('exWeight', 0.5, 0)">+0.5</button>
+            <button type="button" class="delta-btn plus" onclick="stepVal('exWeight', 5, 0)">+5</button>
+            <button type="button" class="delta-btn plus" onclick="stepVal('exWeight', 10, 0)">+10</button>
           </div>
           <div class="quick-num-row">
             <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 0)">맨몸</button>
-            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 15)">15kg</button>
-            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 25)">25kg</button>
-            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 35)">35kg</button>
-            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 50)">50kg</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 20)">20kg</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 30)">30kg</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 40)">40kg</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exWeight', 60)">60kg</button>
           </div>
         </div>
 
-        <!-- Split Left/Right Weight Box -->
+        <!-- Split Left/Right Weight Box (0.5kg / 5kg / 10kg precision) -->
         <div class="stepper-card" id="exSplitWeightBox" style="display:none;">
           <div class="stepper-head">
-            <span class="stepper-label">↔️ 왼쪽(L) · 오른쪽(R) 무게 (kg)</span>
+            <span class="stepper-label">↔️ 왼쪽(L) · 오른쪽(R) 무게 (0.5kg 단위)</span>
             <button type="button" class="btn btn-soft btn-xs" onclick="syncRightFromLeft()">L→R 같게</button>
           </div>
           <div class="grid-2" style="gap:8px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--blue);margin-bottom:4px;text-align:center;">왼쪽 (L)</div>
-              <div class="stepper-row" style="gap:5px;">
-                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightL', -2.5, 0)">−</button>
-                <input type="number" step="0.5" id="exWeightL" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
-                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightL', 2.5, 0)">+</button>
+              <div class="stepper-row" style="gap:4px;">
+                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightL', -0.5, 0)">-0.5</button>
+                <input type="number" step="0.5" inputmode="decimal" id="exWeightL" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
+                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightL', 0.5, 0)">+0.5</button>
+              </div>
+              <div class="delta-btn-row-4">
+                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', -10, 0)">-10</button>
+                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', -5, 0)">-5</button>
+                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', 5, 0)">+5</button>
+                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', 10, 0)">+10</button>
               </div>
             </div>
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--purple);margin-bottom:4px;text-align:center;">오른쪽 (R)</div>
-              <div class="stepper-row" style="gap:5px;">
-                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightR', -2.5, 0)">−</button>
-                <input type="number" step="0.5" id="exWeightR" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
-                <button type="button" class="step-btn" style="width:34px;height:38px;font-size:18px;" onclick="stepVal('exWeightR', 2.5, 0)">+</button>
+              <div class="stepper-row" style="gap:4px;">
+                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightR', -0.5, 0)">-0.5</button>
+                <input type="number" step="0.5" inputmode="decimal" id="exWeightR" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
+                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightR', 0.5, 0)">+0.5</button>
+              </div>
+              <div class="delta-btn-row-4">
+                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', -10, 0)">-10</button>
+                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', -5, 0)">-5</button>
+                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', 5, 0)">+5</button>
+                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', 10, 0)">+10</button>
               </div>
             </div>
           </div>
+          <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);margin-top:8px;">양쪽 동시 조정</div>
+          <div class="delta-btn-row" style="margin-top:4px;">
+            <button type="button" class="delta-btn minus" onclick="stepBothLR(-10)">-10</button>
+            <button type="button" class="delta-btn minus" onclick="stepBothLR(-5)">-5</button>
+            <button type="button" class="delta-btn minus" onclick="stepBothLR(-0.5)">-0.5</button>
+            <button type="button" class="delta-btn plus" onclick="stepBothLR(0.5)">+0.5</button>
+            <button type="button" class="delta-btn plus" onclick="stepBothLR(5)">+5</button>
+            <button type="button" class="delta-btn plus" onclick="stepBothLR(10)">+10</button>
+          </div>
           <div class="quick-num-row">
-            <button type="button" class="quick-num-btn" onclick="setBothLR(6)">각 6kg</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(5)">각 5kg</button>
             <button type="button" class="quick-num-btn" onclick="setBothLR(10)">각 10kg</button>
-            <button type="button" class="quick-num-btn" onclick="setBothLR(12)">각 12kg</button>
-            <button type="button" class="quick-num-btn" onclick="setBothLR(16)">각 16kg</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(12.5)">각 12.5</button>
+            <button type="button" class="quick-num-btn" onclick="setBothLR(15)">각 15kg</button>
             <button type="button" class="quick-num-btn" onclick="setBothLR(20)">각 20kg</button>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11.5px;font-weight:800;">
@@ -1683,6 +1803,99 @@
     </div>
   </div>
 
+
+  <!-- MODAL 9: DATA BACKUP & RESTORE HUB (FILE + CLIPBOARD TEXT + MERGE/REPLACE) -->
+  <div id="backupHubModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('backupHubModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">💾 데이터 백업 · 복원 · 이관 센터</div>
+        <button class="modal-close" onclick="closeModal('backupHubModal')">✕</button>
+      </div>
+      <div id="backupHubCounts" class="backup-stat-grid"></div>
+
+      <div style="background:var(--accent-soft);border:1px solid rgba(16,185,129,0.3);border-radius:13px;padding:11px 12px;margin-bottom:12px;">
+        <div style="font-size:12.5px;font-weight:900;color:#065f46;margin-bottom:6px;">⬇️ 1. 내 데이터 한 번에 내려받기 (백업)</div>
+        <div class="btn-row" style="margin-bottom:6px;">
+          <button class="btn btn-primary btn-sm" onclick="exportBackup()">📁 전체 JSON 파일 저장</button>
+          <button class="btn btn-accent btn-sm" onclick="copyLiteBackupText()">📋 백업 코드 복사 (아이폰 추천)</button>
+        </div>
+        <label style="display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#065f46;">
+          <input type="checkbox" id="exportIncludeApiKey" style="accent-color:var(--accent);" /> API 키도 함께 포함 (본인 기기 이전 시에만 체크 · 공유 금지)
+        </label>
+      </div>
+
+      <div style="background:var(--blue-soft);border:1px solid rgba(37,99,235,0.25);border-radius:13px;padding:11px 12px;margin-bottom:12px;">
+        <div style="font-size:12.5px;font-weight:900;color:#1e40af;margin-bottom:8px;">⬆️ 2. 백업 데이터 한 번에 업로드 (복원)</div>
+        <div class="mode-strip" style="grid-template-columns:1fr 1fr;margin-bottom:8px;background:#fff;">
+          <button type="button" id="importModeMergeBtn" class="mode-btn active" onclick="setImportMode('merge')">
+            <span class="mode-btn-name">🔀 기존 기록에 병합 (안전)</span>
+          </button>
+          <button type="button" id="importModeReplaceBtn" class="mode-btn" onclick="setImportMode('replace')">
+            <span class="mode-btn-name">♻️ 전체 덮어쓰기</span>
+          </button>
+        </div>
+        <button class="btn btn-blue btn-full btn-sm" style="margin-bottom:8px;" onclick="document.getElementById('importFile').click()">📂 JSON 백업 파일 선택해서 업로드</button>
+        <input type="file" id="importFile" accept=".json,application/json,text/plain" style="display:none" onchange="importBackup(event)" />
+
+        <details>
+          <summary style="color:#1e40af;">📝 복사해 둔 백업 코드(텍스트) 붙여넣기로 복원하기 ▾</summary>
+          <div style="margin-top:8px;">
+            <textarea id="importTextArea" class="form-textarea" rows="4" placeholder='{"version":6,"mealsByDate":...} 복사한 백업 코드를 붙여넣으세요'></textarea>
+            <button class="btn btn-primary btn-full btn-sm" style="margin-top:6px;" onclick="importBackupFromText()">붙여넣은 코드로 복원 실행</button>
+          </div>
+        </details>
+      </div>
+
+      <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:13px;padding:11px 12px;">
+        <div style="font-size:12.5px;font-weight:900;color:#92400e;margin-bottom:4px;">📸 3. 기존 버전에 백업 파일이 없다면?</div>
+        <div style="font-size:11.5px;color:#78350f;margin-bottom:8px;line-height:1.45;">
+          예전 앱 화면(식단·운동·기구함·인바디·체중)을 캡쳐해서 여러 장 올리면 AI가 데이터를 자동 추출해 복구해 드립니다.
+        </div>
+        <button class="btn btn-primary btn-full btn-sm" onclick="closeModal('backupHubModal'); openScreenshotImportModal();">📸 캡쳐본 올려서 기존 데이터 복구하기 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10: SCREENSHOT AI DATA RECOVERY -->
+  <div id="screenshotImportModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('screenshotImportModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📸 캡쳐본으로 기존 데이터 일괄 복구</div>
+        <button class="modal-close" onclick="closeModal('screenshotImportModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;line-height:1.5;">
+        기존 버전의 식단·운동·기구함·인바디·체중 화면 캡쳐를 <strong>1장 또는 여러 장(5장 이내 권장)</strong> 선택하면 AI가 항목별로 정리해 드립니다.
+      </p>
+
+      <div class="form-label">캡쳐 종류 선택</div>
+      <div class="chip-wrap" id="ssTypeChips">
+        <button type="button" class="check-chip selected" data-type="auto" onclick="selectSsType(this)">✨ 자동 판별</button>
+        <button type="button" class="check-chip" data-type="meals" onclick="selectSsType(this)">🍽️ 식단 캡쳐</button>
+        <button type="button" class="check-chip" data-type="workout" onclick="selectSsType(this)">🏋️ 운동·기구함</button>
+        <button type="button" class="check-chip" data-type="inbody" onclick="selectSsType(this)">📊 인바디 목록</button>
+        <button type="button" class="check-chip" data-type="weights" onclick="selectSsType(this)">⚖️ 공복체중</button>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:10px;align-items:end;">
+        <div>
+          <label class="form-label">기본 날짜 (캡쳐에 날짜 없을 때)</label>
+          <input type="date" id="ssDefaultDate" class="form-input" style="padding:8px;" />
+        </div>
+        <button class="btn btn-blue" style="height:41px;" onclick="triggerScreenshotUpload()">📷 캡쳐 사진 선택</button>
+      </div>
+      <input type="file" id="screenshotFileInput" accept="image/*" multiple style="display:none" onchange="handleScreenshotFiles(event)" />
+
+      <div id="ssReviewWrap" style="display:none;margin-top:10px;">
+        <div class="ai-meta-bar">
+          <span id="ssReviewSummary" style="color:var(--primary);font-weight:900;">추출 결과 확인</span>
+          <button type="button" class="btn btn-soft btn-xs" onclick="clearScreenshotPreview()">초기화</button>
+        </div>
+        <div id="ssReviewList"></div>
+        <button class="btn btn-accent btn-full" style="margin-top:10px;" onclick="commitScreenshotImport()">✅ 선택한 캡쳐 데이터 한 번에 저장하기</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Loading Overlay & Toast -->
   <div id="loadingOverlay" class="loading-overlay">
     <div class="spinner"></div>
@@ -1752,7 +1965,7 @@
     ];
 
     const DEFAULT_STATE = {
-      version: 5,
+      version: 6,
       goals: {
         targetWeight: 67.5,
         height: 174.5,
@@ -1791,6 +2004,14 @@
     let tempMachineThumbUrl = '';
     let exLogMode = 'quick';
     let exWeightMode = 'total';
+    // v6 Meal Share State
+    let mealBaseTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
+    let mealShareCount = 1;
+    let mealShareRatio = 1;
+    // v6 Import & Screenshot Recovery State
+    let backupImportMode = 'merge';
+    let ssSelectedType = 'auto';
+    let ssExtracted = { meals: [], exercises: [], machines: [], inbody: [], dailyWeights: [] };
     let detailSetList = [];
     let batchParsedItems = [];
     let activeAbortController = null;
@@ -1864,9 +2085,9 @@
           }));
         });
 
-        if (!parsed.version || parsed.version < 5) {
+        if (!parsed.version || parsed.version < 6) {
           if (merged.api.model === 'gemini-3.8-flash') merged.api.model = 'gemini-3.5-flash-lite';
-          merged.version = 5;
+          merged.version = 6;
         }
         return merged;
       } catch (e) {
@@ -2881,6 +3102,9 @@
       document.getElementById('editMealId').value = editId;
       const preview = document.getElementById('mealPreviewImg');
       tempThumbDataUrl = ''; preview.style.display = 'none';
+      mealShareCount = 1;
+      mealShareRatio = 1;
+      mealBaseTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
 
       if (editId) {
         const m = (state.mealsByDate[currentDate] || []).find(x => x.id === editId);
@@ -2893,22 +3117,38 @@
         document.getElementById('mProt').value = m.prot;
         document.getElementById('mFat').value = m.fat;
         document.getElementById('mNote').value = m.note || '';
+        mealShareCount = Number(m.shareCount) || 1;
+        mealShareRatio = Number(m.shareRatio) || 1;
+        const effFactor = mealShareRatio / Math.max(0.5, mealShareCount);
+        mealBaseTotals = m.baseTotals ? { ...m.baseTotals } : {
+          kcal: Math.round((Number(m.kcal) || 0) / effFactor),
+          carb: Math.round(((Number(m.carb) || 0) / effFactor) * 10) / 10,
+          prot: Math.round(((Number(m.prot) || 0) / effFactor) * 10) / 10,
+          fat:  Math.round(((Number(m.fat) || 0) / effFactor) * 10) / 10
+        };
         if (m.thumb) { tempThumbDataUrl = m.thumb; preview.src = m.thumb; preview.style.display = 'block'; }
       } else if (prefill) {
-        document.getElementById('mealModalTitle').textContent = 'AI 분석 결과 확인';
+        document.getElementById('mealModalTitle').textContent = 'AI 분석 결과 확인 (인원 선택 가능)';
         document.getElementById('mType').value = prefill.mealType || guessMealType();
         document.getElementById('mName').value = prefill.name || '';
-        document.getElementById('mKcal').value = prefill.kcal ?? '';
-        document.getElementById('mCarb').value = prefill.carb ?? '';
-        document.getElementById('mProt').value = prefill.prot ?? '';
-        document.getElementById('mFat').value = prefill.fat ?? '';
+        const bK = Math.round(Number(prefill.kcal) || 0);
+        const bC = Math.round((Number(prefill.carb) || 0) * 10) / 10;
+        const bP = Math.round((Number(prefill.prot) || 0) * 10) / 10;
+        const bF = Math.round((Number(prefill.fat) || 0) * 10) / 10;
+        mealBaseTotals = { kcal: bK, carb: bC, prot: bP, fat: bF };
+        mealShareCount = Number(prefill.estimatedPeople) > 1 ? Number(prefill.estimatedPeople) : 1;
+        mealShareRatio = 1;
         document.getElementById('mNote').value = prefill.note || '';
         if (prefill.thumb) { tempThumbDataUrl = prefill.thumb; preview.src = prefill.thumb; preview.style.display = 'block'; }
+        applyMealShareToInputs();
       } else {
         document.getElementById('mealModalTitle').textContent = '식단 직접 입력';
         document.getElementById('mType').value = guessMealType();
         ['mName', 'mKcal', 'mCarb', 'mProt', 'mFat', 'mNote'].forEach(id => document.getElementById(id).value = '');
       }
+
+      renderMealShareUI();
+
       // Populate fridge deduction selector
       const frRow = document.getElementById('mFridgeDeductRow');
       const frSel = document.getElementById('mFridgeItem');
@@ -2919,7 +3159,6 @@
           `<option value="${it.id}">${escapeHtml(it.name)} (남음 ${it.amount}${it.unit || 'g'})</option>`
         ).join('');
         document.getElementById('mFridgeAmt').value = '';
-        // Auto-match by name if AI analyzed or prefilled
         if (prefill?.name) {
           const hit = frItems.find(it => prefill.name.includes(it.name));
           if (hit) {
@@ -2932,6 +3171,107 @@
         frRow.style.display = 'none';
       }
       document.getElementById('mealModal').classList.add('open');
+    }
+
+    function setMealShareCount(n) {
+      syncBaseFromInputsIfEmpty();
+      mealShareCount = Math.max(0.5, Number(n) || 1);
+      applyMealShareToInputs();
+      renderMealShareUI();
+    }
+
+    function onCustomShareInput(val) {
+      const n = parseFloat(val);
+      if (isNaN(n) || n < 0.5) return;
+      syncBaseFromInputsIfEmpty();
+      mealShareCount = Math.min(30, n);
+      applyMealShareToInputs();
+      renderMealShareUI(true);
+    }
+
+    function setMealShareRatio(ratio) {
+      syncBaseFromInputsIfEmpty();
+      mealShareRatio = Number(ratio) || 1;
+      applyMealShareToInputs();
+      renderMealShareUI();
+    }
+
+    function syncBaseFromInputsIfEmpty() {
+      const hasBase = mealBaseTotals.kcal > 0 || mealBaseTotals.carb > 0 || mealBaseTotals.prot > 0 || mealBaseTotals.fat > 0;
+      if (hasBase) return;
+      const curK = parseFloat(document.getElementById('mKcal').value) || 0;
+      const curC = parseFloat(document.getElementById('mCarb').value) || 0;
+      const curP = parseFloat(document.getElementById('mProt').value) || 0;
+      const curF = parseFloat(document.getElementById('mFat').value) || 0;
+      if (curK || curC || curP || curF) {
+        const eff = mealShareRatio / Math.max(0.5, mealShareCount);
+        mealBaseTotals = {
+          kcal: Math.round(curK / eff),
+          carb: Math.round((curC / eff) * 10) / 10,
+          prot: Math.round((curP / eff) * 10) / 10,
+          fat:  Math.round((curF / eff) * 10) / 10
+        };
+      }
+    }
+
+    function applyMealShareToInputs() {
+      const factor = mealShareRatio / Math.max(0.5, mealShareCount);
+      if (mealBaseTotals.kcal || mealBaseTotals.carb || mealBaseTotals.prot || mealBaseTotals.fat) {
+        document.getElementById('mKcal').value = Math.round(mealBaseTotals.kcal * factor);
+        document.getElementById('mCarb').value = Math.round(mealBaseTotals.carb * factor * 10) / 10;
+        document.getElementById('mProt').value = Math.round(mealBaseTotals.prot * factor * 10) / 10;
+        document.getElementById('mFat').value  = Math.round(mealBaseTotals.fat * factor * 10) / 10;
+      }
+    }
+
+    function renderMealShareUI(skipInputSync = false) {
+      document.querySelectorAll('#mSharePeopleBtns .share-pill').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.n) === mealShareCount);
+      });
+      if (!skipInputSync) document.getElementById('mShareCustom').value = mealShareCount;
+      document.querySelectorAll('#mShareRatioBtns .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.ratio) === mealShareRatio);
+      });
+
+      const pct = Math.round((mealShareRatio / Math.max(0.5, mealShareCount)) * 100);
+      const ratioTxt = mealShareRatio === 0.7 ? '적게' : (mealShareRatio === 1.3 ? '많이' : '보통');
+      document.getElementById('mShareBadge').textContent = mealShareCount === 1 && mealShareRatio === 1
+        ? '혼자 먹음 (100%)'
+        : `${mealShareCount}명 공유 · ${ratioTxt} (전체의 약 ${pct}%)`;
+
+      const bar = document.getElementById('mSharePreviewBar');
+      const hasBase = mealBaseTotals.kcal > 0 || mealBaseTotals.carb > 0 || mealBaseTotals.prot > 0 || mealBaseTotals.fat > 0;
+      if (hasBase && (mealShareCount !== 1 || mealShareRatio !== 1)) {
+        const factor = mealShareRatio / Math.max(0.5, mealShareCount);
+        const myK = Math.round(mealBaseTotals.kcal * factor);
+        bar.style.display = 'block';
+        bar.innerHTML = `전체 음식: <strong>${mealBaseTotals.kcal}kcal</strong> (탄${mealBaseTotals.carb}·단${mealBaseTotals.prot}·지${mealBaseTotals.fat}) → <strong style="color:var(--blue);">내 몫 ${myK}kcal</strong> 자동 계산됨`;
+      } else {
+        bar.style.display = 'none';
+      }
+    }
+
+    function onManualMacroEdit() {
+      autoCalcKcal();
+      const c = parseFloat(document.getElementById('mCarb').value) || 0;
+      const p = parseFloat(document.getElementById('mProt').value) || 0;
+      const f = parseFloat(document.getElementById('mFat').value) || 0;
+      const k = parseFloat(document.getElementById('mKcal').value) || Math.round(c * 4 + p * 4 + f * 9);
+      const factor = mealShareRatio / Math.max(0.5, mealShareCount);
+      mealBaseTotals = {
+        kcal: Math.round(k / factor),
+        carb: Math.round((c / factor) * 10) / 10,
+        prot: Math.round((p / factor) * 10) / 10,
+        fat:  Math.round((f / factor) * 10) / 10
+      };
+      renderMealShareUI();
+    }
+
+    function onManualKcalEdit() {
+      const k = parseFloat(document.getElementById('mKcal').value) || 0;
+      const factor = mealShareRatio / Math.max(0.5, mealShareCount);
+      mealBaseTotals.kcal = Math.round(k / factor);
+      renderMealShareUI();
     }
 
     function guessMealType() {
@@ -2958,6 +3298,15 @@
       let kcal = parseFloat(document.getElementById('mKcal').value);
       if (isNaN(kcal)) kcal = Math.round(carb * 4 + prot * 4 + fat * 9);
 
+      let note = document.getElementById('mNote').value.trim();
+      if (mealShareCount > 1 || mealShareRatio !== 1) {
+        const ratioTxt = mealShareRatio === 0.7 ? '적게' : (mealShareRatio === 1.3 ? '많이' : '보통');
+        const tag = mealShareCount > 1 ? `[${mealShareCount}명 공유·${ratioTxt}]` : `[${ratioTxt} 섭취]`;
+        if (!note.includes('공유') && !note.includes('섭취]')) {
+          note = note ? `${tag} ${note}` : tag;
+        }
+      }
+
       const editId = document.getElementById('editMealId').value;
       if (!state.mealsByDate[currentDate]) state.mealsByDate[currentDate] = [];
       const record = {
@@ -2965,7 +3314,10 @@
         mealType: document.getElementById('mType').value, name,
         kcal: Math.round(kcal), carb: Math.round(carb * 10) / 10,
         prot: Math.round(prot * 10) / 10, fat: Math.round(fat * 10) / 10,
-        note: document.getElementById('mNote').value.trim(), thumb: tempThumbDataUrl || ''
+        shareCount: mealShareCount,
+        shareRatio: mealShareRatio,
+        baseTotals: { ...mealBaseTotals },
+        note, thumb: tempThumbDataUrl || ''
       };
 
       if (editId) {
@@ -3201,26 +3553,31 @@
     async function handleFoodPhoto(e) {
       const file = e.target.files?.[0];
       if (!file) return;
-      setLoading(true, '음식 사진 탄단지 분석 중...', '사진 압축 중...');
+      setLoading(true, '음식 사진 탄단지 분석 중...', '사진 전체 양 및 인분 수 분석 중...');
       try {
         const { base64, mimeType, thumbUrl } = await compressImage(file, 900, 0.74);
-        const prompt = `한국 식단 영양사로서 사진 속 음식(또는 영양성분표)을 분석해 아래 순수 JSON 객체만 출력하세요.
-숨은 기름/양념을 반영한 1인분 추정치와 예상 중량을 적으세요.
-{"name":"음식명","kcal":숫자,"carb":숫자,"prot":숫자,"fat":숫자,"note":"예상 중량 및 보정 팁"}`;
+        const prompt = `한국 식단 전문 영양사로서 사진에 보이는 "전체 음식량"을 기준으로 총 칼로리와 탄단지를 추정해 아래 순수 JSON 객체만 출력하세요.
+여러 명이 나눠 먹는 큰 접시/전골/피자/회 등이라면 전체 총량 기준으로 계산하고 estimatedPeople에 대략 몇 인분인지 숫자(1, 2, 3, 4 등)를 적으세요. 1인 트레이/단품이면 estimatedPeople은 1로 적으세요.
+{"name":"음식명","kcal":전체총칼로리숫자,"carb":전체탄수화물g,"prot":전체단백질g,"fat":전체지방g,"estimatedPeople":예상인분숫자,"note":"전체 예상 중량 및 보정 팁"}`;
         const { data: res, model } = await callGeminiRobust({
           prompt, imageBase64: base64, mimeType, expectJson: true,
           onStatus: msg => setLoading(true, '음식 사진 AI 분석 중...', msg)
         });
         setLoading(false);
+        const estP = Math.max(1, Math.min(10, Math.round(Number(res.estimatedPeople) || 1)));
         openMealModal('', {
           name: res.name || '분석된 식단',
           kcal: Math.round(Number(res.kcal) || 0),
           carb: Math.round((Number(res.carb) || 0) * 10) / 10,
           prot: Math.round((Number(res.prot) || 0) * 10) / 10,
           fat: Math.round((Number(res.fat) || 0) * 10) / 10,
+          estimatedPeople: estP,
           note: `[AI:${model}] ${res.note || ''}`,
           thumb: thumbUrl
         });
+        if (estP > 1) {
+          showToast(`여러 명 음식(약 ${estP}인분)으로 인식! 실제 함께 먹은 인원을 확인해 주세요.`);
+        }
       } catch (err) {
         setLoading(false);
         if (err.message !== 'USER_ABORTED') alert('음식 사진 분석 실패:\n' + err.message);
@@ -3530,6 +3887,11 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       document.getElementById('exWeightL').value = kg;
       document.getElementById('exWeightR').value = kg;
       updateExPreview();
+    }
+
+    function stepBothLR(delta) {
+      stepVal('exWeightL', delta, 0);
+      stepVal('exWeightR', delta, 0);
     }
 
     function stepVal(id, delta, minVal = 0) {
@@ -4884,6 +5246,7 @@ ${summary}
       document.getElementById('setUseInbodyTarget').checked = state.goals.useInbodyTarget !== false;
       document.getElementById('setUseWeeklyBank').checked = state.goals.useWeeklyBank !== false;
       document.getElementById('setUseAdaptiveTdee').checked = state.goals.useAdaptiveTdee !== false;
+      renderDataCountsInto('settingsDataCounts');
 
       document.getElementById('modeGoalsEditor').innerHTML = ['rest', 'light', 'weight', 'double'].map(m => {
         const g = state.modeGoals[m];
@@ -4984,15 +5347,209 @@ ${summary}
       persist(); showToast(`기본 모델을 '${model}'로 변경했습니다.`);
     }
 
-    function exportBackup() {
+    /* ================= v6 BACKUP HUB (FILE + SHARE + CLIPBOARD + MERGE/REPLACE) ================= */
+    function getDataCountsSummary() {
+      const mealDays = Object.keys(state.mealsByDate || {}).filter(d => (state.mealsByDate[d] || []).length > 0);
+      const totalMeals = mealDays.reduce((s, d) => s + (state.mealsByDate[d] || []).length, 0);
+      const exDays = Object.keys(state.exercisesByDate || {}).filter(d => (state.exercisesByDate[d] || []).length > 0);
+      const totalEx = exDays.reduce((s, d) => s + (state.exercisesByDate[d] || []).length, 0);
+      return {
+        mealDays: mealDays.length,
+        totalMeals,
+        inbodyCount: (state.inbody || []).length,
+        exDays: exDays.length,
+        totalEx,
+        machinesCount: (state.savedMachines || []).length,
+        weightsCount: Object.keys(state.dailyWeights || {}).length,
+        fridgeCount: (state.fridgeItems || []).length
+      };
+    }
+
+    function renderDataCountsInto(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      const c = getDataCountsSummary();
+      el.innerHTML = `
+        <div class="backup-stat"><div class="backup-stat-num">${c.mealDays}일</div><div class="backup-stat-lbl">식단 (${c.totalMeals}건)</div></div>
+        <div class="backup-stat"><div class="backup-stat-num">${c.inbodyCount}건</div><div class="backup-stat-lbl">인바디 기록</div></div>
+        <div class="backup-stat"><div class="backup-stat-num">${c.exDays}일</div><div class="backup-stat-lbl">운동 (${c.totalEx}종목)</div></div>
+        <div class="backup-stat"><div class="backup-stat-num">${c.machinesCount}개</div><div class="backup-stat-lbl">내 기구함</div></div>
+        <div class="backup-stat"><div class="backup-stat-num">${c.weightsCount}일</div><div class="backup-stat-lbl">공복 체중</div></div>
+        <div class="backup-stat"><div class="backup-stat-num">${c.fridgeCount}건</div><div class="backup-stat-lbl">냉장고 재고</div></div>
+      `;
+    }
+
+    function openBackupHubModal() {
+      renderDataCountsInto('backupHubCounts');
+      setImportMode(backupImportMode);
+      document.getElementById('importTextArea').value = '';
+      document.getElementById('backupHubModal').classList.add('open');
+    }
+
+    function setImportMode(mode) {
+      backupImportMode = mode === 'replace' ? 'replace' : 'merge';
+      document.getElementById('importModeMergeBtn')?.classList.toggle('active', backupImportMode === 'merge');
+      document.getElementById('importModeReplaceBtn')?.classList.toggle('active', backupImportMode === 'replace');
+    }
+
+    function buildExportObject(stripThumbs = false) {
+      const includeKey = !!document.getElementById('exportIncludeApiKey')?.checked;
       const exportData = JSON.parse(JSON.stringify(state));
-      exportData.api = { key: '', model: state.api.model, autoFallback: state.api.autoFallback };
-      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+      exportData.exportedAt = new Date().toISOString();
+      exportData.api = {
+        key: includeKey ? (state.api.key || '') : '',
+        model: state.api.model,
+        autoFallback: state.api.autoFallback
+      };
+      if (stripThumbs) {
+        Object.keys(exportData.mealsByDate || {}).forEach(d => {
+          exportData.mealsByDate[d] = (exportData.mealsByDate[d] || []).map(m => ({ ...m, thumb: '' }));
+        });
+        Object.keys(exportData.exercisesByDate || {}).forEach(d => {
+          exportData.exercisesByDate[d] = (exportData.exercisesByDate[d] || []).map(x => ({ ...x, thumb: '' }));
+        });
+        exportData.savedMachines = (exportData.savedMachines || []).map(m => ({ ...m, thumb: '' }));
+      }
+      return exportData;
+    }
+
+    async function exportBackup() {
+      const exportData = buildExportObject(false);
+      const jsonStr = JSON.stringify(exportData, null, 2);
+      const fileName = `wooks_health_v6_backup_${getTodayStr()}.json`;
+      const blob = new Blob([jsonStr], { type: 'application/json' });
+
+      // Prefer native Share Sheet on iPhone PWA if file sharing is supported
+      try {
+        if (navigator.canShare && typeof File !== 'undefined') {
+          const file = new File([blob], fileName, { type: 'application/json' });
+          if (navigator.canShare({ files: [file] })) {
+            await navigator.share({ files: [file], title: '욱스헬스라이프 백업 파일' });
+            showToast('백업 파일 공유/저장 완료!');
+            return;
+          }
+        }
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url; a.download = `wooks_health_v5_backup_${getTodayStr()}.json`;
-      a.click(); URL.revokeObjectURL(url);
-      showToast('JSON 백업 저장 완료 (API 키 제외)');
+      a.href = url; a.download = fileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('JSON 백업 파일 저장 완료! (안 열리면 [백업 코드 복사]를 써보세요)');
+    }
+
+    async function copyLiteBackupText() {
+      const lite = buildExportObject(true);
+      const text = JSON.stringify(lite);
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(`초경량 백업 코드 복사 완료! (${Math.round(text.length / 1024 * 10) / 10}KB · 메모장/카톡에 보관하세요)`);
+          return;
+        }
+      } catch (_) {}
+      // Fallback textarea copy
+      const ta = document.getElementById('importTextArea');
+      if (ta) {
+        ta.value = text;
+        ta.select();
+        document.execCommand('copy');
+        showToast('백업 코드가 복사되었습니다!');
+      }
+    }
+
+    function mergeBackupIntoState(parsed) {
+      const currentKey = state.api.key;
+      if (backupImportMode === 'replace') {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          ...parsed,
+          api: { ...(parsed.api || {}), key: parsed.api?.key || currentKey }
+        }));
+        state = loadState();
+        return;
+      }
+
+      // MERGE MODE: safely combine without duplicating existing records
+      // 1) Meals by date
+      Object.entries(parsed.mealsByDate || {}).forEach(([d, list]) => {
+        if (!state.mealsByDate[d]) state.mealsByDate[d] = [];
+        const existingSig = new Set(state.mealsByDate[d].map(m => `${m.mealType}|${m.name}|${m.kcal}`));
+        (list || []).forEach(m => {
+          const sig = `${m.mealType}|${m.name}|${m.kcal}`;
+          if (!existingSig.has(sig)) {
+            state.mealsByDate[d].push({ ...m, id: m.id || ('m_' + Date.now() + Math.random().toString(16).slice(2, 5)) });
+            existingSig.add(sig);
+          }
+        });
+      });
+
+      // 2) Exercises by date
+      Object.entries(parsed.exercisesByDate || {}).forEach(([d, list]) => {
+        if (!state.exercisesByDate[d]) state.exercisesByDate[d] = [];
+        const existingSig = new Set(state.exercisesByDate[d].map(x => `${x.name}|${x.weight}|${x.reps}|${x.sets}`));
+        (list || []).forEach(x => {
+          const sig = `${x.name}|${x.weight}|${x.reps}|${x.sets}`;
+          if (!existingSig.has(sig)) {
+            state.exercisesByDate[d].push({ weightMode: 'total', ...x, id: x.id || ('ex_' + Date.now() + Math.random().toString(16).slice(2, 5)) });
+            existingSig.add(sig);
+          }
+        });
+      });
+
+      // 3) Saved machines
+      const existingMc = new Set((state.savedMachines || []).map(m => m.name));
+      (parsed.savedMachines || []).forEach(m => {
+        if (m.name && !existingMc.has(m.name)) {
+          state.savedMachines.push({ weightMode: 'total', ...m });
+          existingMc.add(m.name);
+        }
+      });
+
+      // 4) InBody (dedupe by date + weight)
+      const existingIb = new Set((state.inbody || []).map(r => `${r.date}|${r.weight}`));
+      (parsed.inbody || []).forEach(r => {
+        const sig = `${r.date}|${r.weight}`;
+        if (!existingIb.has(sig)) {
+          state.inbody.push({ ...r, id: r.id || ('ib_' + Date.now() + Math.random().toString(16).slice(2, 5)) });
+          existingIb.add(sig);
+        }
+      });
+      state.inbody.sort((a, b) => a.date.localeCompare(b.date));
+
+      // 5) Daily weights, habits, dayMode, savings
+      state.dailyWeights = { ...(parsed.dailyWeights || {}), ...(state.dailyWeights || {}) };
+      state.habitsByDate = { ...(parsed.habitsByDate || {}), ...(state.habitsByDate || {}) };
+      state.dayModeByDate = { ...(parsed.dayModeByDate || {}), ...(state.dayModeByDate || {}) };
+      state.weeklySavingsByDate = { ...(parsed.weeklySavingsByDate || {}), ...(state.weeklySavingsByDate || {}) };
+
+      // 6) Presets & Fridge
+      const existingP = new Set((state.presets || []).map(p => p.name));
+      (parsed.presets || []).forEach(p => { if (p.name && !existingP.has(p.name)) { state.presets.push(p); existingP.add(p.name); } });
+      const existingFr = new Set((state.fridgeItems || []).map(f => `${f.name}|${f.expiry}`));
+      (parsed.fridgeItems || []).forEach(f => {
+        const sig = `${f.name}|${f.expiry}`;
+        if (f.name && !existingFr.has(sig)) { state.fridgeItems.push(f); existingFr.add(sig); }
+      });
+
+      if (parsed.api?.key && !currentKey) state.api.key = parsed.api.key;
+    }
+
+    function applyParsedBackup(rawStr) {
+      const parsed = JSON.parse(rawStr);
+      if (!parsed || typeof parsed !== 'object' || (!parsed.mealsByDate && !parsed.inbody && !parsed.exercisesByDate)) {
+        throw new Error('올바른 욱스헬스라이프 백업 데이터가 아닙니다.');
+      }
+      mergeBackupIntoState(parsed);
+      if (state.goals.autoInbodyGoal) syncPresetModeGoalsFromInbody();
+      persist();
+      renderToday(); renderWorkout(); renderInbody(); renderSettings();
+      renderDataCountsInto('backupHubCounts');
+      showToast(backupImportMode === 'merge' ? '백업 데이터가 기존 기록과 병합 복원되었습니다!' : '백업 데이터로 전체 복원 완료!');
     }
 
     function importBackup(e) {
@@ -5001,19 +5558,348 @@ ${summary}
       const reader = new FileReader();
       reader.onload = ev => {
         try {
-          const parsed = JSON.parse(ev.target.result);
-          if (!parsed.mealsByDate) throw new Error('올바른 백업 파일이 아닙니다.');
-          const currentKey = state.api.key;
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            ...parsed, api: { ...(parsed.api || {}), key: parsed.api?.key || currentKey }
-          }));
-          state = loadState();
-          if (state.goals.autoInbodyGoal) syncPresetModeGoalsFromInbody();
-          persist(); renderToday(); renderWorkout(); renderInbody(); renderSettings();
-          showToast('백업 데이터가 복원되었습니다!');
+          applyParsedBackup(ev.target.result);
+          closeModal('backupHubModal');
         } catch (err) { alert('복원 실패: ' + err.message); }
       };
       reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function importBackupFromText() {
+      const txt = document.getElementById('importTextArea').value.trim();
+      if (!txt) return showToast('복사한 백업 코드를 먼저 붙여넣어 주세요.');
+      try {
+        applyParsedBackup(txt);
+        closeModal('backupHubModal');
+      } catch (err) {
+        alert('코드 복원 실패: ' + err.message);
+      }
+    }
+
+    /* ================= v6 SCREENSHOT AI RECOVERY (OLD APP CAPTURE -> DATA IMPORT) ================= */
+    function openScreenshotImportModal() {
+      document.getElementById('ssDefaultDate').value = currentDate;
+      document.getElementById('screenshotImportModal').classList.add('open');
+    }
+
+    function selectSsType(btn) {
+      document.querySelectorAll('#ssTypeChips .check-chip').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      ssSelectedType = btn.dataset.type || 'auto';
+    }
+
+    function triggerScreenshotUpload() {
+      const inp = document.getElementById('screenshotFileInput');
+      inp.value = ''; inp.click();
+    }
+
+    function clearScreenshotPreview() {
+      ssExtracted = { meals: [], exercises: [], machines: [], inbody: [], dailyWeights: [] };
+      document.getElementById('ssReviewWrap').style.display = 'none';
+      document.getElementById('ssReviewList').innerHTML = '';
+    }
+
+    async function handleScreenshotFiles(e) {
+      const files = [...(e.target.files || [])];
+      if (!files.length) return;
+      const fallbackDate = document.getElementById('ssDefaultDate').value || currentDate;
+
+      ssExtracted = { meals: [], exercises: [], machines: [], inbody: [], dailyWeights: [] };
+      userAborted = false;
+
+      const typeHintMap = {
+        auto: '화면에 보이는 식단 기록, 운동 기록, 자주 하는 기구함, 인바디 기록, 공복 체중 기록을 모두 자동으로 판별해 추출',
+        meals: '식단 기록 화면입니다. 화면 상단의 날짜와 식사 기록 목록(아침/점심/간식/저녁, 음식명, 칼로리, 탄/단/지)과 공복체중이 보이면 추출',
+        workout: '운동/기구 화면입니다. 날짜별 운동 기록(종목명, 부위, 무게, 좌우분리 여부, 횟수, 세트)과 내 기구함 목록을 추출',
+        inbody: '인바디 기록 목록 또는 결과지입니다. 날짜별 체중, 골격근량, 체지방량, 체지방률, BMR, 적정체중, 지방/근육조절, 점수를 추출',
+        weights: '공복 체중 목록 화면입니다. 날짜별 체중(kg)을 모두 추출'
+      };
+
+      for (let i = 0; i < files.length; i++) {
+        if (userAborted) break;
+        setLoading(true, `캡쳐본 AI 복구 분석 중 (${i + 1} / ${files.length})`, `파일: ${files[i].name}`);
+        try {
+          const { base64, mimeType } = await compressImage(files[i], 1300, 0.82);
+          const prompt = `당신은 건강 관리 앱(욱스헬스라이프 등) 스크린샷에서 기존 기록을 복구하는 데이터 추출 전문가입니다.
+[추출 지침] ${typeHintMap[ssSelectedType] || typeHintMap.auto}
+[규칙]
+1. 화면에 실제로 적혀 있는 숫자·항목만 정확히 추출하고, 없는 항목은 빈 배열 []로 두세요. 절대 추측하거나 지어내지 마세요.
+2. 날짜가 "12.23"처럼 연도가 생략돼 있으면 "${fallbackDate.slice(0, 4)}-MM-DD" 형식으로 보정하고, 날짜가 아예 안 보이면 "${fallbackDate}"를 넣으세요.
+3. 아래 순수 JSON 객체만 출력하세요:
+{
+  "meals": [{"date":"YYYY-MM-DD","mealType":"아침|점심|간식|저녁","name":"음식명","kcal":숫자,"carb":숫자,"prot":숫자,"fat":숫자,"note":"메모"}],
+  "exercises": [{"date":"YYYY-MM-DD","name":"운동명","muscle":"가슴|등|어깨|하체|팔(이두/삼두)|복근/코어|유산소","split":"가슴/삼두|등/이두|어깨/하체|홈트|유산소","weightMode":"total|split","weight":숫자,"weightL":숫자,"weightR":숫자,"reps":숫자,"sets":숫자}],
+  "machines": [{"name":"기구명","muscle":"가슴|등|어깨|하체|팔(이두/삼두)|복근/코어|유산소","split":"가슴/삼두|등/이두|어깨/하체|홈트|유산소","weightMode":"total|split","lastWeight":숫자,"lastWeightL":숫자,"lastWeightR":숫자,"lastReps":숫자,"lastSets":숫자}],
+  "inbody": [{"date":"YYYY-MM-DD","weight":숫자,"muscle":숫자,"bodyFat":숫자,"bodyFatPct":숫자,"bmr":숫자,"targetWeight":숫자,"fatControl":숫자,"muscleControl":숫자,"score":숫자}],
+  "dailyWeights": [{"date":"YYYY-MM-DD","weight":숫자}]
+}`;
+          const { data: res } = await callGeminiRobust({
+            prompt, imageBase64: base64, mimeType, expectJson: true,
+            onStatus: msg => setLoading(true, `캡쳐 분석 중 (${i + 1} / ${files.length})`, msg)
+          });
+
+          (res.meals || []).forEach(m => {
+            if (!m?.name) return;
+            const d = normalizeDateStr(m.date, fallbackDate);
+            const exists = (state.mealsByDate[d] || []).some(x => x.name === m.name && Math.abs((x.kcal || 0) - (Number(m.kcal) || 0)) <= 5);
+            ssExtracted.meals.push({
+              selected: !exists, dup: exists, date: d,
+              mealType: ['아침','점심','간식','저녁'].includes(m.mealType) ? m.mealType : '점심',
+              name: m.name, kcal: Math.round(Number(m.kcal) || 0),
+              carb: Math.round((Number(m.carb) || 0) * 10) / 10,
+              prot: Math.round((Number(m.prot) || 0) * 10) / 10,
+              fat: Math.round((Number(m.fat) || 0) * 10) / 10,
+              note: m.note || '캡쳐 복구'
+            });
+          });
+
+          (res.exercises || []).forEach(x => {
+            if (!x?.name) return;
+            const d = normalizeDateStr(x.date, fallbackDate);
+            const exists = (state.exercisesByDate[d] || []).some(ex => ex.name === x.name);
+            const wm = x.weightMode === 'split' ? 'split' : 'total';
+            ssExtracted.exercises.push({
+              selected: !exists, dup: exists, date: d,
+              name: x.name, muscle: x.muscle || '가슴', split: x.split || '가슴/삼두',
+              weightMode: wm,
+              weight: Number(x.weight) || 0,
+              weightL: Number(x.weightL ?? x.weight) || 0,
+              weightR: Number(x.weightR ?? x.weight) || 0,
+              reps: Number(x.reps) || 12, sets: Number(x.sets) || 4
+            });
+          });
+
+          (res.machines || []).forEach(mc => {
+            if (!mc?.name) return;
+            const exists = (state.savedMachines || []).some(s => s.name === mc.name);
+            const wm = mc.weightMode === 'split' ? 'split' : 'total';
+            ssExtracted.machines.push({
+              selected: !exists, dup: exists,
+              name: mc.name, muscle: mc.muscle || '가슴', split: mc.split || '가슴/삼두',
+              weightMode: wm,
+              lastWeight: Number(mc.lastWeight) || 0,
+              lastWeightL: Number(mc.lastWeightL ?? mc.lastWeight) || 0,
+              lastWeightR: Number(mc.lastWeightR ?? mc.lastWeight) || 0,
+              lastReps: Number(mc.lastReps) || 12, lastSets: Number(mc.lastSets) || 4
+            });
+          });
+
+          (res.inbody || []).forEach(ib => {
+            if (!isNum(ib?.weight)) return;
+            const d = normalizeDateStr(ib.date, fallbackDate);
+            const exists = (state.inbody || []).some(r => r.date === d && Math.abs(Number(r.weight) - Number(ib.weight)) < 0.05);
+            ssExtracted.inbody.push({
+              selected: !exists, dup: exists, date: d,
+              weight: parseFloat(ib.weight),
+              muscle: isNum(ib.muscle) ? parseFloat(ib.muscle) : null,
+              bodyFat: isNum(ib.bodyFat) ? parseFloat(ib.bodyFat) : null,
+              bodyFatPct: isNum(ib.bodyFatPct) ? parseFloat(ib.bodyFatPct) : null,
+              bmr: isNum(ib.bmr) ? parseFloat(ib.bmr) : null,
+              targetWeight: isNum(ib.targetWeight) ? parseFloat(ib.targetWeight) : null,
+              fatControl: isNum(ib.fatControl) ? parseFloat(ib.fatControl) : null,
+              muscleControl: isNum(ib.muscleControl) ? parseFloat(ib.muscleControl) : null,
+              score: isNum(ib.score) ? parseFloat(ib.score) : null
+            });
+          });
+
+          (res.dailyWeights || []).forEach(dw => {
+            if (!isNum(dw?.weight)) return;
+            const d = normalizeDateStr(dw.date, fallbackDate);
+            const exists = state.dailyWeights[d] != null;
+            ssExtracted.dailyWeights.push({ selected: !exists, dup: exists, date: d, weight: Math.round(parseFloat(dw.weight) * 10) / 10 });
+          });
+        } catch (err) {
+          if (err.message === 'USER_ABORTED' || userAborted) break;
+          showToast(`#${i + 1} 캡쳐 판독 실패: ${err.message}`);
+        }
+        if (i < files.length - 1 && !userAborted) {
+          setLoading(true, `캡쳐 분석 중 (${i + 1} / ${files.length} 완료)`, '1.5초 후 다음 캡쳐 판독...');
+          await sleep(1500);
+        }
+      }
+      setLoading(false);
+      renderScreenshotReview();
+    }
+
+    function normalizeDateStr(val, fallback) {
+      if (!val) return fallback;
+      const s = String(val).trim().replace(/\./g, '-').replace(/\//g, '-');
+      const mFull = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (mFull) return `${mFull[1]}-${mFull[2].padStart(2, '0')}-${mFull[3].padStart(2, '0')}`;
+      const mShort = s.match(/(\d{1,2})-(\d{1,2})/);
+      if (mShort) return `${fallback.slice(0, 4)}-${mShort[1].padStart(2, '0')}-${mShort[2].padStart(2, '0')}`;
+      return fallback;
+    }
+
+    function renderScreenshotReview() {
+      const total = ssExtracted.meals.length + ssExtracted.exercises.length + ssExtracted.machines.length + ssExtracted.inbody.length + ssExtracted.dailyWeights.length;
+      const wrap = document.getElementById('ssReviewWrap');
+      const list = document.getElementById('ssReviewList');
+      if (!total) {
+        wrap.style.display = 'none';
+        showToast('캡쳐에서 복구할 수 있는 기록을 찾지 못했습니다.');
+        return;
+      }
+      wrap.style.display = 'block';
+      document.getElementById('ssReviewSummary').textContent = `총 ${total}건 추출됨 (체크된 항목만 저장)`;
+
+      let html = '';
+      if (ssExtracted.meals.length) {
+        html += `<div class="ss-section-title"><span>🍽️ 식단 기록 (${ssExtracted.meals.length}건)</span></div>`;
+        html += ssExtracted.meals.map((m, i) => `
+          <div class="ss-row ${m.dup ? 'dup' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;">
+                <input type="checkbox" ${m.selected ? 'checked' : ''} onchange="ssExtracted.meals[${i}].selected=this.checked" style="width:17px;height:17px;accent-color:var(--accent);" />
+                <span>${escapeHtml(m.mealType)} · ${escapeHtml(m.name)}</span>
+              </label>
+              ${m.dup ? '<span class="tag tag-warn">중복 의심</span>' : ''}
+            </div>
+            <div class="grid-4">
+              <input type="date" class="form-input" style="padding:5px;font-size:11px;grid-column:span 2;" value="${m.date}" oninput="ssExtracted.meals[${i}].date=this.value" />
+              <input type="number" class="form-input" style="padding:5px;font-size:11.5px;" value="${m.kcal}" placeholder="kcal" oninput="ssExtracted.meals[${i}].kcal=Number(this.value)||0" />
+              <input type="number" step="0.1" class="form-input" style="padding:5px;font-size:11.5px;" value="${m.prot}" placeholder="단g" oninput="ssExtracted.meals[${i}].prot=Number(this.value)||0" />
+            </div>
+          </div>`).join('');
+      }
+
+      if (ssExtracted.exercises.length) {
+        html += `<div class="ss-section-title"><span>🏋️ 운동 기록 (${ssExtracted.exercises.length}건)</span></div>`;
+        html += ssExtracted.exercises.map((x, i) => `
+          <div class="ss-row ${x.dup ? 'dup' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;">
+                <input type="checkbox" ${x.selected ? 'checked' : ''} onchange="ssExtracted.exercises[${i}].selected=this.checked" style="width:17px;height:17px;accent-color:var(--blue);" />
+                <span>${escapeHtml(x.name)} (${escapeHtml(x.muscle)})</span>
+              </label>
+              ${x.dup ? '<span class="tag tag-warn">중복 의심</span>' : ''}
+            </div>
+            <div class="grid-4">
+              <input type="date" class="form-input" style="padding:5px;font-size:11px;" value="${x.date}" oninput="ssExtracted.exercises[${i}].date=this.value" />
+              <input type="number" step="0.5" class="form-input" style="padding:5px;font-size:11.5px;" value="${x.weight}" placeholder="kg" oninput="ssExtracted.exercises[${i}].weight=Number(this.value)||0" />
+              <input type="number" class="form-input" style="padding:5px;font-size:11.5px;" value="${x.reps}" placeholder="회" oninput="ssExtracted.exercises[${i}].reps=Number(this.value)||1" />
+              <input type="number" class="form-input" style="padding:5px;font-size:11.5px;" value="${x.sets}" placeholder="세트" oninput="ssExtracted.exercises[${i}].sets=Number(this.value)||1" />
+            </div>
+          </div>`).join('');
+      }
+
+      if (ssExtracted.machines.length) {
+        html += `<div class="ss-section-title"><span>⚡ 내 기구함 (${ssExtracted.machines.length}건)</span></div>`;
+        html += ssExtracted.machines.map((mc, i) => `
+          <div class="ss-row ${mc.dup ? 'dup' : ''}">
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:800;">
+              <span style="display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" ${mc.selected ? 'checked' : ''} onchange="ssExtracted.machines[${i}].selected=this.checked" style="width:17px;height:17px;accent-color:var(--blue);" />
+                ${escapeHtml(mc.name)} (${mc.lastWeight}kg · ${mc.lastReps}×${mc.lastSets})
+              </span>
+              ${mc.dup ? '<span class="tag tag-warn">이미 있음</span>' : ''}
+            </label>
+          </div>`).join('');
+      }
+
+      if (ssExtracted.inbody.length) {
+        html += `<div class="ss-section-title"><span>📊 인바디 기록 (${ssExtracted.inbody.length}건)</span></div>`;
+        html += ssExtracted.inbody.map((r, i) => `
+          <div class="ss-row ${r.dup ? 'dup' : ''}">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;">
+              <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:800;">
+                <input type="checkbox" ${r.selected ? 'checked' : ''} onchange="ssExtracted.inbody[${i}].selected=this.checked" style="width:17px;height:17px;accent-color:var(--accent);" />
+                <span>${r.date} · 체중 ${r.weight}kg (근 ${r.muscle ?? '-'} / 지방% ${r.bodyFatPct ?? '-'} / BMR ${r.bmr ?? '-'})</span>
+              </label>
+              ${r.dup ? '<span class="tag tag-warn">중복 의심</span>' : ''}
+            </div>
+          </div>`).join('');
+      }
+
+      if (ssExtracted.dailyWeights.length) {
+        html += `<div class="ss-section-title"><span>⚖️ 공복 체중 (${ssExtracted.dailyWeights.length}건)</span></div>`;
+        html += ssExtracted.dailyWeights.map((dw, i) => `
+          <div class="ss-row ${dw.dup ? 'dup' : ''}">
+            <label style="display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:800;">
+              <span style="display:flex;align-items:center;gap:6px;">
+                <input type="checkbox" ${dw.selected ? 'checked' : ''} onchange="ssExtracted.dailyWeights[${i}].selected=this.checked" style="width:17px;height:17px;accent-color:var(--primary);" />
+                ${dw.date} · ${dw.weight} kg
+              </span>
+              ${dw.dup ? '<span class="tag tag-warn">기존 기록 덮어씀</span>' : ''}
+            </label>
+          </div>`).join('');
+      }
+
+      list.innerHTML = html;
+    }
+
+    function commitScreenshotImport() {
+      let savedCount = 0;
+
+      ssExtracted.meals.filter(m => m.selected).forEach((m, idx) => {
+        if (!state.mealsByDate[m.date]) state.mealsByDate[m.date] = [];
+        state.mealsByDate[m.date].push({
+          id: 'm_ss_' + Date.now() + '_' + idx,
+          mealType: m.mealType, name: m.name,
+          kcal: Number(m.kcal) || 0, carb: Number(m.carb) || 0,
+          prot: Number(m.prot) || 0, fat: Number(m.fat) || 0,
+          note: m.note || '캡쳐 복구', thumb: ''
+        });
+        savedCount++;
+      });
+
+      ssExtracted.exercises.filter(x => x.selected).forEach((x, idx) => {
+        if (!state.exercisesByDate[x.date]) state.exercisesByDate[x.date] = [];
+        state.exercisesByDate[x.date].push({
+          id: 'ex_ss_' + Date.now() + '_' + idx,
+          name: x.name, muscle: x.muscle, split: x.split,
+          weightMode: x.weightMode || 'total',
+          weight: Number(x.weight) || 0,
+          weightL: Number(x.weightL ?? x.weight) || 0,
+          weightR: Number(x.weightR ?? x.weight) || 0,
+          reps: Number(x.reps) || 12, repsL: Number(x.reps) || 12, repsR: Number(x.reps) || 12,
+          sets: Number(x.sets) || 4, setDetails: null, tip: '캡쳐 복구', thumb: ''
+        });
+        autoSyncModeFromWorkout(x.date);
+        savedCount++;
+      });
+
+      ssExtracted.machines.filter(mc => mc.selected).forEach((mc, idx) => {
+        if (!state.savedMachines.some(s => s.name === mc.name)) {
+          state.savedMachines.unshift({
+            id: 'mc_ss_' + Date.now() + '_' + idx,
+            name: mc.name, muscle: mc.muscle, split: mc.split,
+            weightMode: mc.weightMode || 'total',
+            lastWeight: Number(mc.lastWeight) || 0,
+            lastWeightL: Number(mc.lastWeightL ?? mc.lastWeight) || 0,
+            lastWeightR: Number(mc.lastWeightR ?? mc.lastWeight) || 0,
+            lastReps: Number(mc.lastReps) || 12, lastRepsL: Number(mc.lastReps) || 12, lastRepsR: Number(mc.lastReps) || 12,
+            lastSets: Number(mc.lastSets) || 4, tip: '캡쳐 복구', thumb: ''
+          });
+          savedCount++;
+        }
+      });
+
+      ssExtracted.inbody.filter(r => r.selected).forEach((r, idx) => {
+        state.inbody.push({
+          id: 'ib_ss_' + Date.now() + '_' + idx,
+          date: r.date, weight: r.weight, muscle: r.muscle,
+          bodyFat: r.bodyFat, bodyFatPct: r.bodyFatPct, bmr: r.bmr,
+          targetWeight: r.targetWeight, fatControl: r.fatControl, muscleControl: r.muscleControl,
+          visceral: null, score: r.score, memo: '캡쳐 복구'
+        });
+        savedCount++;
+      });
+      state.inbody.sort((a, b) => a.date.localeCompare(b.date));
+
+      ssExtracted.dailyWeights.filter(dw => dw.selected).forEach(dw => {
+        state.dailyWeights[dw.date] = dw.weight;
+        savedCount++;
+      });
+
+      if (!savedCount) return showToast('저장할 항목을 1개 이상 체크해 주세요.');
+      if (state.goals.autoInbodyGoal) syncPresetModeGoalsFromInbody();
+      persist();
+      clearScreenshotPreview();
+      closeModal('screenshotImportModal');
+      renderToday(); renderWorkout(); renderInbody(); renderSettings();
+      showToast(`📸 캡쳐 데이터 ${savedCount}건이 성공적으로 복구되었습니다!`);
     }
 
     function resetAllData() {
