@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="욱스헬스라이프" />
   <meta name="theme-color" content="#0f172a" />
-  <title>욱스헬스라이프 v8 | Wook's Adaptive Health OS</title>
+  <title>욱스헬스라이프 v9 | Wook's Adaptive Health OS</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -746,6 +746,96 @@
     }
     .storage-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
     .storage-sub { font-size: 11px; color: var(--text-muted); font-weight: 700; line-height: 1.45; }
+
+    /* v9 Components: Vertical Mobile Exercise Controls & Master Integrated Briefing */
+    .split-side-box {
+      background: #fff; border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 8px;
+    }
+    .split-side-box:last-of-type { margin-bottom: 6px; }
+    .split-side-title {
+      font-size: 12px; font-weight: 900; margin-bottom: 6px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .detail-set-card {
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 12px; padding: 9px 10px; margin-bottom: 8px;
+    }
+    .detail-set-head {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 7px;
+    }
+    .detail-set-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
+    }
+    .detail-field-lbl {
+      font-size: 10.5px; font-weight: 800; color: var(--text-muted); margin-bottom: 3px;
+    }
+
+    /* Master Briefing Tab */
+    .brief-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #064e3b 100%);
+      color: #fff; border-radius: var(--radius); padding: 18px 16px;
+      margin-bottom: 12px; box-shadow: 0 8px 22px rgba(15, 23, 42, 0.16);
+    }
+    .brief-hero-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brief-score-ring {
+      width: 74px; height: 74px; border-radius: 50%;
+      border: 4px solid #34d399; background: rgba(16, 185, 129, 0.14);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brief-score-num { font-size: 24px; font-weight: 900; line-height: 1; color: #fff; }
+    .brief-score-grade { font-size: 11px; font-weight: 900; color: #6ee7b7; margin-top: 2px; }
+    .brief-verdict-title { font-size: 16px; font-weight: 900; margin-bottom: 4px; }
+    .brief-verdict-sub { font-size: 12px; color: #cbd5e1; line-height: 1.5; }
+    .brief-pillar-list { display: flex; flex-direction: column; gap: 7px; }
+    .brief-pillar-row { display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800; }
+    .brief-pillar-lbl { width: 92px; flex-shrink: 0; color: #e2e8f0; }
+    .brief-pillar-track {
+      flex: 1; height: 7px; background: rgba(255,255,255,0.16);
+      border-radius: 999px; overflow: hidden;
+    }
+    .brief-pillar-fill { height: 100%; border-radius: 999px; transition: width 0.35s ease; }
+    .brief-pillar-val { width: 42px; text-align: right; color: #fff; flex-shrink: 0; }
+
+    .brief-section-card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 15px 16px; margin-bottom: 12px; box-shadow: var(--shadow);
+      border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .brief-kv-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+    }
+    .brief-kv {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 10px;
+    }
+    .brief-kv-lbl { font-size: 10.5px; font-weight: 800; color: var(--text-muted); }
+    .brief-kv-val { font-size: 15px; font-weight: 900; color: var(--primary); margin-top: 2px; }
+    .brief-kv-sub { font-size: 10.5px; font-weight: 700; color: #475569; margin-top: 2px; }
+
+    .diag-bullet-box {
+      border-radius: 13px; padding: 11px 12px; margin-bottom: 9px;
+      font-size: 12.5px; line-height: 1.6;
+    }
+    .diag-bullet-box.good { background: #ecfdf5; border: 1px solid #a7f3d0; color: #064e3b; }
+    .diag-bullet-box.risk { background: #fff1f2; border: 1px solid #fecdd3; color: #881337; }
+    .diag-bullet-box.action { background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; }
+    .diag-bullet-title { font-size: 12.5px; font-weight: 900; margin-bottom: 5px; }
+    .diag-bullet-box ul { margin: 0; padding-left: 17px; }
+    .diag-bullet-box li { margin-bottom: 3px; font-weight: 700; }
+    .split-bar-row {
+      display: flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 800;
+      margin-bottom: 5px;
+    }
+    .split-bar-lbl { width: 68px; color: #334155; flex-shrink: 0; }
+    .split-bar-track { flex: 1; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .split-bar-fill { height: 100%; border-radius: 999px; background: var(--blue); }
+    .split-bar-cnt { width: 42px; text-align: right; color: var(--text-muted); flex-shrink: 0; }
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
@@ -775,13 +865,13 @@
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
       background: rgba(255, 255, 255, 0.97); backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 7px 6px calc(9px + var(--safe-bottom));
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 7px 4px calc(9px + var(--safe-bottom));
     }
     .nav-btn {
       background: none; border: none; display: flex; flex-direction: column;
-      align-items: center; gap: 3px; padding: 4px; color: var(--text-muted);
-      font-size: 11.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+      align-items: center; gap: 3px; padding: 4px 2px; color: var(--text-muted);
+      font-size: 10.5px; font-weight: 700; cursor: pointer; font-family: inherit;
     }
     .nav-btn.active { color: var(--primary); font-weight: 900; }
     .nav-btn svg { width: 23px; height: 23px; }
@@ -885,7 +975,7 @@
     <div class="brand">
       <div class="brand-icon">W</div>
       <div>
-        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v8.0</span></div>
+        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v9.0</span></div>
         <span class="brand-sub">식단 · 주간예산 · 과부하 · 대사량 보정 OS</span>
       </div>
     </div>
@@ -1415,6 +1505,96 @@
       </div>
     </section>
 
+    <!-- ================= TAB 5: 종합 브리핑 (ALL-DATA INTEGRATED EVALUATION & ADVICE) ================= -->
+    <section id="tab-briefing" class="tab-view">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <div class="h-scroll" id="briefPeriodTabs" style="padding-bottom:0;">
+          <button type="button" class="pill-btn active" data-period="all" onclick="setBriefingPeriod('all', this)">📊 전체 누적</button>
+          <button type="button" class="pill-btn" data-period="30" onclick="setBriefingPeriod('30', this)">최근 30일</button>
+          <button type="button" class="pill-btn" data-period="7" onclick="setBriefingPeriod('7', this)">최근 7일</button>
+        </div>
+        <button type="button" class="btn btn-soft btn-xs" onclick="renderBriefing(); showToast('최신 데이터로 브리핑을 갱신했습니다.');">↻ 새로고침</button>
+      </div>
+
+      <!-- Executive Scorecard Hero -->
+      <div class="brief-hero">
+        <div class="brief-hero-top">
+          <div style="min-width:0;flex:1;">
+            <div style="font-size:11px;font-weight:800;color:#6ee7b7;margin-bottom:3px;" id="briefRangeLabel">전체 누적 통합 분석</div>
+            <div class="brief-verdict-title" id="briefHeroTitle">종합 데이터 집계 중...</div>
+            <div class="brief-verdict-sub" id="briefHeroSub">식단·운동·인바디·체중·생활습관 데이터를 한 번에 분석합니다.</div>
+          </div>
+          <div class="brief-score-ring" id="briefScoreRing">
+            <div class="brief-score-num" id="briefTotalScore">-</div>
+            <div class="brief-score-grade" id="briefTotalGrade">대기</div>
+          </div>
+        </div>
+        <div class="brief-pillar-list" id="briefPillarBars"></div>
+      </div>
+
+      <!-- AI Master Deep Evaluation Card -->
+      <div class="brief-section-card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div class="card-title">🤖 AI 마스터 종합 평가 & 맞춤 조언</div>
+        </div>
+        <p style="font-size:12px;color:var(--text-muted);margin:0 0 10px;line-height:1.5;">
+          지금까지 입력한 <strong>모든 인바디·공복체중·식단·운동·PR·생활습관</strong>을 교차 분석해 숨은 리스크와 2~4주 실행 전략을 제시합니다.
+        </p>
+        <div class="btn-row" style="margin-bottom:0;">
+          <button id="btnAiMasterBriefing" class="btn btn-accent" onclick="requestAiMasterBriefing()">🤖 AI 종합 평가 받기</button>
+          <button class="btn btn-outline" onclick="copyMasterBriefingText()">📋 브리핑 복사</button>
+        </div>
+        <div id="briefingAiWrap" style="margin-top:12px; display:none;">
+          <div class="ai-meta-bar">
+            <span id="briefingModelUsed">AI 마스터 브리핑</span>
+            <button id="briefingStopBtn" class="btn btn-danger btn-sm" style="display:none;" onclick="abortActiveRequest()">중지</button>
+          </div>
+          <div id="briefingAiResult" class="ai-output"></div>
+        </div>
+      </div>
+
+      <!-- Instant Rule-Based Diagnosis (Strengths / Risks / Action Plan) -->
+      <div class="brief-section-card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title">🔍 즉시 통합 진단 & 보완 처방</div>
+          <span class="tag tag-green">실시간 자동</span>
+        </div>
+        <div id="briefAutoDiagnosis"></div>
+      </div>
+
+      <!-- 4-Pillar Integrated Metrics Breakdown -->
+      <div class="brief-section-card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title">📊 체성분 · 대사량 누적 리포트</div>
+        </div>
+        <div id="briefBodyGrid" class="brief-kv-grid"></div>
+      </div>
+
+      <div class="brief-section-card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title">🍽️ 식단 · 영양 패턴 분석</div>
+        </div>
+        <div id="briefDietGrid" class="brief-kv-grid"></div>
+        <div id="briefTopFoods" style="margin-top:8px;font-size:12px;color:#334155;font-weight:700;"></div>
+      </div>
+
+      <div class="brief-section-card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title">🏋️ 운동 볼륨 · 3분할 밸런스 · PR</div>
+        </div>
+        <div id="briefWorkoutGrid" class="brief-kv-grid" style="margin-bottom:10px;"></div>
+        <div id="briefSplitBars"></div>
+        <div id="briefWorkoutNotes" style="margin-top:8px;font-size:12px;color:#334155;line-height:1.55;"></div>
+      </div>
+
+      <div class="brief-section-card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <div class="card-title">💧 생활습관 · 회복 · 냉장고 관리</div>
+        </div>
+        <div id="briefHabitGrid" class="brief-kv-grid"></div>
+      </div>
+    </section>
+
     <!-- ================= TAB 5: 설정/백업 ================= -->
     <section id="tab-settings" class="tab-view">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
@@ -1527,7 +1707,7 @@
 
   </main>
 
-  <!-- 4-Tab Bottom Navigation -->
+  <!-- 5-Tab Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
@@ -1544,6 +1724,10 @@
     <button class="nav-btn" data-tab="inbody" onclick="switchTab('inbody')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
       <span>인바디</span>
+    </button>
+    <button class="nav-btn" data-tab="briefing" onclick="switchTab('briefing')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      <span>브리핑</span>
     </button>
   </nav>
 
@@ -1818,7 +2002,7 @@
       </div>
 
       <div id="exQuickPanel">
-        <!-- Total Weight Box (0.5kg / 5kg / 10kg precision) -->
+        <!-- Total Weight Box (Full-Width Vertical Mobile Layout) -->
         <div class="stepper-card" id="exTotalWeightBox">
           <div class="stepper-head">
             <span class="stepper-label">🏋️ 무게 · 전체/합산 (0.5kg 정밀 · 맨몸=0)</span>
@@ -1846,43 +2030,48 @@
           </div>
         </div>
 
-        <!-- Split Left/Right Weight Box (0.5kg / 5kg / 10kg precision) -->
+        <!-- Split Left/Right Weight Box (Vertical Stack for Easy Phone Tapping!) -->
         <div class="stepper-card" id="exSplitWeightBox" style="display:none;">
           <div class="stepper-head">
-            <span class="stepper-label">↔️ 왼쪽(L) · 오른쪽(R) 무게 (0.5kg 단위)</span>
+            <span class="stepper-label">↔️ 왼쪽(L) · 오른쪽(R) 무게 (세로 입력)</span>
             <button type="button" class="btn btn-soft btn-xs" onclick="syncRightFromLeft()">L→R 같게</button>
           </div>
-          <div class="grid-2" style="gap:8px;">
-            <div>
-              <div style="font-size:11px;font-weight:800;color:var(--blue);margin-bottom:4px;text-align:center;">왼쪽 (L)</div>
-              <div class="stepper-row" style="gap:4px;">
-                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightL', -0.5, 0)">-0.5</button>
-                <input type="number" step="0.5" inputmode="decimal" id="exWeightL" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
-                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightL', 0.5, 0)">+0.5</button>
-              </div>
-              <div class="delta-btn-row-4">
-                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', -10, 0)">-10</button>
-                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', -5, 0)">-5</button>
-                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', 5, 0)">+5</button>
-                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightL', 10, 0)">+10</button>
-              </div>
+
+          <div class="split-side-box">
+            <div class="split-side-title" style="color:var(--blue);">
+              <span>왼쪽 (L) 무게 (kg)</span>
             </div>
-            <div>
-              <div style="font-size:11px;font-weight:800;color:var(--purple);margin-bottom:4px;text-align:center;">오른쪽 (R)</div>
-              <div class="stepper-row" style="gap:4px;">
-                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightR', -0.5, 0)">-0.5</button>
-                <input type="number" step="0.5" inputmode="decimal" id="exWeightR" class="step-input" style="font-size:17px;padding:5px;" value="12" oninput="updateExPreview()" />
-                <button type="button" class="step-btn" style="width:36px;height:38px;font-size:12px;" onclick="stepVal('exWeightR', 0.5, 0)">+0.5</button>
-              </div>
-              <div class="delta-btn-row-4">
-                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', -10, 0)">-10</button>
-                <button type="button" class="delta-btn minus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', -5, 0)">-5</button>
-                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', 5, 0)">+5</button>
-                <button type="button" class="delta-btn plus" style="font-size:10.5px;padding:5px 1px;" onclick="stepVal('exWeightR', 10, 0)">+10</button>
-              </div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepVal('exWeightL', -0.5, 0)">−0.5</button>
+              <input type="number" step="0.5" inputmode="decimal" id="exWeightL" class="step-input" value="12" oninput="updateExPreview()" />
+              <button type="button" class="step-btn" onclick="stepVal('exWeightL', 0.5, 0)">+0.5</button>
+            </div>
+            <div class="delta-btn-row-4">
+              <button type="button" class="delta-btn minus" onclick="stepVal('exWeightL', -10, 0)">-10</button>
+              <button type="button" class="delta-btn minus" onclick="stepVal('exWeightL', -5, 0)">-5</button>
+              <button type="button" class="delta-btn plus" onclick="stepVal('exWeightL', 5, 0)">+5</button>
+              <button type="button" class="delta-btn plus" onclick="stepVal('exWeightL', 10, 0)">+10</button>
             </div>
           </div>
-          <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);margin-top:8px;">양쪽 동시 조정</div>
+
+          <div class="split-side-box">
+            <div class="split-side-title" style="color:var(--purple);">
+              <span>오른쪽 (R) 무게 (kg)</span>
+            </div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepVal('exWeightR', -0.5, 0)">−0.5</button>
+              <input type="number" step="0.5" inputmode="decimal" id="exWeightR" class="step-input" value="12" oninput="updateExPreview()" />
+              <button type="button" class="step-btn" onclick="stepVal('exWeightR', 0.5, 0)">+0.5</button>
+            </div>
+            <div class="delta-btn-row-4">
+              <button type="button" class="delta-btn minus" onclick="stepVal('exWeightR', -10, 0)">-10</button>
+              <button type="button" class="delta-btn minus" onclick="stepVal('exWeightR', -5, 0)">-5</button>
+              <button type="button" class="delta-btn plus" onclick="stepVal('exWeightR', 5, 0)">+5</button>
+              <button type="button" class="delta-btn plus" onclick="stepVal('exWeightR', 10, 0)">+10</button>
+            </div>
+          </div>
+
+          <div style="font-size:10.5px;font-weight:800;color:var(--text-muted);margin-top:6px;">양쪽 동시 조정</div>
           <div class="delta-btn-row" style="margin-top:4px;">
             <button type="button" class="delta-btn minus" onclick="stepBothLR(-10)">-10</button>
             <button type="button" class="delta-btn minus" onclick="stepBothLR(-5)">-5</button>
@@ -1907,47 +2096,60 @@
           <div id="exSplitAsymWarn" style="display:none;margin-top:6px;font-size:11px;font-weight:800;color:var(--rose);background:#fff1f2;padding:5px 8px;border-radius:8px;"></div>
         </div>
 
-        <div class="grid-2">
-          <div class="stepper-card" style="margin-bottom:10px;" id="exRepsSingleBox">
-            <div class="stepper-head"><span class="stepper-label">🔁 몇 개 (회)</span></div>
+        <!-- Reps Card (Full-Width Vertical Mobile Layout, Default = 10) -->
+        <div class="stepper-card" id="exRepsSingleBox">
+          <div class="stepper-head">
+            <span class="stepper-label">🔁 몇 개 (회 · 기본 10개)</span>
+          </div>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" onclick="stepVal('exReps', -1, 1)">−</button>
+            <input type="number" inputmode="numeric" id="exReps" class="step-input" value="10" oninput="updateExPreview()" />
+            <button type="button" class="step-btn" onclick="stepVal('exReps', 1, 1)">+</button>
+          </div>
+          <div class="quick-num-row">
+            <button type="button" class="quick-num-btn" onclick="setVal('exReps', 8)">8개</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exReps', 10)">10개</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exReps', 12)">12개</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exReps', 15)">15개</button>
+          </div>
+        </div>
+
+        <!-- Split Reps Card (Vertical Mobile Stack, Default = 10) -->
+        <div class="stepper-card" id="exRepsSplitBox" style="display:none;">
+          <div class="stepper-head"><span class="stepper-label">🔁 좌·우 횟수 (기본 10개)</span></div>
+          <div class="split-side-box">
+            <div class="split-side-title" style="color:var(--blue);">왼쪽 (L) 횟수</div>
             <div class="stepper-row">
-              <button type="button" class="step-btn" style="width:38px;" onclick="stepVal('exReps', -1, 1)">−</button>
-              <input type="number" id="exReps" class="step-input" value="12" oninput="updateExPreview()" />
-              <button type="button" class="step-btn" style="width:38px;" onclick="stepVal('exReps', 1, 1)">+</button>
-            </div>
-            <div class="quick-num-row">
-              <button type="button" class="quick-num-btn" onclick="setVal('exReps', 10)">10개</button>
-              <button type="button" class="quick-num-btn" onclick="setVal('exReps', 12)">12개</button>
-              <button type="button" class="quick-num-btn" onclick="setVal('exReps', 15)">15개</button>
+              <button type="button" class="step-btn" onclick="stepVal('exRepsL', -1, 1)">−</button>
+              <input type="number" inputmode="numeric" id="exRepsL" class="step-input" value="10" oninput="updateExPreview()" />
+              <button type="button" class="step-btn" onclick="stepVal('exRepsL', 1, 1)">+</button>
             </div>
           </div>
-
-          <div class="stepper-card" style="margin-bottom:10px;display:none;" id="exRepsSplitBox">
-            <div class="stepper-head"><span class="stepper-label">🔁 좌·우 횟수</span></div>
-            <div class="grid-2" style="gap:5px;">
-              <div>
-                <div style="font-size:10px;font-weight:800;color:var(--blue);text-align:center;">L회</div>
-                <input type="number" id="exRepsL" class="step-input" style="font-size:17px;padding:6px;width:100%;" value="12" oninput="updateExPreview()" />
-              </div>
-              <div>
-                <div style="font-size:10px;font-weight:800;color:var(--purple);text-align:center;">R회</div>
-                <input type="number" id="exRepsR" class="step-input" style="font-size:17px;padding:6px;width:100%;" value="12" oninput="updateExPreview()" />
-              </div>
+          <div class="split-side-box" style="margin-bottom:0;">
+            <div class="split-side-title" style="color:var(--purple);">오른쪽 (R) 횟수</div>
+            <div class="stepper-row">
+              <button type="button" class="step-btn" onclick="stepVal('exRepsR', -1, 1)">−</button>
+              <input type="number" inputmode="numeric" id="exRepsR" class="step-input" value="10" oninput="updateExPreview()" />
+              <button type="button" class="step-btn" onclick="stepVal('exRepsR', 1, 1)">+</button>
             </div>
           </div>
+        </div>
 
-          <div class="stepper-card" style="margin-bottom:10px;">
-            <div class="stepper-head"><span class="stepper-label">📊 몇 세트</span></div>
-            <div class="stepper-row">
-              <button type="button" class="step-btn" style="width:38px;" onclick="stepVal('exSets', -1, 1)">−</button>
-              <input type="number" id="exSets" class="step-input" value="4" oninput="updateExPreview()" />
-              <button type="button" class="step-btn" style="width:38px;" onclick="stepVal('exSets', 1, 1)">+</button>
-            </div>
-            <div class="quick-num-row">
-              <button type="button" class="quick-num-btn" onclick="setVal('exSets', 3)">3세트</button>
-              <button type="button" class="quick-num-btn" onclick="setVal('exSets', 4)">4세트</button>
-              <button type="button" class="quick-num-btn" onclick="setVal('exSets', 5)">5세트</button>
-            </div>
+        <!-- Sets Card (Full-Width Vertical Mobile Layout, Default = 3) -->
+        <div class="stepper-card" id="exSetsBox">
+          <div class="stepper-head">
+            <span class="stepper-label">📊 몇 세트 (기본 3세트)</span>
+          </div>
+          <div class="stepper-row">
+            <button type="button" class="step-btn" onclick="stepVal('exSets', -1, 1)">−</button>
+            <input type="number" inputmode="numeric" id="exSets" class="step-input" value="3" oninput="updateExPreview()" />
+            <button type="button" class="step-btn" onclick="stepVal('exSets', 1, 1)">+</button>
+          </div>
+          <div class="quick-num-row">
+            <button type="button" class="quick-num-btn" onclick="setVal('exSets', 2)">2세트</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exSets', 3)">3세트</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exSets', 4)">4세트</button>
+            <button type="button" class="quick-num-btn" onclick="setVal('exSets', 5)">5세트</button>
           </div>
         </div>
       </div>
@@ -2287,7 +2489,7 @@
     ];
 
     const DEFAULT_STATE = {
-      version: 8,
+      version: 9,
       goals: {
         targetWeight: 67.5,
         height: 174.5,
@@ -2337,6 +2539,8 @@
     let calViewMonth = Number(getTodayStr().slice(5, 7)) - 1;
     let exChartMetric = 'weight';
     let recentMenuSort = 'recent';
+    let briefingPeriod = 'all';
+    let lastMasterBriefingText = '';
     let mealUnitTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
 
     // Built-in Korean Standard Nutrition DB (MFDS / RDA standard 1-serving or 100g averages)
@@ -2526,9 +2730,9 @@
           }));
         });
 
-        if (!parsed.version || parsed.version < 8) {
+        if (!parsed.version || parsed.version < 9) {
           if (merged.api.model === 'gemini-3.8-flash') merged.api.model = 'gemini-3.5-flash-lite';
-          merged.version = 8;
+          merged.version = 9;
         }
         return merged;
       } catch (e) {
@@ -2565,6 +2769,8 @@
       setLoading(false);
       document.getElementById('coachStopBtn').style.display = 'none';
       document.getElementById('inbodyStopBtn').style.display = 'none';
+      const bStop = document.getElementById('briefingStopBtn');
+      if (bStop) bStop.style.display = 'none';
       showToast('AI 요청을 중지했습니다.');
     }
 
@@ -2578,6 +2784,7 @@
       if (tabName === 'coach') renderCoach();
       if (tabName === 'workout') renderWorkout();
       if (tabName === 'inbody') renderInbody();
+      if (tabName === 'briefing') renderBriefing();
       if (tabName === 'settings') renderSettings();
       renderRestTimerUI();
       window.scrollTo({ top: 0, behavior: 'instant' });
@@ -4714,10 +4921,10 @@
         weight: Number(m.lastWeight) || 0,
         weightL: Number(m.lastWeightL ?? m.lastWeight) || 0,
         weightR: Number(m.lastWeightR ?? m.lastWeight) || 0,
-        reps: Number(m.lastReps) || 12,
-        repsL: Number(m.lastRepsL ?? m.lastReps) || 12,
-        repsR: Number(m.lastRepsR ?? m.lastReps) || 12,
-        sets: Number(m.lastSets) || 4,
+        reps: Number(m.lastReps) || 10,
+        repsL: Number(m.lastRepsL ?? m.lastReps) || 10,
+        repsR: Number(m.lastRepsR ?? m.lastReps) || 10,
+        sets: Number(m.lastSets) || 3,
         setDetails: null,
         tip: m.tip || '',
         thumb: m.thumb || ''
@@ -4744,10 +4951,10 @@
         weight: m.lastWeight ?? 25,
         weightL: m.lastWeightL ?? m.lastWeight ?? 12,
         weightR: m.lastWeightR ?? m.lastWeight ?? 12,
-        reps: m.lastReps ?? 12,
-        repsL: m.lastRepsL ?? m.lastReps ?? 12,
-        repsR: m.lastRepsR ?? m.lastReps ?? 12,
-        sets: m.lastSets ?? 4,
+        reps: m.lastReps ?? 10,
+        repsL: m.lastRepsL ?? m.lastReps ?? 10,
+        repsR: m.lastRepsR ?? m.lastReps ?? 10,
+        sets: m.lastSets ?? 3,
         tip: m.tip || '', thumb: m.thumb || ''
       });
     }
@@ -4783,10 +4990,10 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
           weight: sw,
           weightL: Number(res.suggestedWeightL) >= 0 ? Number(res.suggestedWeightL) : Math.round(sw / 2),
           weightR: Number(res.suggestedWeightR) >= 0 ? Number(res.suggestedWeightR) : Math.round(sw / 2),
-          reps: Number(res.suggestedReps) || 12,
-          repsL: Number(res.suggestedReps) || 12,
-          repsR: Number(res.suggestedReps) || 12,
-          sets: Number(res.suggestedSets) || 4,
+          reps: 10,
+          repsL: 10,
+          repsR: 10,
+          sets: 3,
           tip: res.tip || '',
           thumb: thumbUrl
         });
@@ -4831,7 +5038,7 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       document.getElementById('exRepsSingleBox').style.display = splitReps ? 'none' : 'block';
       document.getElementById('exRepsSplitBox').style.display = splitReps ? 'block' : 'none';
       if (splitReps) {
-        const r = parseInt(document.getElementById('exReps').value, 10) || 12;
+        const r = parseInt(document.getElementById('exReps').value, 10) || 10;
         if (!document.getElementById('exRepsL').value) document.getElementById('exRepsL').value = r;
         if (!document.getElementById('exRepsR').value) document.getElementById('exRepsR').value = r;
       }
@@ -4897,11 +5104,11 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       document.getElementById('exDetailPanel').style.display = mode === 'detail' ? 'block' : 'none';
       if (mode === 'detail') {
         if (!detailSetList.length) {
-          const s = Math.min(10, Math.max(1, parseInt(document.getElementById('exSets').value, 10) || 4));
+          const s = Math.min(10, Math.max(1, parseInt(document.getElementById('exSets').value, 10) || 3));
           const w = parseFloat(document.getElementById('exWeight').value) || 0;
           const wL = parseFloat(document.getElementById('exWeightL').value) || Math.round(w / 2);
           const wR = parseFloat(document.getElementById('exWeightR').value) || Math.round(w / 2);
-          const r = parseInt(document.getElementById('exReps').value, 10) || 12;
+          const r = parseInt(document.getElementById('exReps').value, 10) || 10;
           const rL = parseInt(document.getElementById('exRepsL').value, 10) || r;
           const rR = parseInt(document.getElementById('exRepsR').value, 10) || r;
           detailSetList = Array.from({ length: s }, () => ({ weight: w, weightL: wL, weightR: wR, reps: r, repsL: rL, repsR: rR }));
@@ -4914,38 +5121,66 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       const lbl = document.getElementById('exDetailHeaderLbl');
       const wrap = document.getElementById('exDetailRows');
       if (exWeightMode === 'split') {
-        lbl.textContent = '세트별 L(kg) · R(kg) · L회 · R회';
+        lbl.textContent = '세트별 좌·우 무게(kg) · 횟수(개) — 세로 카드';
         wrap.innerHTML = detailSetList.map((row, idx) => `
-          <div class="set-row-split">
-            <div class="set-badge" style="font-size:10px;padding:6px 2px;">${idx + 1}S</div>
-            <input type="number" step="0.5" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.weightL ?? row.weight ?? 0}" placeholder="Lkg"
-              oninput="detailSetList[${idx}].weightL = parseFloat(this.value)||0" />
-            <input type="number" step="0.5" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.weightR ?? row.weight ?? 0}" placeholder="Rkg"
-              oninput="detailSetList[${idx}].weightR = parseFloat(this.value)||0" />
-            <input type="number" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.repsL ?? row.reps ?? 12}" placeholder="L회"
-              oninput="detailSetList[${idx}].repsL = parseInt(this.value,10)||0" />
-            <input type="number" class="form-input" style="padding:6px 4px;font-size:12px;" value="${row.repsR ?? row.reps ?? 12}" placeholder="R회"
-              oninput="detailSetList[${idx}].repsR = parseInt(this.value,10)||0" />
-            <button type="button" class="icon-btn" style="color:var(--rose);font-size:14px;padding:0;" onclick="removeDetailSetRow(${idx})">✕</button>
+          <div class="detail-set-card">
+            <div class="detail-set-head">
+              <span class="set-badge">${idx + 1}세트</span>
+              <button type="button" class="icon-btn" style="color:var(--rose);font-size:13px;" onclick="removeDetailSetRow(${idx})">삭제 ✕</button>
+            </div>
+            <div class="detail-set-grid" style="margin-bottom:6px;">
+              <div>
+                <div class="detail-field-lbl" style="color:var(--blue);">왼쪽(L) 무게(kg)</div>
+                <input type="number" step="0.5" inputmode="decimal" class="form-input" style="padding:8px;" value="${row.weightL ?? row.weight ?? 0}"
+                  oninput="detailSetList[${idx}].weightL = parseFloat(this.value)||0" />
+              </div>
+              <div>
+                <div class="detail-field-lbl" style="color:var(--blue);">왼쪽(L) 횟수(개)</div>
+                <input type="number" inputmode="numeric" class="form-input" style="padding:8px;" value="${row.repsL ?? row.reps ?? 10}"
+                  oninput="detailSetList[${idx}].repsL = parseInt(this.value,10)||0" />
+              </div>
+            </div>
+            <div class="detail-set-grid">
+              <div>
+                <div class="detail-field-lbl" style="color:var(--purple);">오른쪽(R) 무게(kg)</div>
+                <input type="number" step="0.5" inputmode="decimal" class="form-input" style="padding:8px;" value="${row.weightR ?? row.weight ?? 0}"
+                  oninput="detailSetList[${idx}].weightR = parseFloat(this.value)||0" />
+              </div>
+              <div>
+                <div class="detail-field-lbl" style="color:var(--purple);">오른쪽(R) 횟수(개)</div>
+                <input type="number" inputmode="numeric" class="form-input" style="padding:8px;" value="${row.repsR ?? row.reps ?? 10}"
+                  oninput="detailSetList[${idx}].repsR = parseInt(this.value,10)||0" />
+              </div>
+            </div>
           </div>
         `).join('');
       } else {
-        lbl.textContent = '세트별 무게(kg) · 횟수(개)';
+        lbl.textContent = '세트별 무게(kg) · 횟수(개) — 세로 카드';
         wrap.innerHTML = detailSetList.map((row, idx) => `
-          <div class="set-row">
-            <div class="set-badge">${idx + 1}세트</div>
-            <input type="number" step="0.5" class="form-input" style="padding:8px;" value="${row.weight ?? 0}" placeholder="kg"
-              oninput="detailSetList[${idx}].weight = parseFloat(this.value)||0" />
-            <input type="number" class="form-input" style="padding:8px;" value="${row.reps ?? 12}" placeholder="회"
-              oninput="detailSetList[${idx}].reps = parseInt(this.value,10)||0" />
-            <button type="button" class="icon-btn" style="color:var(--rose);font-size:15px;" onclick="removeDetailSetRow(${idx})">✕</button>
+          <div class="detail-set-card">
+            <div class="detail-set-head">
+              <span class="set-badge">${idx + 1}세트</span>
+              <button type="button" class="icon-btn" style="color:var(--rose);font-size:13px;" onclick="removeDetailSetRow(${idx})">삭제 ✕</button>
+            </div>
+            <div class="detail-set-grid">
+              <div>
+                <div class="detail-field-lbl">무게 (kg)</div>
+                <input type="number" step="0.5" inputmode="decimal" class="form-input" style="padding:8px;" value="${row.weight ?? 0}"
+                  oninput="detailSetList[${idx}].weight = parseFloat(this.value)||0" />
+              </div>
+              <div>
+                <div class="detail-field-lbl">횟수 (개)</div>
+                <input type="number" inputmode="numeric" class="form-input" style="padding:8px;" value="${row.reps ?? 10}"
+                  oninput="detailSetList[${idx}].reps = parseInt(this.value,10)||0" />
+              </div>
+            </div>
           </div>
         `).join('');
       }
     }
 
     function addDetailSetRow() {
-      const last = detailSetList[detailSetList.length - 1] || { weight: 25, weightL: 12, weightR: 12, reps: 12, repsL: 12, repsR: 12 };
+      const last = detailSetList[detailSetList.length - 1] || { weight: 25, weightL: 12, weightR: 12, reps: 10, repsL: 10, repsR: 10 };
       detailSetList.push({ ...last }); renderDetailSetRows();
     }
 
@@ -4987,10 +5222,10 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       document.getElementById('exWeight').value = src?.weight ?? 25;
       document.getElementById('exWeightL').value = src?.weightL ?? (src?.weight ? Math.round((src.weight / 2) * 2) / 2 : 12);
       document.getElementById('exWeightR').value = src?.weightR ?? (src?.weight ? Math.round((src.weight / 2) * 2) / 2 : 12);
-      document.getElementById('exReps').value = src?.reps ?? 12;
-      document.getElementById('exRepsL').value = src?.repsL ?? src?.reps ?? 12;
-      document.getElementById('exRepsR').value = src?.repsR ?? src?.reps ?? 12;
-      document.getElementById('exSets').value = src?.sets ?? 4;
+      document.getElementById('exReps').value = src?.reps ?? 10;
+      document.getElementById('exRepsL').value = src?.repsL ?? src?.reps ?? 10;
+      document.getElementById('exRepsR').value = src?.repsR ?? src?.reps ?? 10;
+      document.getElementById('exSets').value = src?.sets ?? 3;
       document.getElementById('exTip').value = src?.tip || '';
       if (src?.repsL != null && src?.repsR != null && src.repsL !== src.repsR) {
         document.getElementById('exSplitRepsChk').checked = true;
@@ -5029,7 +5264,7 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       const editId = document.getElementById('editExId').value;
       const editMachineId = document.getElementById('editMachineId').value;
 
-      let weight = 0, weightL = 0, weightR = 0, reps = 12, repsL = 12, repsR = 12, sets = 4, setDetails = null;
+      let weight = 0, weightL = 0, weightR = 0, reps = 10, repsL = 10, repsR = 10, sets = 3, setDetails = null;
       if (exLogMode === 'detail' && detailSetList.length) {
         if (exWeightMode === 'split') {
           setDetails = detailSetList.map(r => ({
@@ -6382,7 +6617,7 @@ ${summary}
     async function exportBackup() {
       const exportData = buildExportObject(false);
       const jsonStr = JSON.stringify(exportData, null, 2);
-      const fileName = `wooks_health_v8_backup_${getTodayStr()}.json`;
+      const fileName = `wooks_health_v9_backup_${getTodayStr()}.json`;
       const blob = new Blob([jsonStr], { type: 'application/json' });
 
       // Prefer native Share Sheet on iPhone PWA if file sharing is supported
@@ -7383,6 +7618,506 @@ ${summary}
         kcal: it.kcal, carb: it.carb, prot: it.prot, fat: it.fat,
         note: '기존 메뉴에서 불러옴'
       });
+    }
+
+    /* ================= v9 FEATURE: ALL-DATA INTEGRATED COMPREHENSIVE BRIEFING ================= */
+    function setBriefingPeriod(period, btn) {
+      briefingPeriod = period;
+      document.querySelectorAll('#briefPeriodTabs .pill-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderBriefing();
+    }
+
+    function computeMasterBriefingData(period = briefingPeriod) {
+      const today = getTodayStr();
+      const cutoffDate = period === 'all' ? '0000-00-00' : addDaysStr(today, -(Number(period) - 1));
+      const rangeLabel = period === 'all' ? '전체 누적 통합 분석' : `최근 ${period}일 (${cutoffDate.slice(5)} ~ ${today.slice(5)}) 통합 분석`;
+
+      // 1) Body & InBody & Daily Weights
+      const sortedIb = [...(state.inbody || [])].sort((a, b) => a.date.localeCompare(b.date));
+      const periodIb = period === 'all' ? sortedIb : sortedIb.filter(r => r.date >= cutoffDate);
+      const firstIb = periodIb.length ? periodIb[0] : (sortedIb[0] || null);
+      const latestIb = sortedIb.length ? sortedIb[sortedIb.length - 1] : null;
+      const profile = computeInbodyBaseProfile();
+      const wStats = computeDailyWeightStats(today);
+      const periodWeights = wStats.series.filter(p => p.date >= cutoffDate);
+      const firstW = periodWeights.length ? periodWeights[0] : (wStats.series[0] || null);
+      const latestW = wStats.latest;
+      const smaDelta = (firstW && latestW && periodWeights.length >= 2)
+        ? Math.round((latestW.sma7 - firstW.sma7) * 100) / 100
+        : null;
+      const adaptiveCal = computeAdaptiveTdeeCalibration(today);
+
+      const ibWeightDelta = (firstIb && latestIb && firstIb.id !== latestIb.id)
+        ? Math.round((latestIb.weight - firstIb.weight) * 10) / 10 : null;
+      const ibMuscleDelta = (firstIb && latestIb && firstIb.muscle != null && latestIb.muscle != null && firstIb.id !== latestIb.id)
+        ? Math.round((latestIb.muscle - firstIb.muscle) * 10) / 10 : null;
+      const ibFatPctDelta = (firstIb && latestIb && firstIb.bodyFatPct != null && latestIb.bodyFatPct != null && firstIb.id !== latestIb.id)
+        ? Math.round((latestIb.bodyFatPct - firstIb.bodyFatPct) * 10) / 10 : null;
+
+      // 2) Diet & Nutrition
+      const mealDates = Object.keys(state.mealsByDate || {})
+        .filter(d => d >= cutoffDate && d <= today && (state.mealsByDate[d] || []).length > 0)
+        .sort();
+      let sumKcal = 0, sumCarb = 0, sumProt = 0, sumFat = 0;
+      let sumTargetKcal = 0, sumTargetProt = 0;
+      let onTargetDays = 0, overDays = 0, protHitDays = 0;
+      const foodFreq = new Map();
+
+      mealDates.forEach(d => {
+        const tot = getDayTotals(d);
+        if (tot.kcal <= 0) return;
+        const tgt = getRawDayTargetNoBank(d);
+        sumKcal += tot.kcal; sumCarb += tot.carb; sumProt += tot.prot; sumFat += tot.fat;
+        sumTargetKcal += tgt.kcal; sumTargetProt += tgt.prot;
+        if (tot.kcal <= tgt.kcal + 150 && tot.kcal >= tgt.kcal - 350) onTargetDays++;
+        if (tot.kcal > tgt.kcal + 180) overDays++;
+        if (tot.prot >= tgt.prot * 0.9) protHitDays++;
+
+        (state.mealsByDate[d] || []).forEach(m => {
+          const nm = String(m.name || '').trim();
+          if (!nm) return;
+          foodFreq.set(nm, (foodFreq.get(nm) || 0) + Math.max(1, Number(m.qty) || 1));
+        });
+      });
+
+      const dietDays = mealDates.length;
+      const avgKcal = dietDays ? Math.round(sumKcal / dietDays) : 0;
+      const avgCarb = dietDays ? Math.round(sumCarb / dietDays) : 0;
+      const avgProt = dietDays ? Math.round(sumProt / dietDays) : 0;
+      const avgFat  = dietDays ? Math.round(sumFat / dietDays) : 0;
+      const kcalRate = sumTargetKcal ? Math.round((sumKcal / sumTargetKcal) * 100) : 0;
+      const protRate = sumTargetProt ? Math.round((sumProt / sumTargetProt) * 100) : 0;
+      const topFoods = [...foodFreq.entries()].sort((a, b) => b[1] - a[1]).slice(0, 3);
+      const weeklyBudget = computeWeeklyBudget(today);
+
+      // 3) Workout & Balance & PRs & Asymmetry
+      const allWorkDateSet = new Set([
+        ...Object.keys(state.exercisesByDate || {}),
+        ...Object.keys(state.habitsByDate || {})
+      ]);
+      const activeWorkDates = [];
+      let totalSets = 0, totalVol = 0, totalBurn = 0;
+      const splitCounts = { '가슴/삼두': 0, '등/이두': 0, '어깨/하체': 0, '홈트': 0, '볼링': 0, '유산소': 0 };
+      const exCounts = {};
+      const asymNames = new Set();
+
+      [...allWorkDateSet].filter(d => d >= cutoffDate && d <= today).sort().forEach(d => {
+        const w = getActualWorkoutBurn(d);
+        if (!w.hasLoggedData) return;
+        activeWorkDates.push(d);
+        totalSets += w.totalSets;
+        totalVol += w.totalVol;
+        totalBurn += w.burnKcal;
+
+        const daySplits = new Set(state.habitsByDate[d]?.types || []);
+        (state.exercisesByDate[d] || []).forEach(x => {
+          if (x.split) daySplits.add(x.split);
+          if (x.name) exCounts[x.name] = (exCounts[x.name] || 0) + 1;
+          if (hasAsymmetry(x)) asymNames.add(x.name);
+        });
+        daySplits.forEach(sp => { if (splitCounts[sp] !== undefined) splitCounts[sp]++; });
+      });
+
+      const workDays = activeWorkDates.length;
+      const spanDaysForFreq = period === 'all'
+        ? (activeWorkDates.length >= 2 ? Math.max(7, daysDiff(activeWorkDates[0], today) + 1) : 7)
+        : Number(period);
+      const weeklyWorkFreq = Math.round((workDays / (spanDaysForFreq / 7)) * 10) / 10;
+
+      const topExercises = Object.keys(exCounts)
+        .sort((a, b) => exCounts[b] - exCounts[a])
+        .slice(0, 4)
+        .map(nm => {
+          const st = getExerciseHistoryStats(nm);
+          return {
+            name: nm,
+            count: exCounts[nm],
+            prWeight: st.prWeight?.weight || 0,
+            pr1RM: st.pr1RM?.est1RM || 0,
+            weightMode: st.prWeight?.weightMode || 'total'
+          };
+        });
+
+      const overloadReady = (state.savedMachines || [])
+        .filter(m => getMachineOverloadStatus(m.name).ready)
+        .map(m => m.name);
+
+      // 4) Habits & Recovery & Fridge
+      const habitDates = Object.keys(state.habitsByDate || {})
+        .filter(d => d >= cutoffDate && d <= today).sort();
+      let cleanDays = 0, drinkDays = 0, heavyDrinkDays = 0, waterSum = 0, waterDays = 0;
+      habitDates.forEach(d => {
+        const h = state.habitsByDate[d] || {};
+        if ((h.alcohol || '금주') === '금주') cleanDays++;
+        else {
+          drinkDays++;
+          if (h.alcohol === '과음') heavyDrinkDays++;
+        }
+        if (Number(h.water) > 0) { waterSum += Number(h.water); waterDays++; }
+      });
+      const cleanRate = habitDates.length ? Math.round((cleanDays / habitDates.length) * 100) : null;
+      const avgWater = waterDays ? Math.round(waterSum / waterDays) : 0;
+      const expiringFridge = getExpiringFridgeItems(2);
+      const totalFridge = getSortedFridgeItems().length;
+
+      // 5) Transparent 4-Pillar Scoring (only averages pillars with data)
+      const pillars = [];
+
+      // Pillar 1: Diet (0~100)
+      let dietScore = null;
+      if (dietDays > 0) {
+        const kcalErr = Math.abs(100 - kcalRate);
+        const kcalPts = Math.max(0, 50 - kcalErr * 1.4);
+        const protPts = Math.min(50, Math.round((Math.min(115, protRate) / 100) * 46));
+        dietScore = Math.max(25, Math.min(100, Math.round(kcalPts + protPts)));
+      }
+      pillars.push({ key: 'diet', label: '🍽️ 식단·영양', score: dietScore, color: '#10b981' });
+
+      // Pillar 2: Workout (0~100)
+      let workScore = null;
+      if (workDays > 0) {
+        const freqPts = Math.min(55, Math.round((Math.min(4, weeklyWorkFreq) / 3.2) * 55));
+        const mainCounts = [splitCounts['가슴/삼두'], splitCounts['등/이두'], splitCounts['어깨/하체']];
+        const maxS = Math.max(...mainCounts), minS = Math.min(...mainCounts);
+        const balPts = maxS > 0 ? Math.round(35 * (1 - Math.min(0.8, (maxS - minS) / Math.max(2, maxS)))) : 22;
+        const asymPenalty = asymNames.size > 0 ? 5 : 0;
+        workScore = Math.max(30, Math.min(100, freqPts + balPts + 10 - asymPenalty));
+      }
+      pillars.push({ key: 'work', label: '🏋️ 운동·밸런스', score: workScore, color: '#3b82f6' });
+
+      // Pillar 3: Body Composition (0~100)
+      let bodyScore = null;
+      if (latestIb || latestW) {
+        let s = 72;
+        if (profile.weightGap <= 0.8) s += 16;
+        else if (profile.weightGap <= 2.5) s += 8;
+        if (ibFatPctDelta !== null && ibFatPctDelta < 0) s += Math.min(12, Math.round(Math.abs(ibFatPctDelta) * 5));
+        if (ibMuscleDelta !== null && ibMuscleDelta >= 0) s += Math.min(10, Math.round(ibMuscleDelta * 6) + 3);
+        if (ibMuscleDelta !== null && ibMuscleDelta < -0.5) s -= 12;
+        if (smaDelta !== null && profile.weightGap > 0.5 && smaDelta < 0) s += 6;
+        if (smaDelta !== null && profile.weightGap > 1.0 && smaDelta > 0.4) s -= 10;
+        bodyScore = Math.max(35, Math.min(100, Math.round(s)));
+      }
+      pillars.push({ key: 'body', label: '📊 체성분·추세', score: bodyScore, color: '#a855f7' });
+
+      // Pillar 4: Habits (0~100)
+      let habitScore = null;
+      if (habitDates.length > 0) {
+        let s = Math.round((cleanRate ?? 80) * 0.7);
+        if (avgWater >= 1800) s += 30;
+        else if (avgWater >= 1000) s += 20;
+        else if (avgWater > 0) s += 12;
+        else s += 15;
+        if (heavyDrinkDays > 0) s -= heavyDrinkDays * 6;
+        habitScore = Math.max(25, Math.min(100, s));
+      }
+      pillars.push({ key: 'habit', label: '💧 습관·회복', score: habitScore, color: '#f59e0b' });
+
+      const activePillars = pillars.filter(p => p.score !== null);
+      const totalScore = activePillars.length
+        ? Math.round(activePillars.reduce((a, b) => a + b.score, 0) / activePillars.length)
+        : null;
+      const grade = totalScore === null ? '수집중'
+        : (totalScore >= 88 ? 'S 등급' : (totalScore >= 78 ? 'A 등급' : (totalScore >= 66 ? 'B 등급' : (totalScore >= 52 ? 'C 등급' : 'D 등급'))));
+
+      // 6) Candid Strengths, Risks, and Action Plan (Non-yes-man!)
+      const strengths = [];
+      const risks = [];
+      const actions = [];
+
+      if (dietDays >= 3 && protRate >= 90) strengths.push(`단백질 목표 달성률 ${protRate}%(일평균 ${avgProt}g)로 근보존 식단이 매우 안정적입니다.`);
+      if (dietDays >= 3 && kcalRate >= 90 && kcalRate <= 106) strengths.push(`칼로리 달성률 ${kcalRate}%(일평균 ${avgKcal.toLocaleString()}kcal)로 예산 통제력이 우수합니다.`);
+      if (weeklyWorkFreq >= 2.5) strengths.push(`주평균 ${weeklyWorkFreq}회 운동 출석(총 ${workDays}일 · ${totalSets}세트)으로 꾸준함이 잡혀 있습니다.`);
+      if (ibFatPctDelta !== null && ibFatPctDelta <= -0.5) strengths.push(`인바디 체지방률이 ${ibFatPctDelta}%p 감소하며 체성분이 긍정적으로 변화 중입니다.`);
+      if (ibMuscleDelta !== null && ibMuscleDelta >= 0) strengths.push(`감량/관리 중에도 골격근량(${ibMuscleDelta >= 0 ? '+' : ''}${ibMuscleDelta}kg)을 잘 지켜내고 있습니다.`);
+      if (cleanRate !== null && cleanRate >= 85 && habitDates.length >= 4) strengths.push(`금주율 ${cleanRate}%로 회복과 체지방 연소 환경이 좋습니다.`);
+      if (!strengths.length) strengths.push('기록을 시작하셨습니다. 3~7일 이상 식단·운동·공복체중이 쌓이면 강점이 자동으로 정밀 분석됩니다.');
+
+      if (dietDays >= 2 && protRate < 85) {
+        risks.push(`단백질 달성률(${protRate}% · 일평균 ${avgProt}g)이 목표보다 낮습니다. 감량기 근손실 리스크가 큽니다.`);
+        actions.push(`식단 보완: 매일 오후 간식 또는 저녁에 단백질 +${Math.max(20, Math.round((sumTargetProt - sumProt) / Math.max(1, dietDays)))}g(더단백 1팩·계란 2알·닭가슴살) 고정 확보`);
+      }
+      if (dietDays >= 2 && (kcalRate > 108 || overDays >= Math.max(2, Math.ceil(dietDays * 0.35)))) {
+        risks.push(`칼로리 초과일(${overDays}일 · 평균 달성률 ${kcalRate}%)이 잦습니다. 감량 속도가 정체될 수 있습니다.`);
+        actions.push(`예산 보완: 외식·회식 전날 [약속 전날 -150 저축] 버튼을 눌러 주간 예산을 미리 확보하세요.`);
+      }
+      if (dietDays >= 3 && avgKcal < profile.bmr - 80) {
+        risks.push(`평균 섭취(${avgKcal}kcal)가 기초대사량(${profile.bmr}kcal)보다 낮습니다. 장기화 시 대사 저하·폭식·근손실 위험이 있습니다.`);
+      }
+      const mainSp = [
+        ['가슴/삼두', splitCounts['가슴/삼두']],
+        ['등/이두', splitCounts['등/이두']],
+        ['어깨/하체', splitCounts['어깨/하체']]
+      ].sort((a, b) => a[1] - b[1]);
+      if (workDays >= 3 && mainSp[2][1] - mainSp[0][1] >= 2) {
+        risks.push(`3분할 편중 감지: [${mainSp[2][0]} ${mainSp[2][1]}회] 대비 [${mainSp[0][0]} ${mainSp[0][1]}회] 비중이 낮습니다.`);
+        actions.push(`운동 보완: 다음 헬스장 방문 시 [${mainSp[0][0]}] 루틴을 최우선으로 배치해 밸런스를 맞추세요.`);
+      }
+      if (overloadReady.length) {
+        risks.push(`무게 정체 감지: [${overloadReady.slice(0, 3).join(', ')}] 종목이 동일 무게로 반복 중입니다.`);
+        actions.push(`점진적 과부하: [${overloadReady[0]}]에서 다음 세션 +2.5kg(또는 +1~2회) 증량에 도전하세요.`);
+      }
+      if (asymNames.size > 0) {
+        risks.push(`좌·우 근력 비대칭 기록 있음: [${[...asymNames].slice(0, 3).join(', ')}] — 약한 쪽 기준 정렬 필요.`);
+      }
+      if (ibMuscleDelta !== null && ibMuscleDelta <= -0.5) {
+        risks.push(`인바디 골격근량이 ${ibMuscleDelta}kg 감소했습니다. 웨이트 강도 또는 단백질 보충 점검이 필요합니다.`);
+      }
+      if (drinkDays >= 2 && cleanRate !== null && cleanRate < 75) {
+        risks.push(`음주 빈도(${drinkDays}회 · 금주율 ${cleanRate}%)가 체지방 감량과 근합성을 방해할 수 있습니다.`);
+      }
+      if (expiringFridge.length) {
+        risks.push(`냉장고 소비기한 임박 재료 ${expiringFridge.length}건 (${expiringFridge[0].name} 등) 소진이 시급합니다.`);
+      }
+      if (!latestIb) {
+        risks.push('인바디 기록이 없어 기초대사량·적정체중이 추정치로 계산 중입니다.');
+        actions.push('데이터 보완: 인바디 결과지 사진 1장을 올리면 목표 칼로리 정밀도가 크게 올라갑니다.');
+      }
+      if (!risks.length) risks.push('뚜렷한 위험 신호는 없으나, 체중 정체 방지를 위해 2주마다 공복체중 7일 평균 추세를 점검하세요.');
+      if (actions.length < 3) {
+        if (!actions.some(a => a.includes('식단'))) actions.push(`식단 유지: 오늘 목표 ${getOrganicDayTarget(today).kcal}kcal · 단백질 ${getOrganicDayTarget(today).prot}g 기준으로 저녁 단백질 우선 채우기`);
+        if (!actions.some(a => a.includes('운동'))) actions.push(`운동 유지: 다음 추천 분할 [${getLast7DaysSplitStats().recommendedSplit}] 수행 후 휴식 타이머(90초) 활용`);
+        if (actions.length < 3) actions.push('체중 트래킹: 아침 공복 체중을 주 4회 이상 입력해 실측 대사량(TDEE) 자동 보정 활성화하기');
+      }
+
+      return {
+        period, rangeLabel, today,
+        profile, sortedIb, firstIb, latestIb, ibWeightDelta, ibMuscleDelta, ibFatPctDelta,
+        latestW, smaDelta, adaptiveCal,
+        dietDays, avgKcal, avgCarb, avgProt, avgFat, kcalRate, protRate, onTargetDays, overDays, protHitDays, topFoods, weeklyBudget,
+        workDays, weeklyWorkFreq, totalSets, totalVol, totalBurn, splitCounts, topExercises, overloadReady, asymNames: [...asymNames],
+        habitDatesCount: habitDates.length, cleanDays, drinkDays, cleanRate, avgWater, expiringFridge, totalFridge,
+        pillars, totalScore, grade, strengths, risks, actions: actions.slice(0, 3)
+      };
+    }
+
+    function renderBriefing() {
+      const b = computeMasterBriefingData(briefingPeriod);
+
+      document.getElementById('briefRangeLabel').textContent = b.rangeLabel;
+      document.getElementById('briefTotalScore').textContent = b.totalScore !== null ? b.totalScore : '-';
+      document.getElementById('briefTotalGrade').textContent = b.grade;
+
+      const ring = document.getElementById('briefScoreRing');
+      if (b.totalScore !== null) {
+        const ringCol = b.totalScore >= 80 ? '#34d399' : (b.totalScore >= 65 ? '#fbbf24' : '#fb7185');
+        ring.style.borderColor = ringCol;
+        document.getElementById('briefHeroTitle').textContent =
+          b.totalScore >= 85 ? '최상위 페이스로 관리 중입니다'
+          : (b.totalScore >= 70 ? '안정적 흐름 · 1~2가지만 보완하면 완벽' : '핵심 리스크 보완이 필요한 시점입니다');
+      } else {
+        document.getElementById('briefHeroTitle').textContent = '통합 브리핑 데이터 수집 중';
+      }
+      document.getElementById('briefHeroSub').textContent =
+        `식단 ${b.dietDays}일 · 운동 ${b.workDays}일 · 인바디 ${b.sortedIb.length}건 · 공복체중 ${Object.keys(state.dailyWeights || {}).length}일 통합 평가`;
+
+      // 4 Pillar Bars
+      document.getElementById('briefPillarBars').innerHTML = b.pillars.map(p => `
+        <div class="brief-pillar-row">
+          <span class="brief-pillar-lbl">${p.label}</span>
+          <div class="brief-pillar-track"><div class="brief-pillar-fill" style="width:${p.score ?? 0}%;background:${p.color};"></div></div>
+          <span class="brief-pillar-val">${p.score !== null ? p.score + '점' : '-'}</span>
+        </div>`).join('');
+
+      // Auto Diagnosis
+      document.getElementById('briefAutoDiagnosis').innerHTML = `
+        <div class="diag-bullet-box good">
+          <div class="diag-bullet-title">✅ 잘하고 있는 강점</div>
+          <ul>${b.strengths.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+        </div>
+        <div class="diag-bullet-box risk">
+          <div class="diag-bullet-title">⚠️ 놓치고 있는 리스크 & 보완점</div>
+          <ul>${b.risks.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+        </div>
+        <div class="diag-bullet-box action" style="margin-bottom:0;">
+          <div class="diag-bullet-title">🎯 지금 당장 실행할 액션 플랜 TOP 3</div>
+          <ul>${b.actions.map(s => `<li>${escapeHtml(s)}</li>`).join('')}</ul>
+        </div>
+      `;
+
+      // Body Grid
+      document.getElementById('briefBodyGrid').innerHTML = `
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">현재 체중 / 적정체중</div>
+          <div class="brief-kv-val">${b.profile.weight}kg → ${b.profile.refTargetWeight}kg</div>
+          <div class="brief-kv-sub">${b.profile.weightGap > 0 ? `목표까지 -${b.profile.weightGap}kg` : '적정체중 도달'}${b.ibWeightDelta !== null ? ` (변화 ${b.ibWeightDelta >= 0 ? '+' : ''}${b.ibWeightDelta}kg)` : ''}</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">골격근 / 체지방률</div>
+          <div class="brief-kv-val">${b.latestIb?.muscle ?? '-'}kg / ${b.latestIb?.bodyFatPct ?? '-'}%</div>
+          <div class="brief-kv-sub">${b.ibMuscleDelta !== null ? `근 ${b.ibMuscleDelta >= 0 ? '+' : ''}${b.ibMuscleDelta}kg` : '인바디 비교 대기'}${b.ibFatPctDelta !== null ? ` · 지방 ${b.ibFatPctDelta >= 0 ? '+' : ''}${b.ibFatPctDelta}%p` : ''}</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">공복 체중 (7일 평균)</div>
+          <div class="brief-kv-val">${b.latestW ? b.latestW.sma7 + 'kg' : '-'}</div>
+          <div class="brief-kv-sub">${b.smaDelta !== null ? `기간 변화 ${b.smaDelta >= 0 ? '+' : ''}${b.smaDelta}kg` : '공복 체중 기록 필요'}</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">기초대사량 / 실측 보정</div>
+          <div class="brief-kv-val">BMR ${b.profile.bmr}kcal</div>
+          <div class="brief-kv-sub">${b.adaptiveCal.ready ? `실측 유지 ${b.adaptiveCal.calibratedBase}kcal (${b.adaptiveCal.offset >= 0 ? '+' : ''}${b.adaptiveCal.offset})` : `추정 비운동 유지 ${b.profile.baseTdee}kcal`}</div>
+        </div>
+      `;
+
+      // Diet Grid
+      document.getElementById('briefDietGrid').innerHTML = `
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">일평균 섭취 / 달성률</div>
+          <div class="brief-kv-val">${b.avgKcal.toLocaleString()} kcal</div>
+          <div class="brief-kv-sub">목표 대비 ${b.kcalRate}% (${b.dietDays}일 기록)</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">일평균 단백질 / 달성률</div>
+          <div class="brief-kv-val" style="color:var(--blue);">${b.avgProt} g</div>
+          <div class="brief-kv-sub">목표 대비 ${b.protRate}% (${b.protHitDays}일 90%↑)</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">평균 탄·지 비율</div>
+          <div class="brief-kv-val">탄 ${b.avgCarb}g · 지 ${b.avgFat}g</div>
+          <div class="brief-kv-sub">초과일 ${b.overDays}일 / 적정일 ${b.onTargetDays}일</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">이번 주 칼로리 수지</div>
+          <div class="brief-kv-val" style="color:${b.weeklyBudget.netBalanceSoFar >= 0 ? 'var(--accent-dark)' : 'var(--rose)'};">${b.weeklyBudget.netBalanceSoFar >= 0 ? '+' : ''}${b.weeklyBudget.netBalanceSoFar} kcal</div>
+          <div class="brief-kv-sub">${b.weeklyBudget.netBalanceSoFar >= 0 ? '예산 여유 저축 중' : '주간 예산 초과 분산 중'}</div>
+        </div>
+      `;
+      document.getElementById('briefTopFoods').innerHTML = b.topFoods.length
+        ? `🏆 최다 섭취 메뉴: ${b.topFoods.map(([nm, cnt]) => `${escapeHtml(nm)}(${cnt}회)`).join(' · ')}`
+        : '식단 기록이 쌓이면 최다 섭취 메뉴 TOP 3가 표시됩니다.';
+
+      // Workout Grid + Split Bars
+      document.getElementById('briefWorkoutGrid').innerHTML = `
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">운동 출석 / 주평균</div>
+          <div class="brief-kv-val">${b.workDays}일 (주 ${b.weeklyWorkFreq}회)</div>
+          <div class="brief-kv-sub">총 ${b.totalSets.toLocaleString()}세트 완료</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">누적 볼륨 / 추정 소모</div>
+          <div class="brief-kv-val">${b.totalVol.toLocaleString()} kg</div>
+          <div class="brief-kv-sub">추정 운동 소모 +${b.totalBurn.toLocaleString()}kcal</div>
+        </div>
+      `;
+      const spEntries = Object.entries(b.splitCounts);
+      const maxSp = Math.max(1, ...spEntries.map(x => x[1]));
+      document.getElementById('briefSplitBars').innerHTML = spEntries.map(([sp, cnt]) => `
+        <div class="split-bar-row">
+          <span class="split-bar-lbl">${sp}</span>
+          <div class="split-bar-track"><div class="split-bar-fill" style="width:${Math.round((cnt / maxSp) * 100)}%;background:${['가슴/삼두','등/이두','어깨/하체'].includes(sp) ? 'var(--blue)' : 'var(--accent)'};"></div></div>
+          <span class="split-bar-cnt">${cnt}회</span>
+        </div>`).join('');
+
+      const noteLines = [];
+      if (b.topExercises.length) {
+        noteLines.push(`🏆 <strong>주요 종목 PR:</strong> ${b.topExercises.map(x => `${escapeHtml(x.name)} ${x.prWeight > 0 ? x.prWeight + 'kg(1RM ' + x.pr1RM + ')' : x.count + '회'}`).join(' · ')}`);
+      }
+      if (b.overloadReady.length) noteLines.push(`🔥 <strong>증량 도전 추천:</strong> ${escapeHtml(b.overloadReady.join(', '))}`);
+      if (b.asymNames.length) noteLines.push(`⚠️ <strong>좌·우 비대칭 감지:</strong> ${escapeHtml(b.asymNames.join(', '))}`);
+      document.getElementById('briefWorkoutNotes').innerHTML = noteLines.join('<br>') || '운동 기록이 쌓이면 종목별 PR과 증량 포인트가 요약됩니다.';
+
+      // Habit Grid
+      document.getElementById('briefHabitGrid').innerHTML = `
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">금주율 / 음주 횟수</div>
+          <div class="brief-kv-val">${b.cleanRate !== null ? b.cleanRate + '%' : '-'}</div>
+          <div class="brief-kv-sub">음주 ${b.drinkDays}회 / 컨디션 기록 ${b.habitDatesCount}일</div>
+        </div>
+        <div class="brief-kv">
+          <div class="brief-kv-lbl">평균 수분 / 냉장고 재고</div>
+          <div class="brief-kv-val">${b.avgWater ? b.avgWater.toLocaleString() + ' ml' : '-'}</div>
+          <div class="brief-kv-sub">냉장고 ${b.totalFridge}건${b.expiringFridge.length ? ` (임박 ${b.expiringFridge.length}건)` : ''}</div>
+        </div>
+      `;
+
+      // Prepare plain text summary for clipboard & AI prompt
+      lastMasterBriefingText = [
+        `[욱스헬스라이프 종합 브리핑 — ${b.rangeLabel}]`,
+        `• 종합 점수: ${b.totalScore !== null ? b.totalScore + '점 (' + b.grade + ')' : '수집 중'}`,
+        `• 체성분: 체중 ${b.profile.weight}kg (적정 ${b.profile.refTargetWeight}kg, 차이 ${b.profile.weightGap}kg), 골격근 ${b.latestIb?.muscle ?? '-'}kg, 체지방률 ${b.latestIb?.bodyFatPct ?? '-'}%, BMR ${b.profile.bmr}kcal, 공복7일평균 ${b.latestW?.sma7 ?? '-'}kg`,
+        `• 식단(${b.dietDays}일): 일평균 ${b.avgKcal}kcal(${b.kcalRate}%) · 탄${b.avgCarb}g / 단${b.avgProt}g(${b.protRate}%) / 지${b.avgFat}g · 최다메뉴: ${b.topFoods.map(x => x[0]).join(', ') || '-'}`,
+        `• 운동(${b.workDays}일): 주평균 ${b.weeklyWorkFreq}회 · 총 ${b.totalSets}세트 · 볼륨 ${b.totalVol.toLocaleString()}kg · 분할(가슴${b.splitCounts['가슴/삼두']}/등${b.splitCounts['등/이두']}/어깨하체${b.splitCounts['어깨/하체']}/홈트${b.splitCounts['홈트']}/볼링${b.splitCounts['볼링']})`,
+        `• 주요 PR: ${b.topExercises.map(x => `${x.name} ${x.prWeight}kg(1RM ${x.pr1RM})`).join(', ') || '-'}`,
+        `• 습관: 금주율 ${b.cleanRate ?? '-'}% (음주 ${b.drinkDays}회) · 평균 수분 ${b.avgWater}ml`,
+        `\n[강점]\n- ${b.strengths.join('\n- ')}`,
+        `\n[리스크/보완]\n- ${b.risks.join('\n- ')}`,
+        `\n[액션 플랜]\n- ${b.actions.join('\n- ')}`
+      ].join('\n');
+    }
+
+    function copyMasterBriefingText() {
+      const aiText = document.getElementById('briefingAiWrap').style.display !== 'none'
+        ? document.getElementById('briefingAiResult').textContent.trim()
+        : '';
+      const payload = aiText ? `${lastMasterBriefingText}\n\n[AI 마스터 심층 평가]\n${aiText}` : lastMasterBriefingText;
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(payload).then(() => showToast('종합 브리핑을 클립보드에 복사했습니다!'));
+      } else showToast('클립보드 복사가 지원되지 않는 환경입니다.');
+    }
+
+    async function requestAiMasterBriefing() {
+      const b = computeMasterBriefingData(briefingPeriod);
+      const ibHistory = b.sortedIb.slice(-6).map(r =>
+        `${r.date}: 체중${r.weight}kg/근${r.muscle ?? '-'}kg/지방${r.bodyFatPct ?? '-'}%/BMR${r.bmr ?? '-'}`
+      ).join(' | ') || '없음';
+
+      const prompt = `당신은 식단·웨이트 트레이닝·인바디 체성분 데이터를 교차 분석하는 냉철하고 전문적인 퍼스널 헬스 디렉터입니다.
+인사말이나 뻔한 칭찬은 빼고, 아래 통합 데이터를 바탕으로 사용자가 미처 놓친 리스크까지 정확히 짚어 종합 평가와 실행 처방을 작성하세요.
+
+[분석 기간] ${b.rangeLabel} (종합 자동점수: ${b.totalScore ?? '-'}점 / ${b.grade})
+[체성분 & 대사량]
+- 현재 체중 ${b.profile.weight}kg → ${b.profile.targetSource} ${b.profile.refTargetWeight}kg (전략: ${b.profile.phaseName})
+- 지방조절 ${b.profile.fatCtrl ?? '-'}kg, 근육조절 ${b.profile.muscleCtrl ?? '-'}kg, BMR ${b.profile.bmr}kcal
+- 기간 인바디 변화: 체중 ${b.ibWeightDelta ?? '-'}kg, 골격근 ${b.ibMuscleDelta ?? '-'}kg, 체지방률 ${b.ibFatPctDelta ?? '-'}%p
+- 인바디 이력: ${ibHistory}
+- 공복체중 7일평균: ${b.latestW?.sma7 ?? '-'}kg (기간변화 ${b.smaDelta ?? '-'}kg), 실측 TDEE 보정: ${b.adaptiveCal.ready ? b.adaptiveCal.calibratedBase + 'kcal (' + b.adaptiveCal.offset + ')' : '수집 중'}
+[식단 통합]
+- 기록 ${b.dietDays}일, 일평균 ${b.avgKcal}kcal(목표대비 ${b.kcalRate}%), 탄${b.avgCarb}g / 단${b.avgProt}g(목표대비 ${b.protRate}%) / 지${b.avgFat}g
+- 초과일 ${b.overDays}일, 적정일 ${b.onTargetDays}일, 최다 섭취 메뉴: ${b.topFoods.map(x => `${x[0]}(${x[1]}회)`).join(', ') || '없음'}
+[운동 통합]
+- 출석 ${b.workDays}일(주평균 ${b.weeklyWorkFreq}회), 총 ${b.totalSets}세트, 누적 볼륨 ${b.totalVol.toLocaleString()}kg
+- 분할 분포: 가슴/삼두 ${b.splitCounts['가슴/삼두']}회, 등/이두 ${b.splitCounts['등/이두']}회, 어깨/하체 ${b.splitCounts['어깨/하체']}회, 홈트 ${b.splitCounts['홈트']}회, 볼링 ${b.splitCounts['볼링']}회, 유산소 ${b.splitCounts['유산소']}회
+- 주요 종목 PR: ${b.topExercises.map(x => `${x.name} ${x.prWeight}kg(1RM ${x.pr1RM}kg)`).join(', ') || '없음'}
+- 증량 정체 종목: ${b.overloadReady.join(', ') || '없음'} / 좌우 비대칭 종목: ${b.asymNames.join(', ') || '없음'}
+[생활습관 & 냉장고]
+- 금주율 ${b.cleanRate ?? '-'}%(음주 ${b.drinkDays}회), 평균 수분 ${b.avgWater}ml, 임박 식재료: ${b.expiringFridge.map(x => x.name).join(', ') || '없음'}
+
+출력 형식:
+1) 🧭 전체 통합 총평 (체성분·감량 속도·근보존 상태를 수치 근거로 2~3줄)
+2) 🔎 식단 × 운동 × 인바디 교차 리스크 진단 (서로 엇박자 나는 지점과 놓친 리스크 2~3개)
+3) 🛠️ 분야별 구체적 보완 처방 (식단 1~2개, 운동·종목 1~2개, 생활습관 1개)
+4) 🎯 향후 2~4주 수치 목표 & 우선순위 로드맵`;
+
+      const wrap = document.getElementById('briefingAiWrap');
+      const out = document.getElementById('briefingAiResult');
+      const meta = document.getElementById('briefingModelUsed');
+      const stopBtn = document.getElementById('briefingStopBtn');
+      const btn = document.getElementById('btnAiMasterBriefing');
+
+      wrap.style.display = 'block';
+      out.textContent = '지금까지 입력한 모든 데이터를 통합 분석 중입니다...';
+      meta.textContent = '연결 중...';
+      stopBtn.style.display = 'inline-flex';
+      btn.disabled = true;
+
+      try {
+        const res = await callGeminiStreamRobust({
+          prompt,
+          onStatus: msg => { meta.textContent = msg; },
+          onModelSelected: m => { meta.textContent = `AI 종합 평가 중 (${m})`; },
+          onChunk: txt => { out.textContent = txt; }
+        });
+        meta.textContent = `AI 종합 평가 완료 (${res.model})`;
+      } catch (err) {
+        if (err.message !== 'USER_ABORTED') {
+          out.textContent = `AI 평가 오류: ${err.message}\n\n위 [🔍 즉시 통합 진단 & 보완 처방]은 API 없이도 실시간으로 확인 가능합니다.`;
+          meta.textContent = '연결 실패';
+        }
+      } finally {
+        stopBtn.style.display = 'none';
+        btn.disabled = false;
+      }
     }
 
     function resetAllData() {
