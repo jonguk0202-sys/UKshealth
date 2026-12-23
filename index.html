@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="욱스헬스라이프" />
   <meta name="theme-color" content="#0f172a" />
-  <title>욱스헬스라이프 v7 | Wook's Adaptive Health OS</title>
+  <title>욱스헬스라이프 v8 | Wook's Adaptive Health OS</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -622,6 +622,130 @@
       0% { background: #d1fae5; border-color: #10b981; }
       100% { background: #fff; border-color: #cbd5e1; }
     }
+
+    /* v8 Components: Calendar Heatmap, Exercise PR/Growth, Qty Stepper, Recent Menus, Storage Gauge */
+    .qty-stepper {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 2px 3px;
+    }
+    .qty-btn {
+      width: 24px; height: 24px; border-radius: 7px; border: none;
+      background: #fff; color: var(--primary); font-size: 15px; font-weight: 900;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      box-shadow: 0 1px 2px rgba(15,23,42,0.08); font-family: inherit; line-height: 1;
+    }
+    .qty-btn:active { background: #e2e8f0; }
+    .qty-btn.plus { background: var(--primary); color: #fff; }
+    .qty-val {
+      min-width: 26px; text-align: center; font-size: 12px; font-weight: 900; color: var(--primary);
+    }
+    .tag-qty { background: #0f172a; color: #fff; font-size: 10px; }
+    .badge-pr {
+      display: inline-block; font-size: 10px; font-weight: 900;
+      padding: 2px 6px; border-radius: 6px;
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #fff;
+    }
+    .modal-qty-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-top: 8px; padding: 7px 10px; border-radius: 11px;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .recent-chip-strip {
+      display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 2px;
+      -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    }
+    .recent-chip-strip::-webkit-scrollbar { display: none; }
+    .recent-mini-chip {
+      flex: 0 0 auto; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid #bfdbfe; background: #eff6ff; color: #1e3a8a;
+      font-size: 11.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+      white-space: nowrap;
+    }
+    .recent-mini-chip:active { background: #dbeafe; }
+
+    /* Monthly Calendar Heatmap */
+    .cal-nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 10px;
+    }
+    .cal-month-title { font-size: 16px; font-weight: 900; color: var(--primary); }
+    .cal-kpi-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px;
+    }
+    .cal-kpi {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 7px 6px; text-align: center;
+    }
+    .cal-kpi-val { font-size: 15px; font-weight: 900; }
+    .cal-kpi-lbl { font-size: 10.5px; font-weight: 700; color: var(--text-muted); }
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+      text-align: center; font-size: 11px; font-weight: 800; color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.05; border-radius: 11px; border: 1px solid var(--border);
+      background: var(--surface-2); padding: 4px 2px;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      cursor: pointer; font-family: inherit; transition: transform 0.08s ease;
+    }
+    .cal-cell:active { transform: scale(0.94); }
+    .cal-cell.empty { border: none; background: transparent; cursor: default; pointer-events: none; }
+    .cal-cell.is-today { border: 2px solid var(--accent); background: #ecfdf5; }
+    .cal-cell.is-selected { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .cal-day-num { font-size: 12.5px; font-weight: 800; line-height: 1.1; }
+    .cal-cell.sun .cal-day-num { color: var(--rose); }
+    .cal-cell.sat .cal-day-num { color: var(--blue); }
+    .cal-cell.is-selected .cal-day-num { color: #fff; }
+    .cal-dots { display: flex; gap: 2.5px; align-items: center; justify-content: center; min-height: 7px; }
+    .cal-dot { width: 5.5px; height: 5.5px; border-radius: 50%; display: inline-block; }
+    .cal-dot.diet-ok { background: var(--accent); }
+    .cal-dot.diet-over { background: var(--rose); }
+    .cal-dot.work { background: var(--blue); }
+    .cal-dot.drink { background: var(--amber); }
+    .cal-legend {
+      display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;
+      margin-top: 10px; font-size: 11px; font-weight: 700; color: var(--text-muted);
+    }
+    .cal-legend span { display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Exercise Prev & PR Banner + Growth Card */
+    .ex-prev-pr-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #fefce8 100%);
+      border: 1.5px solid rgba(37, 99, 235, 0.25);
+      border-radius: 12px; padding: 9px 11px; margin-bottom: 10px;
+      font-size: 11.5px; line-height: 1.55; color: #0f172a;
+    }
+    .pr-strip-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px;
+    }
+    .pr-card {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 6px; text-align: center;
+    }
+    .pr-card-lbl { font-size: 10px; font-weight: 800; color: var(--text-muted); }
+    .pr-card-val { font-size: 14px; font-weight: 900; color: var(--primary); margin-top: 2px; }
+    .pr-card-sub { font-size: 9.5px; color: var(--text-muted); font-weight: 700; }
+
+    /* Storage Gauge */
+    .storage-box {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 13px; padding: 10px 12px; margin-bottom: 10px;
+    }
+    .storage-head {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; font-weight: 800; color: #334155; margin-bottom: 6px;
+    }
+    .storage-track {
+      width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px;
+      overflow: hidden; margin-bottom: 6px;
+    }
+    .storage-fill { height: 100%; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
+    .storage-sub { font-size: 11px; color: var(--text-muted); font-weight: 700; line-height: 1.45; }
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(15, 23, 42, 0.58);
@@ -761,7 +885,7 @@
     <div class="brand">
       <div class="brand-icon">W</div>
       <div>
-        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v7.0</span></div>
+        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v8.0</span></div>
         <span class="brand-sub">식단 · 주간예산 · 과부하 · 대사량 보정 OS</span>
       </div>
     </div>
@@ -777,12 +901,15 @@
     <!-- ================= TAB 1: 식단 (MEALS + WEEKLY BANK + WEIGHT + ROUTINE + FRIDGE) ================= -->
     <section id="tab-today" class="tab-view active">
       <div class="date-bar">
-        <button class="date-btn" onclick="changeDate(-1)">‹</button>
-        <div class="date-center" onclick="goToday()">
-          <div id="dateLabel" class="date-label"></div>
-          <div id="dateSub" class="date-sub">오늘 기록 중</div>
+        <div style="display:flex;align-items:center;gap:5px;">
+          <button class="date-btn" onclick="changeDate(-1)">‹</button>
+          <button class="date-btn" style="font-size:15px;" title="월간 달력 히트맵" onclick="openCalendarModal()">📅</button>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
+        <div class="date-center" onclick="openCalendarModal()">
+          <div id="dateLabel" class="date-label"></div>
+          <div id="dateSub" class="date-sub">오늘 기록 중 · 탭하여 달력</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:5px;">
           <button id="weeklyReportTopBtn" class="sun-badge" onclick="openWeeklyReportModal()">📊 주간결산</button>
           <button class="date-btn" onclick="changeDate(1)">›</button>
         </div>
@@ -895,9 +1022,10 @@
       <div class="card" style="padding:14px 16px;">
         <div class="card-header" style="margin-bottom:8px;">
           <div class="card-title">⚡ 루틴 & 고정 식단</div>
-          <div style="display:flex;gap:6px;">
-            <button class="btn btn-soft btn-sm" onclick="openRoutineModal()">루틴 편집</button>
-            <button class="btn btn-soft btn-sm" onclick="openPresetSheet()">16종/관리</button>
+          <div style="display:flex;gap:5px;">
+            <button class="btn btn-soft btn-sm" style="color:var(--blue);border-color:#bfdbfe;background:#eff6ff;" onclick="openRecentMenusModal()">🕒 기존메뉴</button>
+            <button class="btn btn-soft btn-sm" onclick="openRoutineModal()">루틴</button>
+            <button class="btn btn-soft btn-sm" onclick="openPresetSheet()">16종</button>
           </div>
         </div>
         <button type="button" class="routine-banner-btn" onclick="applyWeekdayRoutine()">
@@ -1081,10 +1209,46 @@
         <div id="todayExerciseList"></div>
       </div>
 
+      <!-- NEW v8: Exercise Growth Graph & PR Dashboard -->
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div class="card-title">📈 종목별 성장 그래프 & 최고기록(PR)</div>
+        </div>
+        <div class="form-group" style="margin-bottom:8px;">
+          <select id="exProgressSelect" class="form-select" style="padding:8px 10px;font-size:13px;font-weight:800;" onchange="renderExerciseProgressChart()">
+            <option value="">운동 기록이 쌓이면 종목을 선택할 수 있습니다</option>
+          </select>
+        </div>
+        <div class="h-scroll" style="margin-bottom:8px;" id="exProgressMetricTabs">
+          <button type="button" class="pill-btn active" onclick="setExChartMetric('weight', this)">무게(kg)</button>
+          <button type="button" class="pill-btn" onclick="setExChartMetric('est1RM', this)">추정 1RM(kg)</button>
+          <button type="button" class="pill-btn" onclick="setExChartMetric('volume', this)">세션 볼륨(kg)</button>
+        </div>
+        <div id="exPrStrip" class="pr-strip-3" style="display:none;">
+          <div class="pr-card">
+            <div class="pr-card-lbl">🏆 최고 무게</div>
+            <div id="exPrWeightVal" class="pr-card-val">-</div>
+            <div id="exPrWeightDate" class="pr-card-sub">-</div>
+          </div>
+          <div class="pr-card">
+            <div class="pr-card-lbl">⚡ 최고 1RM</div>
+            <div id="exPr1rmVal" class="pr-card-val">-</div>
+            <div id="exPr1rmDate" class="pr-card-sub">-</div>
+          </div>
+          <div class="pr-card">
+            <div class="pr-card-lbl">🔥 최고 볼륨</div>
+            <div id="exPrVolVal" class="pr-card-val">-</div>
+            <div id="exPrVolDate" class="pr-card-sub">-</div>
+          </div>
+        </div>
+        <div id="exProgressChartWrap" class="chart-wrap"></div>
+      </div>
+
       <!-- Quick Split / Activity & Condition -->
       <div class="card">
         <div class="card-header" style="margin-bottom:8px;">
           <div class="card-title">📋 기타 활동 & 컨디션 (<span id="workoutDateLabel"></span>)</div>
+          <button class="btn btn-soft btn-xs" onclick="openCalendarModal()">📅 달력 이동</button>
         </div>
         <div class="chip-wrap" id="workoutTypeChips">
           <button type="button" class="check-chip" data-val="가슴/삼두" onclick="toggleWorkoutChip(this)">가슴/삼두</button>
@@ -1347,7 +1511,16 @@
           <button class="btn btn-primary" onclick="exportBackup()">⬇️ JSON 파일 저장</button>
           <button class="btn btn-outline" onclick="openBackupHubModal()">⬆️ 복원 / 텍스트 백업</button>
         </div>
-        <button class="btn btn-blue btn-full" style="margin-bottom:8px;" onclick="openScreenshotImportModal()">📸 기존 앱 캡쳐본 올려서 데이터 복구</button>
+        <button class="btn btn-blue btn-full" style="margin-bottom:10px;" onclick="openScreenshotImportModal()">📸 기존 앱 캡쳐본 올려서 데이터 복구</button>
+        <div class="storage-box">
+          <div class="storage-head">
+            <span>📦 브라우저 저장 공간 사용량</span>
+            <span id="settingsStorageText" style="color:var(--blue);">계산 중</span>
+          </div>
+          <div class="storage-track"><div id="settingsStorageFill" class="storage-fill" style="width:0%;"></div></div>
+          <div id="settingsStorageSub" class="storage-sub">사진 썸네일 용량을 계산 중입니다.</div>
+          <button type="button" class="btn btn-outline btn-sm btn-full" style="margin-top:8px;" onclick="purgeOldThumbnails(30)">🧹 30일 지난 사진 썸네일만 일괄 비우기 (숫자 기록 유지)</button>
+        </div>
         <button class="btn btn-danger btn-full" onclick="resetAllData()">⚠️ 전체 데이터 초기화</button>
       </div>
     </section>
@@ -1397,12 +1570,27 @@
           <span id="foodCalcStatusText">표준 영양성분 적용됨</span>
           <button type="button" id="foodAiRecalcBtn" class="btn btn-outline btn-xs" style="background:#fff;" onclick="autoCalculateMealNutrition(true)">🤖 AI 정밀계산</button>
         </div>
+        <div id="mRecentQuickWrap" style="margin-top:6px;display:none;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;">
+            <span style="font-size:11px;font-weight:800;color:var(--blue);">🕒 기존에 입력한 메뉴 바로 선택</span>
+            <button type="button" class="icon-btn" style="font-size:11px;color:var(--blue);padding:0;" onclick="closeModal('mealModal'); openRecentMenusModal();">전체 보기 →</button>
+          </div>
+          <div id="mRecentQuickChips" class="recent-chip-strip"></div>
+        </div>
         <div class="portion-strip" id="mPortionStrip">
           <span class="portion-lbl">양 배율:</span>
           <button type="button" class="portion-pill" data-mult="0.5" onclick="applyPortionMultiplier(0.5)">0.5배(반)</button>
           <button type="button" class="portion-pill active" data-mult="1" onclick="applyPortionMultiplier(1)">1인분</button>
           <button type="button" class="portion-pill" data-mult="1.5" onclick="applyPortionMultiplier(1.5)">1.5배</button>
           <button type="button" class="portion-pill" data-mult="2" onclick="applyPortionMultiplier(2)">2배</button>
+        </div>
+        <div class="modal-qty-row">
+          <span style="font-size:12px;font-weight:800;color:#334155;">🔢 섭취 수량 (동일 메뉴 여러 개)</span>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" onclick="stepModalMealQty(-1)">−</button>
+            <span id="mQtyDisplay" class="qty-val">1개</span>
+            <button type="button" class="qty-btn plus" onclick="stepModalMealQty(1)">+</button>
+          </div>
         </div>
       </div>
 
@@ -1581,8 +1769,9 @@
 
       <div class="form-group">
         <label class="form-label">기구 / 운동 이름</label>
-        <input type="text" id="exName" class="form-input" placeholder="예: 체스트 프레스 머신" />
+        <input type="text" id="exName" class="form-input" placeholder="예: 체스트 프레스 머신" oninput="renderExPrevPrBanner()" />
       </div>
+      <div id="exPrevPrBanner" class="ex-prev-pr-box" style="display:none;"></div>
 
       <div class="grid-2" style="margin-bottom:10px;">
         <div>
@@ -1886,6 +2075,17 @@
         <button class="modal-close" onclick="closeModal('backupHubModal')">✕</button>
       </div>
       <div id="backupHubCounts" class="backup-stat-grid"></div>
+      <div class="storage-box" style="margin-bottom:12px;">
+        <div class="storage-head">
+          <span>📦 저장 용량</span>
+          <span id="hubStorageText" style="color:var(--blue);">계산 중</span>
+        </div>
+        <div class="storage-track"><div id="hubStorageFill" class="storage-fill" style="width:0%;"></div></div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+          <span id="hubStorageSub" class="storage-sub"></span>
+          <button type="button" class="btn btn-outline btn-xs" onclick="purgeOldThumbnails(30)">🧹 30일 지난 썸네일 비우기</button>
+        </div>
+      </div>
 
       <div style="background:var(--accent-soft);border:1px solid rgba(16,185,129,0.3);border-radius:13px;padding:11px 12px;margin-bottom:12px;">
         <div style="font-size:12.5px;font-weight:900;color:#065f46;margin-bottom:6px;">⬇️ 1. 내 데이터 한 번에 내려받기 (백업)</div>
@@ -1970,6 +2170,54 @@
     </div>
   </div>
 
+
+  <!-- MODAL 11: MONTHLY CALENDAR HEATMAP & DATE JUMP -->
+  <div id="calendarModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('calendarModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">📅 월간 루틴 달력 & 날짜 이동</div>
+        <button class="modal-close" onclick="closeModal('calendarModal')">✕</button>
+      </div>
+      <div class="cal-nav">
+        <button type="button" class="date-btn" onclick="shiftCalendarMonth(-1)">‹</button>
+        <div id="calMonthTitle" class="cal-month-title">2026년 12월</div>
+        <div style="display:flex;gap:6px;">
+          <button type="button" class="btn btn-soft btn-sm" onclick="jumpCalendarToday()">오늘</button>
+          <button type="button" class="date-btn" onclick="shiftCalendarMonth(1)">›</button>
+        </div>
+      </div>
+      <div id="calKpiStrip" class="cal-kpi-strip"></div>
+      <div class="cal-weekdays">
+        <div style="color:var(--rose);">일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div style="color:var(--blue);">토</div>
+      </div>
+      <div id="calGrid" class="cal-grid"></div>
+      <div class="cal-legend">
+        <span><i class="cal-dot diet-ok"></i>식단 달성</span>
+        <span><i class="cal-dot diet-over"></i>식단 초과</span>
+        <span><i class="cal-dot work"></i>운동 완료</span>
+        <span><i class="cal-dot drink"></i>음주</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 12: PREVIOUSLY LOGGED MENUS SELECTOR -->
+  <div id="recentMenusModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('recentMenusModal')">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title">🕒 내가 기존에 먹은 메뉴 다시 선택</div>
+        <button class="modal-close" onclick="closeModal('recentMenusModal')">✕</button>
+      </div>
+      <div class="form-group" style="margin-bottom:8px;">
+        <input type="text" id="recentMenuSearch" class="form-input" placeholder="기존 메뉴 검색 (예: 수육, 샐러드, 더단백...)" oninput="renderRecentMenusModalList()" />
+      </div>
+      <div class="h-scroll" style="margin-bottom:10px;" id="recentSortTabs">
+        <button type="button" class="pill-btn active" onclick="setRecentMenuSort('recent', this)">🕒 최근 먹은순</button>
+        <button type="button" class="pill-btn" onclick="setRecentMenuSort('freq', this)">🔥 자주 먹은순</button>
+      </div>
+      <div id="recentMenusListWrap"></div>
+    </div>
+  </div>
+
   <!-- Loading Overlay & Toast -->
   <div id="loadingOverlay" class="loading-overlay">
     <div class="spinner"></div>
@@ -2039,7 +2287,7 @@
     ];
 
     const DEFAULT_STATE = {
-      version: 7,
+      version: 8,
       goals: {
         targetWeight: 67.5,
         height: 174.5,
@@ -2083,6 +2331,12 @@
     let mealShareCount = 1;
     let mealShareRatio = 1;
     let mealPortionMult = 1;
+    let mealQty = 1;
+    // v8 Calendar, Exercise Progress & Recent Menus State
+    let calViewYear = Number(getTodayStr().slice(0, 4));
+    let calViewMonth = Number(getTodayStr().slice(5, 7)) - 1;
+    let exChartMetric = 'weight';
+    let recentMenuSort = 'recent';
     let mealUnitTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
 
     // Built-in Korean Standard Nutrition DB (MFDS / RDA standard 1-serving or 100g averages)
@@ -2272,9 +2526,9 @@
           }));
         });
 
-        if (!parsed.version || parsed.version < 7) {
+        if (!parsed.version || parsed.version < 8) {
           if (merged.api.model === 'gemini-3.8-flash') merged.api.model = 'gemini-3.5-flash-lite';
-          merged.version = 7;
+          merged.version = 8;
         }
         return merged;
       } catch (e) {
@@ -3041,7 +3295,7 @@
       if (state.goals.autoInbodyGoal) syncPresetModeGoalsFromInbody();
 
       document.getElementById('dateLabel').textContent = formatKoreanDate(currentDate);
-      document.getElementById('dateSub').textContent = currentDate === getTodayStr() ? '오늘 기록 중' : '탭하여 오늘로 이동';
+      document.getElementById('dateSub').textContent = currentDate === getTodayStr() ? '오늘 기록 중 · 탭하여 달력' : '과거/예정 기록 · 탭하여 달력';
 
       // Highlight Sunday Weekly Report button
       const [cy, cm, cd] = currentDate.split('-').map(Number);
@@ -3247,6 +3501,8 @@
         id: 'm_' + Date.now() + Math.random().toString(16).slice(2, 6),
         mealType: defaultMealType, name: p.name,
         kcal: Number(p.kcal), carb: Number(p.carb), prot: Number(p.prot), fat: Number(p.fat),
+        qty: 1,
+        perUnit: { kcal: Number(p.kcal), carb: Number(p.carb), prot: Number(p.prot), fat: Number(p.fat) },
         note: '원클릭 추가', thumb: ''
       });
       persist();
@@ -3254,35 +3510,80 @@
       showToast(`'${p.name}' 추가 완료`);
     }
 
+    function getMealPerUnit(m) {
+      const q = Math.max(1, Number(m.qty) || 1);
+      if (m.perUnit && typeof m.perUnit.kcal === 'number') return m.perUnit;
+      return {
+        kcal: (Number(m.kcal) || 0) / q,
+        carb: (Number(m.carb) || 0) / q,
+        prot: (Number(m.prot) || 0) / q,
+        fat:  (Number(m.fat) || 0) / q
+      };
+    }
+
+    function adjustMealQty(id, delta) {
+      const list = state.mealsByDate[currentDate] || [];
+      const idx = list.findIndex(x => x.id === id);
+      if (idx < 0) return;
+      const m = list[idx];
+      const oldQty = Math.max(1, Number(m.qty) || 1);
+      const newQty = oldQty + delta;
+      if (newQty <= 0) {
+        if (confirm(`'${m.name}' 기록을 삭제할까요?`)) {
+          state.mealsByDate[currentDate] = list.filter(x => x.id !== id);
+          persist(); renderToday(); renderCoach();
+        }
+        return;
+      }
+      const unit = getMealPerUnit(m);
+      m.perUnit = { ...unit };
+      m.qty = newQty;
+      m.kcal = Math.round(unit.kcal * newQty);
+      m.carb = Math.round(unit.carb * newQty * 10) / 10;
+      m.prot = Math.round(unit.prot * newQty * 10) / 10;
+      m.fat  = Math.round(unit.fat * newQty * 10) / 10;
+      persist(); renderToday(); renderCoach();
+      showToast(`'${m.name}' ${newQty}개 (${m.kcal}kcal)`);
+    }
+
     function renderMealList() {
       const list = document.getElementById('mealList');
       const meals = state.mealsByDate[currentDate] || [];
       document.getElementById('mealCount').textContent = meals.length;
       if (!meals.length) {
-        list.innerHTML = '<div class="empty-state">아직 기록된 식사가 없습니다.<br>위에서 사진 분석이나 고정 식단을 눌러보세요.</div>';
+        list.innerHTML = '<div class="empty-state">아직 기록된 식사가 없습니다.<br>사진 분석, 직접 입력 또는 [🕒 기존메뉴]를 눌러보세요.</div>';
         return;
       }
       const tagClassMap = { '아침': 'tag-breakfast', '점심': 'tag-lunch', '저녁': 'tag-dinner', '간식': 'tag-snack' };
-      list.innerHTML = meals.map(m => `
+      list.innerHTML = meals.map(m => {
+        const q = Math.max(1, Number(m.qty) || 1);
+        return `
         <div class="list-item">
           ${m.thumb ? `<img class="item-thumb" src="${m.thumb}" alt="음식" />` : ''}
           <div class="item-info">
             <div class="item-top">
               <span class="tag ${tagClassMap[m.mealType] || ''}">${escapeHtml(m.mealType)}</span>
               <span class="item-name">${escapeHtml(m.name)}</span>
+              ${q > 1 ? `<span class="tag tag-qty">×${q}</span>` : ''}
             </div>
             <div class="item-sub">탄 ${m.carb}g · 단 ${m.prot}g · 지 ${m.fat}g</div>
             ${m.note ? `<div class="item-note">${escapeHtml(m.note)}</div>` : ''}
           </div>
           <div class="item-right">
             <div class="item-val">${Math.round(m.kcal)} kcal</div>
+            <div class="qty-stepper" style="margin:2px 0;">
+              <button type="button" class="qty-btn" title="수량 감소" onclick="adjustMealQty('${m.id}', -1)">−</button>
+              <span class="qty-val">${q}개</span>
+              <button type="button" class="qty-btn plus" title="수량 추가" onclick="adjustMealQty('${m.id}', 1)">+</button>
+            </div>
             <div>
               <button class="icon-btn" onclick="openMealModal('${m.id}')">수정</button>
               <button class="icon-btn" style="color:var(--rose);" onclick="deleteMeal('${m.id}')">삭제</button>
             </div>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
     }
 
     function openMealModal(editId = '', prefill = null) {
@@ -3292,11 +3593,13 @@
       mealShareCount = 1;
       mealShareRatio = 1;
       mealPortionMult = 1;
+      mealQty = 1;
       mealBaseTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
       mealUnitTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
       hideFoodSuggestBox();
       hideFoodCalcStatus();
       updatePortionPillsUI(1);
+      updateModalQtyUI(1);
 
       if (editId) {
         const m = (state.mealsByDate[currentDate] || []).find(x => x.id === editId);
@@ -3311,14 +3614,21 @@
         document.getElementById('mNote').value = m.note || '';
         mealShareCount = Number(m.shareCount) || 1;
         mealShareRatio = Number(m.shareRatio) || 1;
+        mealQty = Math.max(1, Number(m.qty) || 1);
+        updateModalQtyUI(mealQty);
         const effFactor = mealShareRatio / Math.max(0.5, mealShareCount);
-        mealBaseTotals = m.baseTotals ? { ...m.baseTotals } : {
+        mealBaseTotals = {
           kcal: Math.round((Number(m.kcal) || 0) / effFactor),
           carb: Math.round(((Number(m.carb) || 0) / effFactor) * 10) / 10,
           prot: Math.round(((Number(m.prot) || 0) / effFactor) * 10) / 10,
           fat:  Math.round(((Number(m.fat) || 0) / effFactor) * 10) / 10
         };
-        mealUnitTotals = { ...mealBaseTotals };
+        mealUnitTotals = {
+          kcal: Math.round(mealBaseTotals.kcal / mealQty),
+          carb: Math.round((mealBaseTotals.carb / mealQty) * 10) / 10,
+          prot: Math.round((mealBaseTotals.prot / mealQty) * 10) / 10,
+          fat:  Math.round((mealBaseTotals.fat / mealQty) * 10) / 10
+        };
         if (m.thumb) { tempThumbDataUrl = m.thumb; preview.src = m.thumb; preview.style.display = 'block'; }
       } else if (prefill) {
         document.getElementById('mealModalTitle').textContent = 'AI 분석 결과 확인 (인원 선택 가능)';
@@ -3342,6 +3652,7 @@
       }
 
       renderMealShareUI();
+      renderModalRecentQuickChips(!editId);
 
       // Populate fridge deduction selector
       const frRow = document.getElementById('mFridgeDeductRow');
@@ -3434,18 +3745,19 @@
         catalog.push({ ...item, source: '표준DB' });
       });
 
-      // 3) User's recent logged meals (deduped)
-      const dates = Object.keys(state.mealsByDate || {}).sort().reverse().slice(0, 30);
+      // 3) User's ALL historical logged meals (deduped, 1-unit basis)
+      const dates = Object.keys(state.mealsByDate || {}).sort().reverse();
       dates.forEach(d => {
         (state.mealsByDate[d] || []).forEach(m => {
           const k = normFoodKey(m.name);
           if (!k || seen.has(k) || !m.kcal) return;
           seen.add(k);
+          const u = getMealPerUnit(m);
           catalog.push({
-            name: m.name, aliases: [], serving: '이전 기록',
+            name: m.name, aliases: [], serving: '이전 기록(1개)',
             unitG: 100,
-            kcal: Number(m.kcal) || 0, carb: Number(m.carb) || 0,
-            prot: Number(m.prot) || 0, fat: Number(m.fat) || 0,
+            kcal: Math.round(u.kcal), carb: Math.round(u.carb * 10) / 10,
+            prot: Math.round(u.prot * 10) / 10, fat: Math.round(u.fat * 10) / 10,
             source: '내 기록'
           });
         });
@@ -3566,13 +3878,14 @@
       });
     }
 
-    function applyPortionMultiplier(mult) {
-      syncBaseFromInputsIfEmpty();
-      const hasUnit = mealUnitTotals.kcal > 0 || mealUnitTotals.carb > 0 || mealUnitTotals.prot > 0 || mealUnitTotals.fat > 0;
-      if (!hasUnit) {
-        mealUnitTotals = { ...mealBaseTotals };
-      }
-      updatePortionPillsUI(mult);
+    function updateModalQtyUI(q) {
+      mealQty = Math.max(1, Number(q) || 1);
+      const el = document.getElementById('mQtyDisplay');
+      if (el) el.textContent = `${mealQty}개`;
+    }
+
+    function recomputeMealBaseFromUnit() {
+      const mult = mealPortionMult * mealQty;
       if (mealUnitTotals.kcal || mealUnitTotals.carb || mealUnitTotals.prot || mealUnitTotals.fat) {
         mealBaseTotals = {
           kcal: Math.round(mealUnitTotals.kcal * mult),
@@ -3586,6 +3899,39 @@
       }
     }
 
+    function stepModalMealQty(delta) {
+      syncBaseFromInputsIfEmpty();
+      const hasUnit = mealUnitTotals.kcal > 0 || mealUnitTotals.carb > 0 || mealUnitTotals.prot > 0 || mealUnitTotals.fat > 0;
+      if (!hasUnit) {
+        const div = Math.max(0.5, mealPortionMult * mealQty);
+        mealUnitTotals = {
+          kcal: Math.round(mealBaseTotals.kcal / div),
+          carb: Math.round((mealBaseTotals.carb / div) * 10) / 10,
+          prot: Math.round((mealBaseTotals.prot / div) * 10) / 10,
+          fat:  Math.round((mealBaseTotals.fat / div) * 10) / 10
+        };
+      }
+      const nextQ = Math.max(1, Math.min(30, mealQty + delta));
+      updateModalQtyUI(nextQ);
+      recomputeMealBaseFromUnit();
+    }
+
+    function applyPortionMultiplier(mult) {
+      syncBaseFromInputsIfEmpty();
+      const hasUnit = mealUnitTotals.kcal > 0 || mealUnitTotals.carb > 0 || mealUnitTotals.prot > 0 || mealUnitTotals.fat > 0;
+      if (!hasUnit) {
+        const div = Math.max(0.5, mealPortionMult * mealQty);
+        mealUnitTotals = {
+          kcal: Math.round(mealBaseTotals.kcal / div),
+          carb: Math.round((mealBaseTotals.carb / div) * 10) / 10,
+          prot: Math.round((mealBaseTotals.prot / div) * 10) / 10,
+          fat:  Math.round((mealBaseTotals.fat / div) * 10) / 10
+        };
+      }
+      updatePortionPillsUI(mult);
+      recomputeMealBaseFromUnit();
+    }
+
     function applyCalculatedNutrition({ name, kcal, carb, prot, fat, note, statusText, showAiRecalc, estimatedPeople = 1 }) {
       if (name) document.getElementById('mName').value = name;
       mealUnitTotals = {
@@ -3594,8 +3940,9 @@
         prot: Math.round((Number(prot) || 0) * 10) / 10,
         fat:  Math.round((Number(fat) || 0) * 10) / 10
       };
-      mealBaseTotals = { ...mealUnitTotals };
       updatePortionPillsUI(1);
+      updateModalQtyUI(1);
+      mealBaseTotals = { ...mealUnitTotals };
       if (estimatedPeople > 1 && mealShareCount === 1) {
         mealShareCount = estimatedPeople;
       }
@@ -3843,7 +4190,12 @@
         prot: Math.round((p / factor) * 10) / 10,
         fat:  Math.round((f / factor) * 10) / 10
       };
-      mealUnitTotals = { ...mealBaseTotals };
+      mealUnitTotals = {
+        kcal: Math.round(mealBaseTotals.kcal / Math.max(1, mealQty)),
+        carb: Math.round((mealBaseTotals.carb / Math.max(1, mealQty)) * 10) / 10,
+        prot: Math.round((mealBaseTotals.prot / Math.max(1, mealQty)) * 10) / 10,
+        fat:  Math.round((mealBaseTotals.fat / Math.max(1, mealQty)) * 10) / 10
+      };
       updatePortionPillsUI(1);
       renderMealShareUI();
     }
@@ -3906,11 +4258,22 @@
 
       const editId = document.getElementById('editMealId').value;
       if (!state.mealsByDate[currentDate]) state.mealsByDate[currentDate] = [];
+      const finalKcal = Math.round(kcal);
+      const finalCarb = Math.round(carb * 10) / 10;
+      const finalProt = Math.round(prot * 10) / 10;
+      const finalFat  = Math.round(fat * 10) / 10;
+      const safeQty = Math.max(1, Number(mealQty) || 1);
       const record = {
         id: editId || ('m_' + Date.now()),
         mealType: document.getElementById('mType').value, name,
-        kcal: Math.round(kcal), carb: Math.round(carb * 10) / 10,
-        prot: Math.round(prot * 10) / 10, fat: Math.round(fat * 10) / 10,
+        kcal: finalKcal, carb: finalCarb, prot: finalProt, fat: finalFat,
+        qty: safeQty,
+        perUnit: {
+          kcal: finalKcal / safeQty,
+          carb: finalCarb / safeQty,
+          prot: finalProt / safeQty,
+          fat:  finalFat / safeQty
+        },
         shareCount: mealShareCount,
         shareRatio: mealShareRatio,
         baseTotals: { ...mealBaseTotals },
@@ -4645,6 +5008,7 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
         setExLogMode('quick');
       }
       updateExPreview();
+      renderExPrevPrBanner();
       document.getElementById('exerciseModal').classList.add('open');
     }
 
@@ -4825,6 +5189,7 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
           const vol = Math.round(calcExerciseVolume(x));
           const ov = getMachineOverloadStatus(x.name);
           const asym = hasAsymmetry(x);
+          const isPrToday = checkExercisePrOnDate(x.name, currentDate);
           return `
             <div class="list-item">
               ${x.thumb ? `<img class="item-thumb" src="${x.thumb}" alt="기구" />` : ''}
@@ -4833,6 +5198,7 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
                   <span class="tag tag-blue">${escapeHtml(x.muscle)}</span>
                   <span class="tag" style="${x.weightMode === 'split' ? 'background:#ede9fe;color:#6d28d9;' : ''}">${x.weightMode === 'split' ? '좌·우' : '합산'}</span>
                   <span class="item-name">${escapeHtml(x.name)}</span>
+                  ${isPrToday ? '<span class="badge-pr">🏆 PR!</span>' : ''}
                   ${asym ? '<span class="badge-asym">좌우차이</span>' : ''}
                 </div>
                 <div class="item-sub" style="color:var(--text);font-weight:700;">${formatExerciseSummary(x)}</div>
@@ -4861,6 +5227,7 @@ weightMode: 덤벨/케틀벨/양팔독립(아이소래터럴) 머신/원암 케�
       document.getElementById('waterVal').textContent = `${h.water || 0} ml`;
       document.getElementById('alcoholSelect').value = h.alcohol || '금주';
 
+      renderExerciseProgressSection();
       const allDates = new Set([...Object.keys(state.habitsByDate), ...Object.keys(state.exercisesByDate)]);
       const keys = [...allDates].sort().reverse().slice(0, 14);
       const listEl = document.getElementById('workoutHistoryList');
@@ -5844,6 +6211,7 @@ ${summary}
       document.getElementById('setUseWeeklyBank').checked = state.goals.useWeeklyBank !== false;
       document.getElementById('setUseAdaptiveTdee').checked = state.goals.useAdaptiveTdee !== false;
       renderDataCountsInto('settingsDataCounts');
+      renderStorageMeter('settings');
 
       document.getElementById('modeGoalsEditor').innerHTML = ['rest', 'light', 'weight', 'double'].map(m => {
         const g = state.modeGoals[m];
@@ -5978,6 +6346,7 @@ ${summary}
 
     function openBackupHubModal() {
       renderDataCountsInto('backupHubCounts');
+      renderStorageMeter('hub');
       setImportMode(backupImportMode);
       document.getElementById('importTextArea').value = '';
       document.getElementById('backupHubModal').classList.add('open');
@@ -6013,7 +6382,7 @@ ${summary}
     async function exportBackup() {
       const exportData = buildExportObject(false);
       const jsonStr = JSON.stringify(exportData, null, 2);
-      const fileName = `wooks_health_v7_backup_${getTodayStr()}.json`;
+      const fileName = `wooks_health_v8_backup_${getTodayStr()}.json`;
       const blob = new Blob([jsonStr], { type: 'application/json' });
 
       // Prefer native Share Sheet on iPhone PWA if file sharing is supported
@@ -6497,6 +6866,523 @@ ${summary}
       closeModal('screenshotImportModal');
       renderToday(); renderWorkout(); renderInbody(); renderSettings();
       showToast(`📸 캡쳐 데이터 ${savedCount}건이 성공적으로 복구되었습니다!`);
+    }
+
+    /* ================= v8 FEATURE 1: MONTHLY CALENDAR HEATMAP & DATE JUMP ================= */
+    function openCalendarModal() {
+      const [y, m] = currentDate.split('-').map(Number);
+      calViewYear = y;
+      calViewMonth = m - 1;
+      renderCalendarModal();
+      document.getElementById('calendarModal').classList.add('open');
+    }
+
+    function shiftCalendarMonth(delta) {
+      const dt = new Date(calViewYear, calViewMonth + delta, 1);
+      calViewYear = dt.getFullYear();
+      calViewMonth = dt.getMonth();
+      renderCalendarModal();
+    }
+
+    function jumpCalendarToday() {
+      currentDate = getTodayStr();
+      closeModal('calendarModal');
+      renderToday(); renderWorkout(); renderCoach();
+      showToast('오늘 날짜로 이동했습니다.');
+    }
+
+    function jumpCalendarDate(dateStr) {
+      currentDate = dateStr;
+      closeModal('calendarModal');
+      renderToday(); renderWorkout(); renderCoach();
+      showToast(`${formatKoreanDate(dateStr)} 기록으로 이동`);
+    }
+
+    function renderCalendarModal() {
+      document.getElementById('calMonthTitle').textContent = `${calViewYear}년 ${calViewMonth + 1}월`;
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+      const todayStr = getTodayStr();
+
+      let dietDays = 0, workoutDays = 0, drinkDays = 0;
+      let html = '';
+      for (let i = 0; i < firstDay; i++) {
+        html += '<div class="cal-cell empty"></div>';
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ds = `${calViewYear}-${String(calViewMonth + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const dow = (firstDay + d - 1) % 7;
+        const meals = state.mealsByDate[ds] || [];
+        const tot = getDayTotals(ds);
+        const hasDiet = meals.length > 0 && tot.kcal > 0;
+        let dietClass = '';
+        if (hasDiet) {
+          dietDays++;
+          const rawTarget = getRawDayTargetNoBank(ds).kcal;
+          dietClass = tot.kcal <= rawTarget + 150 ? 'diet-ok' : 'diet-over';
+        }
+
+        const work = getActualWorkoutBurn(ds);
+        const hasWork = work.hasLoggedData;
+        if (hasWork) workoutDays++;
+
+        const alc = state.habitsByDate[ds]?.alcohol || '금주';
+        const hasDrink = alc !== '금주';
+        if (hasDrink) drinkDays++;
+
+        const cls = [
+          'cal-cell',
+          dow === 0 ? 'sun' : (dow === 6 ? 'sat' : ''),
+          ds === todayStr ? 'is-today' : '',
+          ds === currentDate ? 'is-selected' : ''
+        ].filter(Boolean).join(' ');
+
+        html += `
+          <button type="button" class="${cls}" onclick="jumpCalendarDate('${ds}')">
+            <span class="cal-day-num">${d}</span>
+            <span class="cal-dots">
+              ${dietClass ? `<i class="cal-dot ${dietClass}"></i>` : ''}
+              ${hasWork ? '<i class="cal-dot work"></i>' : ''}
+              ${hasDrink ? '<i class="cal-dot drink"></i>' : ''}
+            </span>
+          </button>`;
+      }
+
+      document.getElementById('calGrid').innerHTML = html;
+      document.getElementById('calKpiStrip').innerHTML = `
+        <div class="cal-kpi"><div class="cal-kpi-val" style="color:var(--accent-dark);">${dietDays}일</div><div class="cal-kpi-lbl">식단 기록</div></div>
+        <div class="cal-kpi"><div class="cal-kpi-val" style="color:var(--blue);">${workoutDays}일</div><div class="cal-kpi-lbl">운동 출석</div></div>
+        <div class="cal-kpi"><div class="cal-kpi-val" style="color:var(--amber);">${drinkDays}일</div><div class="cal-kpi-lbl">음주 기록</div></div>
+      `;
+    }
+
+    /* ================= v8 FEATURE 2: EXERCISE PR, PREV RECORD & GROWTH CHART ================= */
+    function getExerciseDisplayWeight(x) {
+      if (x.weightMode === 'split') {
+        const wL = Number(x.weightL ?? x.weight) || 0;
+        const wR = Number(x.weightR ?? x.weight) || 0;
+        return Math.max(wL, wR);
+      }
+      return Number(x.weight) || 0;
+    }
+
+    function calcExerciseBest1RM(x) {
+      if (Array.isArray(x.setDetails) && x.setDetails.length) {
+        let best = 0;
+        x.setDetails.forEach(r => {
+          const w = x.weightMode === 'split'
+            ? Math.max(Number(r.weightL ?? r.weight) || 0, Number(r.weightR ?? r.weight) || 0)
+            : (Number(r.weight) || 0);
+          const reps = x.weightMode === 'split'
+            ? Math.max(Number(r.repsL ?? r.reps) || 1, Number(r.repsR ?? r.reps) || 1)
+            : (Number(r.reps) || 1);
+          if (w > 0) {
+            const est = reps === 1 ? w : w * (1 + reps / 30);
+            if (est > best) best = est;
+          }
+        });
+        return Math.round(best * 10) / 10;
+      }
+      const w = getExerciseDisplayWeight(x);
+      const reps = x.weightMode === 'split'
+        ? Math.max(Number(x.repsL ?? x.reps) || 1, Number(x.repsR ?? x.reps) || 1)
+        : (Number(x.reps) || 1);
+      if (w <= 0) return 0;
+      return Math.round((reps === 1 ? w : w * (1 + reps / 30)) * 10) / 10;
+    }
+
+    function getExerciseHistoryStats(exName) {
+      const targetName = String(exName || '').trim();
+      if (!targetName) return { sessions: [], prWeight: null, pr1RM: null, prVolume: null, prevBeforeCurrent: null };
+
+      const dates = Object.keys(state.exercisesByDate || {}).sort();
+      const sessions = [];
+      dates.forEach(d => {
+        const matched = (state.exercisesByDate[d] || []).filter(x => x.name === targetName);
+        if (!matched.length) return;
+        const bestRec = matched[matched.length - 1];
+        const maxW = Math.max(...matched.map(getExerciseDisplayWeight));
+        const max1RM = Math.max(...matched.map(calcExerciseBest1RM));
+        const sumVol = Math.round(matched.reduce((s, r) => s + calcExerciseVolume(r), 0));
+        const sumSets = matched.reduce((s, r) => s + calcExerciseSets(r), 0);
+        sessions.push({
+          date: d,
+          weight: maxW,
+          est1RM: max1RM,
+          volume: sumVol,
+          sets: sumSets,
+          weightMode: bestRec.weightMode || 'total',
+          summary: formatExerciseSummary(bestRec)
+        });
+      });
+
+      if (!sessions.length) return { sessions: [], prWeight: null, pr1RM: null, prVolume: null, prevBeforeCurrent: null };
+
+      let prWeight = sessions[0], pr1RM = sessions[0], prVolume = sessions[0];
+      sessions.forEach(s => {
+        if (s.weight >= prWeight.weight) prWeight = s;
+        if (s.est1RM >= pr1RM.est1RM) pr1RM = s;
+        if (s.volume >= prVolume.volume) prVolume = s;
+      });
+
+      const prior = sessions.filter(s => s.date < currentDate);
+      const prevBeforeCurrent = prior.length ? prior[prior.length - 1] : (sessions.length > 1 ? sessions[sessions.length - 2] : sessions[0]);
+      return { sessions, prWeight, pr1RM, prVolume, prevBeforeCurrent };
+    }
+
+    function checkExercisePrOnDate(exName, dateStr) {
+      const stats = getExerciseHistoryStats(exName);
+      if (stats.sessions.length < 2) return false;
+      const cur = stats.sessions.find(s => s.date === dateStr);
+      if (!cur) return false;
+      const prior = stats.sessions.filter(s => s.date < dateStr);
+      if (!prior.length) return false;
+      const prevMaxW = Math.max(...prior.map(s => s.weight));
+      const prevMaxVol = Math.max(...prior.map(s => s.volume));
+      return (cur.weight > 0 && cur.weight > prevMaxW) || (cur.volume > 0 && cur.volume > prevMaxVol);
+    }
+
+    function renderExPrevPrBanner() {
+      const box = document.getElementById('exPrevPrBanner');
+      const name = document.getElementById('exName')?.value.trim();
+      if (!box || !name) { if (box) box.style.display = 'none'; return; }
+      const stats = getExerciseHistoryStats(name);
+      if (!stats.sessions.length) {
+        box.style.display = 'none';
+        return;
+      }
+      const prev = stats.prevBeforeCurrent;
+      const wSuffix = stats.prWeight.weightMode === 'split' ? 'kg(한쪽)' : 'kg';
+      const prevLine = prev
+        ? `<div>📌 <strong>직전 기록 (${prev.date.slice(5)}):</strong> ${escapeHtml(prev.summary)}${prev.volume > 0 ? ` · 볼륨 ${prev.volume.toLocaleString()}kg` : ''}</div>`
+        : '';
+      const prLine = stats.prWeight.weight > 0
+        ? `<div>🏆 <strong>최고기록(PR):</strong> ${stats.prWeight.weight}${wSuffix} · 추정 1RM ${stats.pr1RM.est1RM}kg · 최고 볼륨 ${stats.prVolume.volume.toLocaleString()}kg (${stats.sessions.length}회 누적)</div>`
+        : `<div>🏆 <strong>최고 기록:</strong> 누적 ${stats.sessions.length}회 · 최근 ${prev ? prev.sets : 0}세트</div>`;
+      box.innerHTML = prevLine + prLine;
+      box.style.display = 'block';
+    }
+
+    function setExChartMetric(metric, btn) {
+      exChartMetric = metric;
+      document.querySelectorAll('#exProgressMetricTabs .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderExerciseProgressChart();
+    }
+
+    function renderExerciseProgressSection() {
+      const sel = document.getElementById('exProgressSelect');
+      if (!sel) return;
+      const prevSelected = sel.value;
+
+      // Collect all exercise names sorted by frequency & recency
+      const counts = {};
+      Object.values(state.exercisesByDate || {}).forEach(arr => {
+        (arr || []).forEach(x => { if (x.name) counts[x.name] = (counts[x.name] || 0) + 1; });
+      });
+      const names = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+      if (!names.length) {
+        sel.innerHTML = '<option value="">운동 기록이 쌓이면 종목을 선택할 수 있습니다</option>';
+        document.getElementById('exPrStrip').style.display = 'none';
+        document.getElementById('exProgressChartWrap').innerHTML = '<div class="empty-state" style="padding:12px;">운동을 기록하면 종목별 무게·1RM·볼륨 성장 그래프가 자동으로 그려집니다.</div>';
+        return;
+      }
+
+      sel.innerHTML = names.map(nm => `<option value="${escapeHtml(nm)}">${escapeHtml(nm)} (${counts[nm]}회)</option>`).join('');
+      const todayFirst = (state.exercisesByDate[currentDate] || [])[0]?.name;
+      if (prevSelected && names.includes(prevSelected)) sel.value = prevSelected;
+      else if (todayFirst && names.includes(todayFirst)) sel.value = todayFirst;
+      else sel.value = names[0];
+
+      renderExerciseProgressChart();
+    }
+
+    function renderExerciseProgressChart() {
+      const sel = document.getElementById('exProgressSelect');
+      const wrap = document.getElementById('exProgressChartWrap');
+      const strip = document.getElementById('exPrStrip');
+      if (!sel || !wrap) return;
+      const name = sel.value;
+      const stats = getExerciseHistoryStats(name);
+
+      if (!stats.sessions.length) {
+        strip.style.display = 'none';
+        wrap.innerHTML = '<div class="empty-state" style="padding:12px;">기록이 없습니다.</div>';
+        return;
+      }
+
+      strip.style.display = 'grid';
+      const wUnit = stats.prWeight.weightMode === 'split' ? 'kg(쪽)' : 'kg';
+      document.getElementById('exPrWeightVal').textContent = stats.prWeight.weight > 0 ? `${stats.prWeight.weight}${wUnit}` : '맨몸';
+      document.getElementById('exPrWeightDate').textContent = stats.prWeight.date.slice(5);
+      document.getElementById('exPr1rmVal').textContent = stats.pr1RM.est1RM > 0 ? `${stats.pr1RM.est1RM}kg` : '-';
+      document.getElementById('exPr1rmDate').textContent = stats.pr1RM.date.slice(5);
+      document.getElementById('exPrVolVal').textContent = stats.prVolume.volume > 0 ? `${stats.prVolume.volume.toLocaleString()}kg` : `${stats.prVolume.sets}세트`;
+      document.getElementById('exPrVolDate').textContent = stats.prVolume.date.slice(5);
+
+      const pts = stats.sessions.slice(-16);
+      if (pts.length < 2) {
+        wrap.innerHTML = `<div class="empty-state" style="padding:12px;">현재 1회 기록됨 (${pts[0].date} · ${escapeHtml(pts[0].summary)}).<br>2회 이상 쌓이면 성장 추이 그래프가 그려집니다.</div>`;
+        return;
+      }
+
+      const w = Math.max(320, pts.length * 56), h = 175;
+      const padL = 40, padR = 24, padT = 24, padB = 28;
+      const vals = pts.map(p => Number(p[exChartMetric]) || 0);
+      const minV = Math.min(...vals), maxV = Math.max(...vals);
+      const span = Math.max(1, maxV - minV);
+      const yMin = Math.max(0, minV - span * 0.18), yMax = maxV + span * 0.2;
+      const colorMap = { weight: '#2563eb', est1RM: '#7c3aed', volume: '#10b981' };
+      const color = colorMap[exChartMetric] || '#2563eb';
+
+      const coords = pts.map((p, i) => ({
+        x: padL + (i / (pts.length - 1)) * (w - padL - padR),
+        y: padT + (1 - ((Number(p[exChartMetric]) || 0) - yMin) / Math.max(0.1, yMax - yMin)) * (h - padT - padB),
+        val: Number(p[exChartMetric]) || 0,
+        date: p.date.slice(5)
+      }));
+      const polyline = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+      const circles = coords.map(c => `
+        <circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="4.2" fill="#fff" stroke="${color}" stroke-width="2.4" />
+        <text x="${c.x.toFixed(1)}" y="${(c.y - 8).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="800" fill="#0f172a">${exChartMetric === 'volume' ? c.val.toLocaleString() : c.val}</text>
+        <text x="${c.x.toFixed(1)}" y="${h - 7}" text-anchor="middle" font-size="9.5" fill="#64748b">${c.date}</text>
+      `).join('');
+
+      wrap.innerHTML = `
+        <svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" style="display:block;">
+          <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="#e2e8f0" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${h - padB}" x2="${w - padR}" y2="${h - padB}" stroke="#cbd5e1" />
+          <polyline fill="none" stroke="${color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" points="${polyline}" />
+          ${circles}
+        </svg>`;
+    }
+
+    /* ================= v8 FEATURE 3: STORAGE GAUGE & 30-DAY THUMBNAIL PURGE ================= */
+    function getStorageUsageStats() {
+      const serialized = JSON.stringify(state);
+      const totalBytes = serialized.length * 2; // UTF-16 in localStorage
+      const limitBytes = 5 * 1024 * 1024;
+      const today = getTodayStr();
+      let totalThumbs = 0, totalThumbBytes = 0;
+      let oldThumbs = 0, oldThumbBytes = 0;
+
+      Object.entries(state.mealsByDate || {}).forEach(([d, arr]) => {
+        const isOld = daysDiff(d, today) > 30;
+        (arr || []).forEach(m => {
+          if (m.thumb) {
+            const b = m.thumb.length * 2;
+            totalThumbs++; totalThumbBytes += b;
+            if (isOld) { oldThumbs++; oldThumbBytes += b; }
+          }
+        });
+      });
+
+      Object.entries(state.exercisesByDate || {}).forEach(([d, arr]) => {
+        const isOld = daysDiff(d, today) > 30;
+        (arr || []).forEach(x => {
+          if (x.thumb) {
+            const b = x.thumb.length * 2;
+            totalThumbs++; totalThumbBytes += b;
+            if (isOld) { oldThumbs++; oldThumbBytes += b; }
+          }
+        });
+      });
+
+      (state.savedMachines || []).forEach(mc => {
+        if (mc.thumb) { totalThumbs++; totalThumbBytes += mc.thumb.length * 2; }
+      });
+
+      return {
+        totalBytes,
+        limitBytes,
+        usedMB: Math.round((totalBytes / (1024 * 1024)) * 100) / 100,
+        pct: Math.min(100, Math.round((totalBytes / limitBytes) * 100)),
+        totalThumbs,
+        totalThumbKB: Math.round(totalThumbBytes / 1024),
+        oldThumbs,
+        oldThumbKB: Math.round(oldThumbBytes / 1024)
+      };
+    }
+
+    function renderStorageMeter(prefix) {
+      const st = getStorageUsageStats();
+      const txtEl = document.getElementById(`${prefix}StorageText`);
+      const fillEl = document.getElementById(`${prefix}StorageFill`);
+      const subEl = document.getElementById(`${prefix}StorageSub`);
+      if (txtEl) txtEl.textContent = `${st.usedMB.toFixed(2)} MB / 5.00 MB (${st.pct}%)`;
+      if (fillEl) {
+        fillEl.style.width = `${st.pct}%`;
+        fillEl.style.background = st.pct >= 75 ? 'var(--rose)' : (st.pct >= 50 ? 'var(--amber)' : 'var(--accent)');
+      }
+      if (subEl) {
+        subEl.textContent = `전체 썸네일 ${st.totalThumbs}장(${st.totalThumbKB}KB) · 30일 경과 정리 대상 ${st.oldThumbs}장(${st.oldThumbKB}KB)`;
+      }
+    }
+
+    function purgeOldThumbnails(days = 30) {
+      const st = getStorageUsageStats();
+      if (!st.oldThumbs) {
+        showToast(`${days}일이 지난 오래된 사진 썸네일이 없습니다. (현재 아주 쾌적합니다!)`);
+        return;
+      }
+      if (!confirm(`${days}일이 지난 식단·운동 사진 썸네일 ${st.oldThumbs}장(약 ${st.oldThumbKB}KB)만 비울까요?\n칼로리·단탄지·운동 무게·인바디 숫자 기록과 기구함 사진은 100% 그대로 유지됩니다.`)) {
+        return;
+      }
+      const today = getTodayStr();
+      let cleared = 0;
+
+      Object.entries(state.mealsByDate || {}).forEach(([d, arr]) => {
+        if (daysDiff(d, today) > days) {
+          (arr || []).forEach(m => { if (m.thumb) { m.thumb = ''; cleared++; } });
+        }
+      });
+
+      Object.entries(state.exercisesByDate || {}).forEach(([d, arr]) => {
+        if (daysDiff(d, today) > days) {
+          (arr || []).forEach(x => { if (x.thumb) { x.thumb = ''; cleared++; } });
+        }
+      });
+
+      persist();
+      renderStorageMeter('settings');
+      renderStorageMeter('hub');
+      renderToday(); renderWorkout();
+      showToast(`🧹 ${days}일 지난 썸네일 ${cleared}장 정리 완료! (약 ${st.oldThumbKB}KB 확보 · 기록 유지)`);
+    }
+
+    /* ================= v8 FEATURE 4: PREVIOUSLY LOGGED MENUS SELECTOR ================= */
+    function getPreviouslyLoggedMenus() {
+      const map = new Map();
+      const dates = Object.keys(state.mealsByDate || {}).sort(); // ascending so later dates overwrite nutrition with latest
+      dates.forEach(d => {
+        (state.mealsByDate[d] || []).forEach(m => {
+          const name = String(m.name || '').trim();
+          if (!name) return;
+          const key = normFoodKey(name);
+          const u = getMealPerUnit(m);
+          const prev = map.get(key);
+          map.set(key, {
+            key,
+            name,
+            mealType: m.mealType || '점심',
+            kcal: Math.round(u.kcal),
+            carb: Math.round(u.carb * 10) / 10,
+            prot: Math.round(u.prot * 10) / 10,
+            fat:  Math.round(u.fat * 10) / 10,
+            count: (prev ? prev.count : 0) + Math.max(1, Number(m.qty) || 1),
+            lastDate: d
+          });
+        });
+      });
+      return [...map.values()];
+    }
+
+    let cachedModalQuickRecent = [];
+
+    function renderModalRecentQuickChips(show) {
+      const wrap = document.getElementById('mRecentQuickWrap');
+      const strip = document.getElementById('mRecentQuickChips');
+      if (!wrap || !strip) return;
+      if (!show) { wrap.style.display = 'none'; return; }
+      const menus = getPreviouslyLoggedMenus().sort((a, b) => b.lastDate.localeCompare(a.lastDate) || b.count - a.count).slice(0, 12);
+      cachedModalQuickRecent = menus;
+      if (!menus.length) { wrap.style.display = 'none'; return; }
+      wrap.style.display = 'block';
+      strip.innerHTML = menus.map((item, idx) =>
+        `<button type="button" class="recent-mini-chip" onclick="pickModalRecentChip(${idx})">${escapeHtml(item.name)} (${item.kcal})</button>`
+      ).join('');
+    }
+
+    function pickModalRecentChip(idx) {
+      const item = cachedModalQuickRecent[idx];
+      if (!item) return;
+      applyCalculatedNutrition({
+        name: item.name,
+        kcal: item.kcal, carb: item.carb, prot: item.prot, fat: item.fat,
+        note: `기존 메뉴 불러옴 (최근 ${item.lastDate.slice(5)})`,
+        statusText: `🕒 기존 메뉴 적용 (${item.kcal}kcal · 탄${item.carb} 단${item.prot} 지${item.fat})`,
+        showAiRecalc: false
+      });
+    }
+
+    function openRecentMenusModal() {
+      document.getElementById('recentMenuSearch').value = '';
+      renderRecentMenusModalList();
+      document.getElementById('recentMenusModal').classList.add('open');
+    }
+
+    function setRecentMenuSort(sortKey, btn) {
+      recentMenuSort = sortKey;
+      document.querySelectorAll('#recentSortTabs .pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderRecentMenusModalList();
+    }
+
+    let filteredRecentMenusCache = [];
+
+    function renderRecentMenusModalList() {
+      const wrap = document.getElementById('recentMenusListWrap');
+      const q = normFoodKey(document.getElementById('recentMenuSearch')?.value || '');
+      let items = getPreviouslyLoggedMenus();
+      if (q) items = items.filter(it => normFoodKey(it.name).includes(q));
+      if (recentMenuSort === 'freq') {
+        items.sort((a, b) => b.count - a.count || b.lastDate.localeCompare(a.lastDate));
+      } else {
+        items.sort((a, b) => b.lastDate.localeCompare(a.lastDate) || b.count - a.count);
+      }
+      filteredRecentMenusCache = items;
+
+      if (!items.length) {
+        wrap.innerHTML = '<div class="empty-state">조건에 맞는 기존 입력 메뉴가 없습니다.</div>';
+        return;
+      }
+
+      wrap.innerHTML = items.slice(0, 60).map((it, idx) => `
+        <div class="list-item">
+          <div class="item-info">
+            <div class="item-top">
+              <span class="item-name" style="font-size:13.5px;">${escapeHtml(it.name)}</span>
+              <span class="tag tag-blue">${it.count}회</span>
+            </div>
+            <div class="item-sub">${it.kcal}kcal · 탄${it.carb} 단${it.prot} 지${it.fat} · 최근 ${it.lastDate.slice(5)}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-shrink:0;">
+            <button type="button" class="btn btn-accent btn-xs" onclick="quickAddFromRecentMenu(${idx})">+ 바로 추가</button>
+            <button type="button" class="btn btn-outline btn-xs" onclick="editAndAddFromRecentMenu(${idx})">수량/수정</button>
+          </div>
+        </div>`).join('');
+    }
+
+    function quickAddFromRecentMenu(idx) {
+      const it = filteredRecentMenusCache[idx];
+      if (!it) return;
+      if (!state.mealsByDate[currentDate]) state.mealsByDate[currentDate] = [];
+      state.mealsByDate[currentDate].push({
+        id: 'm_' + Date.now() + Math.random().toString(16).slice(2, 6),
+        mealType: currentDate === getTodayStr() ? guessMealType() : (it.mealType || '점심'),
+        name: it.name,
+        kcal: it.kcal, carb: it.carb, prot: it.prot, fat: it.fat,
+        qty: 1,
+        perUnit: { kcal: it.kcal, carb: it.carb, prot: it.prot, fat: it.fat },
+        note: '기존 메뉴 다시 선택', thumb: ''
+      });
+      persist(); renderToday(); renderCoach();
+      closeModal('recentMenusModal');
+      showToast(`'${it.name}' (${it.kcal}kcal) 추가 완료!`);
+    }
+
+    function editAndAddFromRecentMenu(idx) {
+      const it = filteredRecentMenusCache[idx];
+      if (!it) return;
+      closeModal('recentMenusModal');
+      openMealModal('', {
+        mealType: currentDate === getTodayStr() ? guessMealType() : it.mealType,
+        name: it.name,
+        kcal: it.kcal, carb: it.carb, prot: it.prot, fat: it.fat,
+        note: '기존 메뉴에서 불러옴'
+      });
     }
 
     function resetAllData() {
