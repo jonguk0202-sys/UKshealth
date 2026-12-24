@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="욱스헬스라이프" />
   <meta name="theme-color" content="#0f172a" />
-  <title>욱스헬스라이프 v11 | Wook's Zero-Touch Autopilot OS</title>
+  <title>욱스헬스라이프 v11.2 | Wook's Zero-Touch Autopilot OS</title>
   <style>
     :root {
       --bg: #f4f6f9;
@@ -1079,6 +1079,49 @@
       padding: 3px 7px; font-size: 10.5px; font-weight: 800; color: #334155;
       cursor: pointer; font-family: inherit; white-space: nowrap;
     }
+
+    /* v11.2 Components: Pre-Photo People/Rice Hint, Itemized Photo Box, Personal Rice Row */
+    .photo-hint-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 13px; padding: 8px 10px; margin: -6px 0 12px;
+      box-shadow: var(--shadow);
+    }
+    .photo-hint-top {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-size: 11px; font-weight: 800; color: #334155; margin-bottom: 6px;
+    }
+    .photo-hint-pills {
+      display: flex; gap: 4px; flex-wrap: wrap; align-items: center;
+    }
+    .hint-pill {
+      padding: 4px 8px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); color: #475569; font-size: 11px; font-weight: 800;
+      cursor: pointer; font-family: inherit;
+    }
+    .hint-pill.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .hint-pill.rice-on { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .photo-items-box {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+      padding: 9px 11px; margin-bottom: 10px; font-size: 11.5px; color: #0f172a;
+    }
+    .photo-items-title {
+      font-size: 11.5px; font-weight: 900; color: var(--blue); margin-bottom: 5px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .photo-item-line {
+      display: flex; justify-content: space-between; gap: 8px; padding: 3px 0;
+      border-bottom: 1px dashed #e2e8f0; font-weight: 700;
+    }
+    .photo-item-line:last-child { border-bottom: none; }
+    .personal-rice-row {
+      margin-top: 8px; padding-top: 8px; border-top: 1px dashed #bfdbfe;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    }
+    .photo-lock-badge {
+      padding: 7px 10px; border-radius: 10px; background: #eff6ff;
+      border: 1px solid #bfdbfe; font-size: 11px; font-weight: 800; color: #1e40af;
+      margin-top: 6px;
+    }
     details summary::-webkit-details-marker { display: none; }
   </style>
 </head>
@@ -1089,7 +1132,7 @@
     <div class="brand">
       <div class="brand-icon">W</div>
       <div>
-        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v11.0</span></div>
+        <div class="brand-title">욱스헬스라이프 <span style="font-size:11px;color:#34d399;font-weight:800;">v11.2</span></div>
         <span class="brand-sub">완전자동 오토파일럿 · 상황판정 · 유기적 목표 OS</span>
       </div>
     </div>
@@ -1233,12 +1276,24 @@
         <button class="btn btn-accent" onclick="triggerFoodPhoto()">📷 사진 올리면 자동기록</button>
         <button class="btn btn-primary" onclick="openMealModal()">✏️ 메뉴명만 치면 자동계산</button>
       </div>
-      <div class="oneshot-bar">
-        <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-          <input type="checkbox" id="chkOneShotPhoto" onchange="toggleOneShotPhoto(this.checked)" style="width:16px;height:16px;accent-color:var(--accent);" />
-          <span>⚡ 사진 분석 즉시 자동저장 (확인창 생략)</span>
-        </label>
-        <span id="liveMealCtxBadge" class="tag tag-blue">🍽️ 일반 식사</span>
+      <div class="photo-hint-card">
+        <div class="photo-hint-top">
+          <label style="display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="chkOneShotPhoto" onchange="toggleOneShotPhoto(this.checked)" style="width:15px;height:15px;accent-color:var(--accent);" />
+            <span>⚡ 사진 분석 즉시 자동저장</span>
+          </label>
+          <span id="liveMealCtxBadge" class="tag tag-blue">🍽️ 일반 식사</span>
+        </div>
+        <div class="photo-hint-pills" id="photoHintBar">
+          <span style="font-size:10.5px;font-weight:800;color:var(--text-muted);">사진 인원:</span>
+          <button type="button" class="hint-pill active" data-p="0" onclick="setPhotoHintPeople(0)">AI자동</button>
+          <button type="button" class="hint-pill" data-p="1" onclick="setPhotoHintPeople(1)">혼밥</button>
+          <button type="button" class="hint-pill" data-p="2" onclick="setPhotoHintPeople(2)">2명</button>
+          <button type="button" class="hint-pill" data-p="3" onclick="setPhotoHintPeople(3)">3명</button>
+          <button type="button" class="hint-pill" data-p="4" onclick="setPhotoHintPeople(4)">4명</button>
+          <button type="button" class="hint-pill" data-p="5" onclick="setPhotoHintPeople(5)">5명</button>
+          <button type="button" id="photoHintRiceBtn" class="hint-pill rice-on" onclick="cyclePhotoHintRice()">🍚 밥:자동</button>
+        </div>
       </div>
       <input type="file" id="foodPhotoInput" accept="image/*" style="display:none" onchange="handleFoodPhoto(event)" />
 
@@ -1970,19 +2025,25 @@
           </div>
           <div id="mRecentQuickChips" class="recent-chip-strip"></div>
         </div>
-        <div class="portion-strip" id="mPortionStrip">
-          <span class="portion-lbl">양 배율:</span>
-          <button type="button" class="portion-pill" data-mult="0.5" onclick="applyPortionMultiplier(0.5)">0.5배(반)</button>
-          <button type="button" class="portion-pill active" data-mult="1" onclick="applyPortionMultiplier(1)">1인분</button>
-          <button type="button" class="portion-pill" data-mult="1.5" onclick="applyPortionMultiplier(1.5)">1.5배</button>
-          <button type="button" class="portion-pill" data-mult="2" onclick="applyPortionMultiplier(2)">2배</button>
+        <div id="mPhotoItemsBox" class="photo-items-box" style="display:none;margin-top:8px;"></div>
+        <div id="mPhotoLockBadge" class="photo-lock-badge" style="display:none;">
+          📸 사진 전체 상차림 기준입니다 — 아래 <strong>[함께 먹은 인원]</strong>과 <strong>[내 공깃밥]</strong>만 선택하세요. (수량 중복 곱셈 자동 잠금)
         </div>
-        <div class="modal-qty-row">
-          <span style="font-size:12px;font-weight:800;color:#334155;">🔢 섭취 수량 (동일 메뉴 여러 개)</span>
-          <div class="qty-stepper">
-            <button type="button" class="qty-btn" onclick="stepModalMealQty(-1)">−</button>
-            <span id="mQtyDisplay" class="qty-val">1개</span>
-            <button type="button" class="qty-btn plus" onclick="stepModalMealQty(1)">+</button>
+        <div id="mUnitScaleControls">
+          <div class="portion-strip" id="mPortionStrip">
+            <span class="portion-lbl">1개 기준 배율:</span>
+            <button type="button" class="portion-pill" data-mult="0.5" onclick="applyPortionMultiplier(0.5)">0.5배(반)</button>
+            <button type="button" class="portion-pill active" data-mult="1" onclick="applyPortionMultiplier(1)">1배(기본)</button>
+            <button type="button" class="portion-pill" data-mult="1.5" onclick="applyPortionMultiplier(1.5)">1.5배</button>
+            <button type="button" class="portion-pill" data-mult="2" onclick="applyPortionMultiplier(2)">2배</button>
+          </div>
+          <div class="modal-qty-row">
+            <span style="font-size:12px;font-weight:800;color:#334155;">🔢 주문/섭취 수량 (1인분 단품 여러 개)</span>
+            <div class="qty-stepper">
+              <button type="button" class="qty-btn" onclick="stepModalMealQty(-1)">−</button>
+              <span id="mQtyDisplay" class="qty-val">1개</span>
+              <button type="button" class="qty-btn plus" onclick="stepModalMealQty(1)">+</button>
+            </div>
           </div>
         </div>
       </div>
@@ -2032,6 +2093,14 @@
             <button type="button" class="pill-btn" data-ratio="0.7" style="padding:4px 8px;font-size:11px;" onclick="setMealShareRatio(0.7)">적게(70%)</button>
             <button type="button" class="pill-btn active" data-ratio="1" style="padding:4px 8px;font-size:11px;" onclick="setMealShareRatio(1)">보통</button>
             <button type="button" class="pill-btn" data-ratio="1.3" style="padding:4px 8px;font-size:11px;" onclick="setMealShareRatio(1.3)">많이(130%)</button>
+          </div>
+        </div>
+        <div class="personal-rice-row" id="mPersonalRiceRow">
+          <span style="font-size:11.5px;font-weight:900;color:#1e40af;">🍚 내 개인 공깃밥 (내 몫에만 합산):</span>
+          <div style="display:flex;gap:4px;" id="mPersonalRiceBtns">
+            <button type="button" class="pill-btn active" data-rice="none" style="padding:4px 8px;font-size:11px;" onclick="setMealPersonalRice('none')">안먹음/포함됨</button>
+            <button type="button" class="pill-btn" data-rice="half" style="padding:4px 8px;font-size:11px;" onclick="setMealPersonalRice('half')">반공기 +155</button>
+            <button type="button" class="pill-btn" data-rice="full" style="padding:4px 8px;font-size:11px;" onclick="setMealPersonalRice('full')">한공기 +310</button>
           </div>
         </div>
         <div id="mSharePreviewBar" class="share-preview-bar" style="display:none;"></div>
@@ -2811,6 +2880,15 @@
     let mealRawSingleTotals = null;
     let mealAutoContextLabel = '';
     let mealAutoRiceIncluded = false;
+    let mealPersonalRice = 'none'; // 'none' | 'half' | 'full' — added ONLY to my share after 1/N division!
+    let mealPhotoItems = [];
+    let photoHintPeople = 0; // 0 = AI auto, 1..5 = user pre-hint
+    let photoHintRice = 'auto'; // 'auto' | 'none' | 'half' | 'full'
+    const PERSONAL_RICE_MACROS = {
+      none: { kcal: 0, carb: 0, prot: 0, fat: 0, label: '' },
+      half: { kcal: 155, carb: 34, prot: 2.8, fat: 0.3, label: '밥 반공기' },
+      full: { kcal: 310, carb: 68, prot: 5.5, fat: 0.6, label: '밥 한공기' }
+    };
     let auditPeriodDays = 7;
     let lastAiAuditRecommendation = null;
     // v8 Calendar, Exercise Progress & Recent Menus State
@@ -4158,11 +4236,14 @@
             </div>
             <div class="item-right">
               <div class="item-val">${Math.round(m.kcal)} kcal</div>
-              <div class="qty-stepper" style="margin:2px 0;">
-                <button type="button" class="qty-btn" title="수량 감소" onclick="adjustMealQty('${m.id}', -1)">−</button>
-                <span class="qty-val">${q}개</span>
-                <button type="button" class="qty-btn plus" title="수량 추가" onclick="adjustMealQty('${m.id}', 1)">+</button>
-              </div>
+              ${(m.sourceType === 'photo' || m.sourceType === 'photo_auto' || Number(m.shareCount) > 1)
+                ? `<div style="font-size:10.5px;font-weight:800;color:var(--blue);margin:2px 0;">${Number(m.shareCount) > 1 ? `👥 ${m.shareCount}명 중 1인분` : '📸 사진 분석'}${m.personalRice === 'half' ? ' +반공기' : (m.personalRice === 'full' ? ' +한공기' : '')}</div>`
+                : `<div class="qty-stepper" style="margin:2px 0;">
+                    <button type="button" class="qty-btn" title="수량 감소" onclick="adjustMealQty('${m.id}', -1)">−</button>
+                    <span class="qty-val">${q}개</span>
+                    <button type="button" class="qty-btn plus" title="수량 추가" onclick="adjustMealQty('${m.id}', 1)">+</button>
+                  </div>`
+              }
               <div>
                 <button class="icon-btn" onclick="openMealModal('${m.id}')">수정</button>
                 <button class="icon-btn" style="color:var(--rose);" onclick="deleteMeal('${m.id}')">삭제</button>
@@ -4212,6 +4293,8 @@
       mealRawSingleTotals = null;
       mealAutoContextLabel = '';
       mealAutoRiceIncluded = false;
+      mealPersonalRice = 'none';
+      mealPhotoItems = [];
       mealBaseTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
       mealUnitTotals = { kcal: 0, carb: 0, prot: 0, fat: 0 };
       hideFoodSuggestBox();
@@ -4232,17 +4315,31 @@
         document.getElementById('mNote').value = m.note || '';
         mealShareCount = Number(m.shareCount) || 1;
         mealShareRatio = Number(m.shareRatio) || 1;
-        mealQty = Math.max(1, Number(m.qty) || 1);
-        mealSourceType = m.sourceType || (String(m.note || '').includes('표준DB') ? 'standard' : (String(m.note || '').includes('[AI:') ? 'photo' : 'manual'));
+        mealSourceType = m.sourceType || (String(m.note || '').includes('표준DB') ? 'standard' : ((m.thumb || String(m.note || '').includes('[AI:')) ? 'photo' : 'manual'));
+        const isPhotoSrc = isPhotoMealSource(mealSourceType);
+        mealQty = isPhotoSrc ? 1 : Math.max(1, Number(m.qty) || 1);
+        mealPersonalRice = m.personalRice || (m.autoRiceIncluded ? 'half' : 'none');
+        mealAutoRiceIncluded = mealPersonalRice !== 'none';
+        mealPhotoItems = Array.isArray(m.photoItems) ? m.photoItems : [];
         mealAllowAlcoholShare = isAlcoholFoodName(m.name) && mealShareCount > 1;
         updateModalQtyUI(mealQty);
+        const riceM = PERSONAL_RICE_MACROS[mealPersonalRice] || PERSONAL_RICE_MACROS.none;
         const effFactor = mealShareRatio / Math.max(0.5, mealShareCount);
-        mealBaseTotals = {
-          kcal: Math.round((Number(m.kcal) || 0) / effFactor),
-          carb: Math.round(((Number(m.carb) || 0) / effFactor) * 10) / 10,
-          prot: Math.round(((Number(m.prot) || 0) / effFactor) * 10) / 10,
-          fat:  Math.round(((Number(m.fat) || 0) / effFactor) * 10) / 10
-        };
+        if (m.baseTotals && Number(m.baseTotals.kcal) > 0 && isPhotoSrc) {
+          mealBaseTotals = {
+            kcal: Math.round(Number(m.baseTotals.kcal) || 0),
+            carb: Math.round((Number(m.baseTotals.carb) || 0) * 10) / 10,
+            prot: Math.round((Number(m.baseTotals.prot) || 0) * 10) / 10,
+            fat:  Math.round((Number(m.baseTotals.fat) || 0) * 10) / 10
+          };
+        } else {
+          mealBaseTotals = {
+            kcal: Math.max(0, Math.round(((Number(m.kcal) || 0) - riceM.kcal) / effFactor)),
+            carb: Math.max(0, Math.round((((Number(m.carb) || 0) - riceM.carb) / effFactor) * 10) / 10),
+            prot: Math.max(0, Math.round((((Number(m.prot) || 0) - riceM.prot) / effFactor) * 10) / 10),
+            fat:  Math.max(0, Math.round((((Number(m.fat) || 0) - riceM.fat) / effFactor) * 10) / 10)
+          };
+        }
         mealUnitTotals = {
           kcal: Math.round(mealBaseTotals.kcal / mealQty),
           carb: Math.round((mealBaseTotals.carb / mealQty) * 10) / 10,
@@ -4251,7 +4348,7 @@
         };
         if (m.thumb) { tempThumbDataUrl = m.thumb; preview.src = m.thumb; preview.style.display = 'block'; }
       } else if (prefill) {
-        document.getElementById('mealModalTitle').textContent = 'AI 분석 결과 확인 (인원 선택 가능)';
+        document.getElementById('mealModalTitle').textContent = '📸 사진 분석 확인 (인원·밥만 선택)';
         document.getElementById('mType').value = prefill.mealType || guessMealType();
         document.getElementById('mName').value = prefill.name || '';
         const bK = Math.round(Number(prefill.kcal) || 0);
@@ -4260,7 +4357,10 @@
         const bF = Math.round((Number(prefill.fat) || 0) * 10) / 10;
         mealBaseTotals = { kcal: bK, carb: bC, prot: bP, fat: bF };
         mealUnitTotals = { ...mealBaseTotals };
-        mealSourceType = prefill.sourceType || 'photo';
+        mealSourceType = prefill.sourceType || 'photo_auto';
+        mealPersonalRice = prefill.personalRice || 'none';
+        mealAutoRiceIncluded = mealPersonalRice !== 'none';
+        mealPhotoItems = Array.isArray(prefill.photoItems) ? prefill.photoItems : [];
         mealShareCount = isAlcoholFoodName(prefill.name) ? 1 : (Number(prefill.estimatedPeople) > 1 ? Number(prefill.estimatedPeople) : 1);
         mealShareRatio = 1;
         document.getElementById('mNote').value = prefill.note || '';
@@ -4613,9 +4713,9 @@
           mealShareCount = estimatedPeople;
           mealAutoContextLabel = `👥 ${estimatedPeople}인 음식 자동 분할`;
         } else if (state.goals.autoAddHalfRice !== false && !ctx.isDrinkingSession && !ctx.hasCarbInMeal && shouldAutoIncludeHalfRice(finalName, bC)) {
-          bK += 155; bC = Math.round((bC + 34) * 10) / 10; bP = Math.round((bP + 2.8) * 10) / 10; bF = Math.round((bF + 0.3) * 10) / 10;
+          mealPersonalRice = 'half';
           mealAutoRiceIncluded = true;
-          mealAutoContextLabel = '🍚 찌개·국밥 단독 감지 → 밥 반공기(+155kcal) 자동 합산';
+          mealAutoContextLabel = '🍚 찌개·국밥 단독 감지 → 내 밥 반공기(+155kcal) 자동 합산';
           finalNote = `${finalNote} [밥 반공기 자동포함]`.trim();
         }
       } else {
@@ -4805,7 +4905,7 @@
       const prevN = mealShareCount;
       mealShareCount = nextN;
 
-      if (state.goals.autopilot !== false && nextN > 1 && !isAlcoholFoodName(curName)) {
+      if (state.goals.autopilot !== false && nextN > 1 && !isAlcoholFoodName(curName) && !isPhotoMealSource(mealSourceType) && mealQty === 1) {
         if (mealAutoScaledMult === 1 && isSingleServingBaseRisk() && isShareableTableDish(curName)) {
           if (!mealRawSingleTotals) mealRawSingleTotals = { ...mealBaseTotals };
           const mult = nextN >= 4 ? 2.5 : 2.0;
@@ -4880,11 +4980,12 @@
 
     function applyMealShareToInputs() {
       const factor = mealShareRatio / Math.max(0.5, mealShareCount);
-      if (mealBaseTotals.kcal || mealBaseTotals.carb || mealBaseTotals.prot || mealBaseTotals.fat) {
-        document.getElementById('mKcal').value = Math.round(mealBaseTotals.kcal * factor);
-        document.getElementById('mCarb').value = Math.round(mealBaseTotals.carb * factor * 10) / 10;
-        document.getElementById('mProt').value = Math.round(mealBaseTotals.prot * factor * 10) / 10;
-        document.getElementById('mFat').value  = Math.round(mealBaseTotals.fat * factor * 10) / 10;
+      const riceM = PERSONAL_RICE_MACROS[mealPersonalRice] || PERSONAL_RICE_MACROS.none;
+      if (mealBaseTotals.kcal || mealBaseTotals.carb || mealBaseTotals.prot || mealBaseTotals.fat || riceM.kcal) {
+        document.getElementById('mKcal').value = Math.round(mealBaseTotals.kcal * factor) + riceM.kcal;
+        document.getElementById('mCarb').value = Math.round((mealBaseTotals.carb * factor + riceM.carb) * 10) / 10;
+        document.getElementById('mProt').value = Math.round((mealBaseTotals.prot * factor + riceM.prot) * 10) / 10;
+        document.getElementById('mFat').value  = Math.round((mealBaseTotals.fat * factor + riceM.fat) * 10) / 10;
       }
     }
 
@@ -4910,13 +5011,34 @@
         btn.classList.toggle('disabled-alc', isAlc && !mealAllowAlcoholShare && isMulti);
       });
 
+      // Toggle photo-table lock vs manual-unit controls
+      const isPhotoSrc = isPhotoMealSource(mealSourceType);
+      const unitCtrl = document.getElementById('mUnitScaleControls');
+      const lockBadge = document.getElementById('mPhotoLockBadge');
+      if (unitCtrl) unitCtrl.style.display = isPhotoSrc ? 'none' : 'block';
+      if (lockBadge) lockBadge.style.display = isPhotoSrc ? 'block' : 'none';
+      renderPhotoItemsBox();
+
+      // Update Personal Rice pills
+      document.querySelectorAll('#mPersonalRiceBtns .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.rice === mealPersonalRice);
+      });
+
       const bar = document.getElementById('mSharePreviewBar');
       const hasBase = mealBaseTotals.kcal > 0 || mealBaseTotals.carb > 0 || mealBaseTotals.prot > 0 || mealBaseTotals.fat > 0;
-      if (hasBase && (mealShareCount !== 1 || mealShareRatio !== 1)) {
+      const riceM = PERSONAL_RICE_MACROS[mealPersonalRice] || PERSONAL_RICE_MACROS.none;
+      if (hasBase && (mealShareCount !== 1 || mealShareRatio !== 1 || riceM.kcal > 0 || (!isPhotoSrc && mealQty > 1))) {
         const factor = mealShareRatio / Math.max(0.5, mealShareCount);
-        const myK = Math.round(mealBaseTotals.kcal * factor);
+        const dishShareK = Math.round(mealBaseTotals.kcal * factor);
+        const finalMyK = dishShareK + riceM.kcal;
+        const leftPart = isPhotoSrc
+          ? `상차림 전체 <strong>${mealBaseTotals.kcal}kcal</strong>`
+          : (mealQty > 1 ? `1개 ${mealUnitTotals.kcal} × ${mealQty}개 = <strong>${mealBaseTotals.kcal}kcal</strong>` : `음식 전체 <strong>${mealBaseTotals.kcal}kcal</strong>`);
+        const divPart = mealShareCount !== 1 ? ` ÷ ${mealShareCount}명` : '';
+        const ratioPart = mealShareRatio !== 1 ? ` × ${Math.round(mealShareRatio * 100)}%` : '';
+        const ricePart = riceM.kcal > 0 ? ` + <strong>${riceM.label} ${riceM.kcal}kcal</strong>` : '';
         bar.style.display = 'block';
-        bar.innerHTML = `전체 음식: <strong>${mealBaseTotals.kcal}kcal</strong> (탄${mealBaseTotals.carb}·단${mealBaseTotals.prot}·지${mealBaseTotals.fat}) → <strong style="color:var(--blue);">내 몫 ${myK}kcal</strong> 자동 계산됨`;
+        bar.innerHTML = `${leftPart}${divPart}${ratioPart} = ${dishShareK}kcal${ricePart} → <strong style="color:var(--blue);">최종 내 몫 ${finalMyK}kcal</strong>`;
       } else {
         bar.style.display = 'none';
       }
@@ -4953,18 +5075,20 @@
       const p = parseFloat(document.getElementById('mProt').value) || 0;
       const f = parseFloat(document.getElementById('mFat').value) || 0;
       const k = parseFloat(document.getElementById('mKcal').value) || Math.round(c * 4 + p * 4 + f * 9);
+      const riceM = PERSONAL_RICE_MACROS[mealPersonalRice] || PERSONAL_RICE_MACROS.none;
       const factor = mealShareRatio / Math.max(0.5, mealShareCount);
       mealBaseTotals = {
-        kcal: Math.round(k / factor),
-        carb: Math.round((c / factor) * 10) / 10,
-        prot: Math.round((p / factor) * 10) / 10,
-        fat:  Math.round((f / factor) * 10) / 10
+        kcal: Math.max(0, Math.round((k - riceM.kcal) / factor)),
+        carb: Math.max(0, Math.round(((c - riceM.carb) / factor) * 10) / 10),
+        prot: Math.max(0, Math.round(((p - riceM.prot) / factor) * 10) / 10),
+        fat:  Math.max(0, Math.round(((f - riceM.fat) / factor) * 10) / 10)
       };
+      const divQ = isPhotoMealSource(mealSourceType) ? 1 : Math.max(1, mealQty);
       mealUnitTotals = {
-        kcal: Math.round(mealBaseTotals.kcal / Math.max(1, mealQty)),
-        carb: Math.round((mealBaseTotals.carb / Math.max(1, mealQty)) * 10) / 10,
-        prot: Math.round((mealBaseTotals.prot / Math.max(1, mealQty)) * 10) / 10,
-        fat:  Math.round((mealBaseTotals.fat / Math.max(1, mealQty)) * 10) / 10
+        kcal: Math.round(mealBaseTotals.kcal / divQ),
+        carb: Math.round((mealBaseTotals.carb / divQ) * 10) / 10,
+        prot: Math.round((mealBaseTotals.prot / divQ) * 10) / 10,
+        fat:  Math.round((mealBaseTotals.fat / divQ) * 10) / 10
       };
       updatePortionPillsUI(1);
       renderMealShareUI();
@@ -4972,9 +5096,10 @@
 
     function onManualKcalEdit() {
       const k = parseFloat(document.getElementById('mKcal').value) || 0;
+      const riceM = PERSONAL_RICE_MACROS[mealPersonalRice] || PERSONAL_RICE_MACROS.none;
       const factor = mealShareRatio / Math.max(0.5, mealShareCount);
-      mealBaseTotals.kcal = Math.round(k / factor);
-      mealUnitTotals.kcal = mealBaseTotals.kcal;
+      mealBaseTotals.kcal = Math.max(0, Math.round((k - riceM.kcal) / factor));
+      mealUnitTotals.kcal = isPhotoMealSource(mealSourceType) ? mealBaseTotals.kcal : Math.round(mealBaseTotals.kcal / Math.max(1, mealQty));
       renderMealShareUI();
     }
 
@@ -5032,7 +5157,7 @@
       const finalCarb = Math.round(carb * 10) / 10;
       const finalProt = Math.round(prot * 10) / 10;
       const finalFat  = Math.round(fat * 10) / 10;
-      const safeQty = Math.max(1, Number(mealQty) || 1);
+      const safeQty = isPhotoMealSource(mealSourceType) ? 1 : Math.max(1, Number(mealQty) || 1);
       const record = {
         id: editId || ('m_' + Date.now()),
         mealType: document.getElementById('mType').value, name,
@@ -5049,7 +5174,9 @@
         baseTotals: { ...mealBaseTotals },
         sourceType: mealSourceType,
         shareRiskDismissed: mealShareGuardDismissed,
-        autoRiceIncluded: mealAutoRiceIncluded,
+        personalRice: mealPersonalRice,
+        autoRiceIncluded: mealPersonalRice !== 'none',
+        photoItems: Array.isArray(mealPhotoItems) ? mealPhotoItems : [],
         note, thumb: tempThumbDataUrl || ''
       };
 
@@ -5121,11 +5248,14 @@
       }
     }
 
-    async function callGeminiRobust({ prompt, imageBase64 = null, mimeType = 'image/jpeg', expectJson = false, onStatus = null, timeoutMs = 24000 }) {
+    async function callGeminiRobust({ prompt, imageBase64 = null, mimeType = 'image/jpeg', expectJson = false, onStatus = null, timeoutMs = 24000, preferVisionModel = false }) {
       const apiKey = (state.api.key || '').trim();
       if (!apiKey) { switchTab('settings'); throw new Error('⚙️ 설정에서 Google AI Studio API 키를 먼저 입력해 주세요.'); }
       userAborted = false;
-      const models = getCandidateModels();
+      let models = getCandidateModels();
+      if (preferVisionModel && imageBase64 && state.api.autoFallback !== false) {
+        models = [...new Set(['gemini-3.6-flash', ...models])];
+      }
       let lastError = null;
 
       for (let i = 0; i < models.length; i++) {
@@ -5288,97 +5418,107 @@
       if (!file) return;
       const mealTypeGuess = guessMealType();
       const ctx = inferMealContext(currentDate, mealTypeGuess);
-      setLoading(true, '상황 · 인분 · 단탄지 완전 자동 판정 중...', '사진과 오늘 식사 맥락을 종합 분석 중입니다...');
+      setLoading(true, '사진 항목별 정밀 분해 분석 중...', '그릇별 중량·탄단지와 공유 인원을 계산 중입니다...');
       try {
-        const { base64, mimeType, thumbUrl } = await compressImage(file, 900, 0.74);
+        const { base64, mimeType, thumbUrl } = await compressImage(file, 1024, 0.78);
         const extraFoodRule = (state.customPrompts?.foodPhotoExtra || DEFAULT_CUSTOM_PROMPTS.foodPhotoExtra || '').trim();
-        const prompt = `당신은 한국 식단·외식·회식 상황을 스스로 판별해 "사용자가 별도로 수정하지 않아도 되게" 1인 실제 섭취량을 정확히 계산하는 AI 영양사입니다.
-[현재 앱 식사 컨텍스트]
-- 시간대/끼니: ${mealTypeGuess} (현재 ${new Date().getHours()}시)
-- 오늘 같은 끼니 기입력 메뉴: ${ctx.sameMealNames.join(', ') || '없음'}
-- 술자리/회식 감지 여부: ${ctx.isDrinkingSession ? '예 (술자리/회식 진행 중)' : '아니오'}
-- 직전 기록 추정 인원: ${ctx.recentGroupSize > 1 ? ctx.recentGroupSize + '명' : '혼밥 또는 미정'}
-- 사용자의 평소 식사 습관: 평일 일반 식사 시 밥 반공기(105g, 155kcal) 섭취
+        const hintPeopleTxt = photoHintPeople > 0
+          ? `${photoHintPeople}명이 함께 먹는 상차림(사용자 사전 지정)`
+          : (ctx.recentGroupSize > 1 ? `이전 기록상 ${ctx.recentGroupSize}명 동석 가능성 높음(사진 보고 최종 확인)` : '사진 속 그릇 크기·앞접시·수저 개수로 판정');
 
-[자동 판정 규칙 — 반드시 엄수]
-1. 사진 속 그릇 크기, 수저/젓가락/앞접시 개수, 술잔·술병·주점 조명, 1인 트레이 vs 공용 냄비/대접을 보고 diningContext를 스스로 판정하세요:
-   - "solo_meal": 1인 식사/도시락/간식
-   - "shared_meal": 2인 이상 함께 먹는 정식·세트·전골·고기·피자
-   - "bar_snack": 술자리 공용 안주(회 모둠, 감바스, 탕, 튀김, 두부김치 등)
-   - "drink": 술/음료 (무조건 개인 섭취 기준 estimatedPeople=1)
-2. totalKcal/totalCarb/totalProt/totalFat은 사진에 보이는 "음식 전체 총량"으로 계산하되, 반드시 (1인 현실 최소 중량 × dishServings)로 교차검증해 과소계산을 막으세요.
-   (예: 초밥+우동+튀김 2인 세트라면 1인 700kcal × 2 = 1400kcal, 술집 4~5인 안주 대접이면 2.5~3인분 총량으로 산출)
-3. estimatedPeople: 사진 단서와 [현재 앱 식사 컨텍스트]의 인원(${ctx.recentGroupSize}명)을 종합해 함께 먹는 현실 인원수를 결정하세요.
-4. riceIncluded: 사진에 밥/면/빵 등 주식 탄수화물이 이미 있으면 true.
-   needsSideRice: 술자리가 아닌 일반 한식 찌개·국밥·구이 단독 사진이라 공깃밥 반공기를 함께 먹었을 가능성이 높으면 true, 아니면 false.
-5. ${extraFoodRule ? extraFoodRule : '조리유, 소스, 튀김 기름과 고나트륨 여부를 현실적으로 반영하세요.'}
+        const prompt = `당신은 한국 식약처 영양성분 기준을 정확히 따르는 사진 영양 분석 전문가입니다.
+[규칙 — 모순 없이 엄수]
+1. **오직 사진에 실제로 보이는 음식 전체(상차림 전체)**만 그릇/접시/냄비별로 분해하여 items 배열에 적으세요. 절대로 1인분으로 미리 나누지 마세요! (1/N 분할은 앱 코드가 수행합니다.)
+2. 각 item은 현실적인 한국 식당 중량과 영양성분(조리유·고기 지방·국물 포함)으로 산출하세요.
+   - 참고 기준: 돼지고기 김치찌개 1인분(고기·두부 포함) ≈ 240~280kcal(4인 냄비 ≈ 960~1120kcal), 대형 계란말이 1접시(계란 4~5알+식용유) ≈ 400~480kcal, 밑반찬 3~4종 소량 합계 ≈ 60~100kcal.
+3. 사진에 공깃밥·볶음밥·면·빵 등 주식 탄수화물이 직접 찍혀 있으면 items에 포함하고 riceVisibleInPhoto를 true로, 안 찍혀 있으면 items에 밥을 넣지 말고 riceVisibleInPhoto를 false로 하세요.
+4. diningContext 판정: "solo_meal"(1인분), "shared_meal"(2인+ 식사/한상), "bar_snack"(술자리 안주), "drink"(주류/음료, estimatedPeople=1).
+5. estimatedPeople: [인원 힌트: ${hintPeopleTxt}]와 사진 단서를 종합해 함께 먹는 인원수를 정수로 적으세요.
+6. needsSideRice: 술자리가 아닌 일반 한식 찌개·국밥·반찬 한상인데 사진에 밥이 안 찍혀 있으면 true, 그 외(단품 간식·볶음밥·면·회·술안주·이미 밥 보임)는 false.
+${extraFoodRule ? `7. [추가 규칙] ${extraFoodRule}` : ''}
+[현재 앱 맥락] 끼니: ${mealTypeGuess}, 기입력 메뉴: ${ctx.sameMealNames.join(', ') || '없음'}, 술자리 여부: ${ctx.isDrinkingSession ? '예' : '아니오'}
 
 반드시 아래 순수 JSON 객체만 출력하세요:
 {
-  "name": "음식명",
+  "name": "대표 상차림/메뉴명",
   "diningContext": "solo_meal|shared_meal|bar_snack|drink",
-  "contextSummary": "예: 술자리 안주 대접(2.5인분) · 4명 공유 추정",
-  "dishServings": 숫자,
-  "estimatedPeople": 숫자,
-  "riceIncluded": true 또는 false,
+  "estimatedPeople": 정수,
+  "riceVisibleInPhoto": true 또는 false,
   "needsSideRice": true 또는 false,
-  "totalKcal": 숫자,
-  "totalCarb": 숫자,
-  "totalProt": 숫자,
-  "totalFat": 숫자,
-  "note": "예상 중량 및 판단 근거 1줄"
+  "items": [
+    {"name": "개별 음식명(예: 돼지고기 김치찌개 냄비)", "weightG": 숫자, "kcal": 숫자, "carb": 숫자, "prot": 숫자, "fat": 숫자}
+  ],
+  "note": "사진 전체 상차림 기준 판단 근거 1줄"
 }`;
         const { data: res, model } = await callGeminiRobust({
-          prompt, imageBase64: base64, mimeType, expectJson: true,
-          onStatus: msg => setLoading(true, '상황 · 인분 자동 판정 중...', msg)
+          prompt, imageBase64: base64, mimeType, expectJson: true, preferVisionModel: true,
+          onStatus: msg => setLoading(true, '사진 항목별 정밀 분석 중...', msg)
         });
         setLoading(false);
 
         const dCtx = res.diningContext || (ctx.isDrinkingSession ? 'bar_snack' : 'solo_meal');
         const isAlc = dCtx === 'drink' || isAlcoholFoodName(res.name);
-        let estP = isAlc ? 1 : Math.max(1, Math.min(10, Math.round(Number(res.estimatedPeople) || 1)));
-        if (!isAlc && (dCtx === 'bar_snack' || dCtx === 'shared_meal') && estP === 1 && ctx.recentGroupSize > 1) {
-          estP = ctx.recentGroupSize;
-        }
 
-        let totK = Math.round(Number(res.totalKcal ?? res.kcal) || 0);
-        let totC = Math.round((Number(res.totalCarb ?? res.carb) || 0) * 10) / 10;
-        let totP = Math.round((Number(res.totalProt ?? res.prot) || 0) * 10) / 10;
-        let totF = Math.round((Number(res.totalFat  ?? res.fat)  || 0) * 10) / 10;
-
-        if (!isAlc && estP >= 2) {
-          const minTotalFloor = dCtx === 'bar_snack' ? estP * 140 : estP * 380;
-          if (totK > 0 && totK < minTotalFloor && totK < 900) {
-            const boost = Math.min(2.5, Math.round((minTotalFloor / totK) * 10) / 10);
-            totK = Math.round(totK * boost);
-            totC = Math.round(totC * boost * 10) / 10;
-            totP = Math.round(totP * boost * 10) / 10;
-            totF = Math.round(totF * boost * 10) / 10;
+        // Determine people count cleanly: user pre-hint > AI estimate > session group fallback
+        let estP = 1;
+        if (!isAlc) {
+          if (photoHintPeople > 0) estP = photoHintPeople;
+          else estP = Math.max(1, Math.min(10, Math.round(Number(res.estimatedPeople) || 1)));
+          if (photoHintPeople === 0 && (dCtx === 'bar_snack' || dCtx === 'shared_meal') && estP === 1 && ctx.recentGroupSize > 1) {
+            estP = ctx.recentGroupSize;
           }
         }
 
-        let myK = Math.round(totK / estP);
-        let myC = Math.round((totC / estP) * 10) / 10;
-        let myP = Math.round((totP / estP) * 10) / 10;
-        let myF = Math.round((totF / estP) * 10) / 10;
+        // Sum itemized dishes accurately in code (no AI mental-math mismatch, no fake ×2.5 boost!)
+        const rawItems = Array.isArray(res.items) ? res.items.filter(it => it && (Number(it.kcal) > 0 || Number(it.carb) > 0 || Number(it.prot) > 0)) : [];
+        const photoItems = rawItems.map(it => ({
+          name: String(it.name || '음식').trim(),
+          weightG: Math.round(Number(it.weightG) || 0),
+          kcal: Math.round(Number(it.kcal) || 0),
+          carb: Math.round((Number(it.carb) || 0) * 10) / 10,
+          prot: Math.round((Number(it.prot) || 0) * 10) / 10,
+          fat:  Math.round((Number(it.fat)  || 0) * 10) / 10
+        }));
 
-        let autoRiceAdded = false;
-        const needRice = !isAlc && !ctx.isDrinkingSession && !ctx.hasCarbInMeal &&
-          state.goals.autoAddHalfRice !== false &&
-          res.riceIncluded === false &&
-          (res.needsSideRice === true || shouldAutoIncludeHalfRice(res.name || '', myC));
-
-        if (needRice) {
-          myK += 155; myC = Math.round((myC + 34) * 10) / 10;
-          myP = Math.round((myP + 2.8) * 10) / 10; myF = Math.round((myF + 0.3) * 10) / 10;
-          totK += 155 * estP; totC = Math.round((totC + 34 * estP) * 10) / 10;
-          totP = Math.round((totP + 2.8 * estP) * 10) / 10; totF = Math.round((totF + 0.3 * estP) * 10) / 10;
-          autoRiceAdded = true;
+        let totK = 0, totC = 0, totP = 0, totF = 0;
+        if (photoItems.length) {
+          photoItems.forEach(it => { totK += it.kcal; totC += it.carb; totP += it.prot; totF += it.fat; });
+          totK = Math.round(totK);
+          totC = Math.round(totC * 10) / 10;
+          totP = Math.round(totP * 10) / 10;
+          totF = Math.round(totF * 10) / 10;
+        } else {
+          totK = Math.round(Number(res.totalKcal ?? res.kcal) || 0);
+          totC = Math.round((Number(res.totalCarb ?? res.carb) || 0) * 10) / 10;
+          totP = Math.round((Number(res.totalProt ?? res.prot) || 0) * 10) / 10;
+          totF = Math.round((Number(res.totalFat  ?? res.fat)  || 0) * 10) / 10;
         }
 
-        const ctxMap = { solo_meal: '1인 식사', shared_meal: `${estP}인 공유 식사`, bar_snack: `술자리 안주(${estP}명)`, drink: '음료/주류' };
-        const ctxTag = res.contextSummary || ctxMap[dCtx] || '자동 판정';
-        const fullNote = `[🤖 ${ctxTag}${autoRiceAdded ? ' · 밥 반공기 자동포함' : ''}] [AI:${model}] ${res.note || ''}`.trim();
+        // Determine personal side rice cleanly (NEVER divided by estP — added ONLY to my 1-person share!)
+        let personalRice = 'none';
+        const riceInPhoto = res.riceVisibleInPhoto === true || HAS_CARB_BASE_REGEX.test(res.name || '');
+        if (!isAlc && !riceInPhoto) {
+          if (photoHintRice === 'half' || photoHintRice === 'full') {
+            personalRice = photoHintRice;
+          } else if (photoHintRice === 'auto' && !ctx.isDrinkingSession && !ctx.hasCarbInMeal && state.goals.autoAddHalfRice !== false) {
+            if (res.needsSideRice === true || shouldAutoIncludeHalfRice(res.name || '', Math.round(totC / estP))) {
+              personalRice = 'half';
+            }
+          }
+        }
+        const riceM = PERSONAL_RICE_MACROS[personalRice] || PERSONAL_RICE_MACROS.none;
+
+        const dishShareK = Math.round(totK / estP);
+        const myK = dishShareK + riceM.kcal;
+        const myC = Math.round((totC / estP + riceM.carb) * 10) / 10;
+        const myP = Math.round((totP / estP + riceM.prot) * 10) / 10;
+        const myF = Math.round((totF / estP + riceM.fat) * 10) / 10;
+
+        const calcSummary = estP > 1
+          ? `상차림 ${totK}÷${estP}명=${dishShareK}${riceM.kcal ? `+${riceM.label}${riceM.kcal}` : ''}`
+          : `1인 ${dishShareK}${riceM.kcal ? `+${riceM.label}${riceM.kcal}` : ''}`;
+        const itemsBrief = photoItems.length ? photoItems.map(it => `${it.name}(${it.kcal})`).join('+') : '';
+        const fullNote = `[📸 ${calcSummary}] ${itemsBrief ? itemsBrief + ' · ' : ''}[AI:${model}] ${res.note || ''}`.trim();
 
         if (state.goals.autoSavePhoto !== false) {
           if (!state.mealsByDate[currentDate]) state.mealsByDate[currentDate] = [];
@@ -5394,7 +5534,9 @@
             baseTotals: { kcal: totK, carb: totC, prot: totP, fat: totF },
             sourceType: 'photo_auto',
             diningContext: dCtx,
-            autoRiceIncluded: autoRiceAdded,
+            personalRice,
+            autoRiceIncluded: personalRice !== 'none',
+            photoItems,
             shareRiskDismissed: true,
             note: fullNote,
             thumb: thumbUrl
@@ -5407,21 +5549,22 @@
           }
           persist();
           renderToday(); renderCoach();
-          showToast(`⚡ 자동기록 완료: ${rec.name} (${myK}kcal · ${ctxTag})`);
+          showToast(`⚡ 자동기록: ${rec.name} ${myK}kcal (${calcSummary})`);
         } else {
           openMealModal('', {
             name: res.name || '분석된 식단',
             kcal: totK, carb: totC, prot: totP, fat: totF,
             estimatedPeople: estP,
+            personalRice,
+            photoItems,
             sourceType: 'photo_auto',
             note: fullNote,
             thumb: thumbUrl
           });
-          mealAutoRiceIncluded = autoRiceAdded;
-          mealAutoContextLabel = `🤖 자동판정: ${ctxTag}${autoRiceAdded ? ' + 밥 반공기' : ''}`;
+          mealAutoContextLabel = `📸 ${calcSummary}`;
           mealShareGuardDismissed = true;
           renderMealShareUI();
-          showToast(`🤖 ${ctxTag} 자동 계산 완료! 확인 후 저장하세요.`);
+          showToast(`📸 항목별 분석 완료! (${myK}kcal · 확인 후 저장)`);
         }
       } catch (err) {
         setLoading(false);
@@ -7307,7 +7450,7 @@ ${summary}
     async function exportBackup() {
       const exportData = buildExportObject(false);
       const jsonStr = JSON.stringify(exportData, null, 2);
-      const fileName = `wooks_health_v11_backup_${getTodayStr()}.json`;
+      const fileName = `wooks_health_v11_2_backup_${getTodayStr()}.json`;
       const blob = new Blob([jsonStr], { type: 'application/json' });
 
       // Prefer native Share Sheet on iPhone PWA if file sharing is supported
@@ -9744,37 +9887,88 @@ ${summary}
       showToast('표준 1인분 원본으로 되돌렸습니다.');
     }
 
+    function isPhotoMealSource(srcType) {
+      return srcType === 'photo' || srcType === 'photo_auto';
+    }
+
+    function setPhotoHintPeople(n) {
+      photoHintPeople = Number(n) || 0;
+      document.querySelectorAll('#photoHintBar .hint-pill[data-p]').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.p) === photoHintPeople);
+      });
+      showToast(photoHintPeople === 0 ? '사진 인원: AI 자동 판정' : `사진 인원: ${photoHintPeople}명 기준 설정됨`);
+    }
+
+    function cyclePhotoHintRice() {
+      const order = ['auto', 'half', 'full', 'none'];
+      const labels = { auto: '🍚 밥:자동', half: '🍚 반공기', full: '🍚 한공기', none: '🍚 밥없음' };
+      const idx = order.indexOf(photoHintRice);
+      photoHintRice = order[(idx + 1) % order.length];
+      const btn = document.getElementById('photoHintRiceBtn');
+      if (btn) {
+        btn.textContent = labels[photoHintRice];
+        btn.classList.toggle('rice-on', photoHintRice !== 'none');
+      }
+      showToast(`사진 분석 개인 밥 설정: ${labels[photoHintRice]}`);
+    }
+
+    function setMealPersonalRice(kind) {
+      if (!PERSONAL_RICE_MACROS[kind]) return;
+      syncBaseFromInputsIfEmpty();
+      mealPersonalRice = kind;
+      mealAutoRiceIncluded = kind !== 'none';
+      applyMealShareToInputs();
+      renderMealShareUI();
+      flashMacroInputs();
+    }
+
+    function renderPhotoItemsBox() {
+      const box = document.getElementById('mPhotoItemsBox');
+      if (!box) return;
+      if (!Array.isArray(mealPhotoItems) || !mealPhotoItems.length) {
+        box.style.display = 'none';
+        return;
+      }
+      const sumK = mealPhotoItems.reduce((s, it) => s + (Number(it.kcal) || 0), 0);
+      box.style.display = 'block';
+      box.innerHTML = `
+        <div class="photo-items-title">
+          <span>📋 사진 항목별 판독 (상차림 전체)</span>
+          <span>합계 ${Math.round(sumK).toLocaleString()} kcal</span>
+        </div>
+        ${mealPhotoItems.map(it => `
+          <div class="photo-item-line">
+            <span>${escapeHtml(it.name)}${it.weightG ? ` (${it.weightG}g)` : ''}</span>
+            <span style="color:var(--blue);white-space:nowrap;">${it.kcal}kcal (탄${it.carb}·단${it.prot}·지${it.fat})</span>
+          </div>`).join('')}`;
+    }
+
     function revertAutoModalRice() {
-      if (!mealAutoRiceIncluded) return;
-      const f = mealShareRatio / Math.max(0.5, mealShareCount);
-      mealBaseTotals.kcal = Math.max(0, Math.round(mealBaseTotals.kcal - 155 / f));
-      mealBaseTotals.carb = Math.max(0, Math.round((mealBaseTotals.carb - 34 / f) * 10) / 10);
-      mealBaseTotals.prot = Math.max(0, Math.round((mealBaseTotals.prot - 2.8 / f) * 10) / 10);
-      mealBaseTotals.fat  = Math.max(0, Math.round((mealBaseTotals.fat - 0.3 / f) * 10) / 10);
-      mealUnitTotals = { ...mealBaseTotals };
-      mealAutoRiceIncluded = false;
+      setMealPersonalRice('none');
       mealAutoContextLabel = '';
       const noteEl = document.getElementById('mNote');
       if (noteEl) noteEl.value = noteEl.value.replace(/\s*\[밥 반공기 자동포함\]/g, '').trim();
-      applyMealShareToInputs();
       renderMealShareUI();
-      showToast('자동 포함된 밥 반공기를 제외했습니다.');
+      showToast('개인 공깃밥을 제외했습니다.');
     }
 
     function removeAutoRiceFromMeal(mealId, dateStr = currentDate) {
       const m = (state.mealsByDate[dateStr] || []).find(x => x.id === mealId);
       if (!m || !m.autoRiceIncluded) return;
-      m.kcal = Math.max(0, Math.round((Number(m.kcal) || 0) - 155));
-      m.carb = Math.max(0, Math.round(((Number(m.carb) || 0) - 34) * 10) / 10);
-      m.prot = Math.max(0, Math.round(((Number(m.prot) || 0) - 2.8) * 10) / 10);
-      m.fat  = Math.max(0, Math.round(((Number(m.fat) || 0) - 0.3) * 10) / 10);
+      const riceKey = m.personalRice || 'half';
+      const riceM = PERSONAL_RICE_MACROS[riceKey] || PERSONAL_RICE_MACROS.half;
+      m.kcal = Math.max(0, Math.round((Number(m.kcal) || 0) - riceM.kcal));
+      m.carb = Math.max(0, Math.round(((Number(m.carb) || 0) - riceM.carb) * 10) / 10);
+      m.prot = Math.max(0, Math.round(((Number(m.prot) || 0) - riceM.prot) * 10) / 10);
+      m.fat  = Math.max(0, Math.round(((Number(m.fat) || 0) - riceM.fat) * 10) / 10);
       const q = Math.max(1, Number(m.qty) || 1);
       m.perUnit = { kcal: m.kcal / q, carb: m.carb / q, prot: m.prot / q, fat: m.fat / q };
+      m.personalRice = 'none';
       m.autoRiceIncluded = false;
       m.noRiceConfirmed = true;
-      m.note = String(m.note || '').replace(/\s*\[밥 반공기 자동포함\]|\s*·\s*밥 반공기 자동포함/g, '').trim();
+      m.note = String(m.note || '').replace(/\s*\[밥 반공기 자동포함\]|\s*·\s*밥 반공기 자동포함|\+밥 반공기155|\+밥 한공기310/g, '').trim();
       persist(); renderToday(); renderCoach();
-      showToast('밥 반공기를 제외했습니다 (-155kcal).');
+      showToast(`개인 공깃밥을 제외했습니다 (-${riceM.kcal}kcal).`);
     }
 
     function autoFixSingleMealIssue(mealId, dateStr = currentDate) {
